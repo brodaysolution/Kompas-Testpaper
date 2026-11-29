@@ -95,6 +95,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2)}
 .ok{text-align:center}.ok .big{font-size:60px;line-height:1}
 .ticket{border:2px dashed var(--g2);border-radius:18px;padding:16px;margin:16px 0;background:var(--bg);text-align:left}
 .ticket p{margin:4px 0}
+.last{background:#fef9c3;border:2px solid var(--y);border-radius:14px;padding:12px 14px;margin:10px 0 16px}
+.wabtn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;box-shadow:0 5px 0 #166534;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
 .gift{background:linear-gradient(180deg,#fff,#fefce8)}
 .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .gc{background:#fff;border-radius:24px;padding:24px;text-align:center;box-shadow:0 12px 30px rgba(220,38,38,.1);border:3px solid #fecaca;position:relative;overflow:hidden}
@@ -181,8 +184,9 @@ footer{text-align:center;background:var(--g1);color:#bbf7d0;padding:30px 0 90px;
 </form>
 <div id="ok" class="ok hide"><div class="big">🎉</div><h3 style="font-size:26px;margin:.3em 0;color:var(--g1)">Tempahan diterima!</h3>
  <div class="ticket" id="tk"></div>
- <p>Team Testpaper akan <b>WhatsApp anda untuk pengesahan slot</b>. Jumpa di booth, jangan lupa bawa anak bersama! 😊</p>
- <a class="btn" id="cal" target="_blank">📅 Simpan ke Google Calendar</a>
+ <p class="last">⚠️ <b>Langkah terakhir:</b> tekan butang di bawah &amp; hantar WhatsApp kepada Testpaper untuk <b>sahkan slot anda</b>.</p>
+ <a class="btn wabtn" id="sahWa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1.1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26.1 16 26.1z"/></svg>Sahkan Slot via WhatsApp</a>
+ <p class="note" style="text-align:center">Slot anda hanya disahkan selepas WhatsApp dihantar.</p>
 </div>
 </div></div></section>
 
@@ -263,7 +267,9 @@ $('#f').onsubmit=async e=>{e.preventDefault();
  const d=f.get('tarikh'),t=f.get('masa'),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
  $('#tk').innerHTML=`<p>👤 <b>${esc(f.get('nama'))}</b> &amp; ${esc(f.get('anak'))} (${esc(f.get('tahap'))})</p><p>🎯 ${esc(f.get('servis'))}</p><p>📅 ${fmt(d)} · ⏰ ${lbl(t)} (15 minit)</p><p>📍 ${esc(LOKASI)} · <a href="${MAPS}" target="_blank">Google Maps</a></p>`;
  const st=d.replace(/-/g,'')+'T'+t.replace(':','')+'00',[H,M]=t.split(':').map(Number),em=H*60+M+SLOT_MIN,en=d.replace(/-/g,'')+'T'+String(em/60|0).padStart(2,'0')+String(em%60).padStart(2,'0')+'00';
- $('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Temu Janji Testpaper: '+f.get('servis'))+'&dates='+st+'/'+en+'&ctz=Asia/Kuala_Lumpur&location='+encodeURIComponent(LOKASI);
+ const waMsg='Assalamualaikum Cikgu Amirul 👋\n\nSaya ada buat tempahan temu janji di Booth Testpaper (Karnival MBTHO Beriadah 4.0):\n\n👤 Nama: '+f.get('nama')+'\n👦 Anak: '+f.get('anak')+' ('+f.get('tahap')+')\n🎯 Khidmat: '+f.get('servis')+'\n📅 Tarikh: '+fmt(d)+'\n⏰ Slot: '+lbl(t)+'\n\nMohon pengesahan slot ya. Terima kasih! 😊';
+ $('#sahWa').href='https://wa.me/601154026184?text='+encodeURIComponent(waMsg);
+ void 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Temu Janji Testpaper: '+f.get('servis'))+'&dates='+st+'/'+en+'&ctz=Asia/Kuala_Lumpur&location='+encodeURIComponent(LOKASI);
  e.target.classList.add('hide');$('#ok').classList.remove('hide');$('#tempah').scrollIntoView({behavior:'smooth'})};
 // Belon & confetti 3 saat bila page dibuka
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const P=document.createElement('div');P.id='party';const C=['#22c55e','#facc15','#15803d','#fde047','#ef4444','#ffffff'];

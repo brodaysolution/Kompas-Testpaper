@@ -267,7 +267,7 @@ $('#f').onsubmit=async e=>{e.preventDefault();
  const d=f.get('tarikh'),t=f.get('masa'),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
  $('#tk').innerHTML=`<p>👤 <b>${esc(f.get('nama'))}</b> &amp; ${esc(f.get('anak'))} (${esc(f.get('tahap'))})</p><p>🎯 ${esc(f.get('servis'))}</p><p>📅 ${fmt(d)} · ⏰ ${lbl(t)} (15 minit)</p><p>📍 ${esc(LOKASI)} · <a href="${MAPS}" target="_blank">Google Maps</a></p>`;
  const st=d.replace(/-/g,'')+'T'+t.replace(':','')+'00',[H,M]=t.split(':').map(Number),em=H*60+M+SLOT_MIN,en=d.replace(/-/g,'')+'T'+String(em/60|0).padStart(2,'0')+String(em%60).padStart(2,'0')+'00';
- const waMsg='Assalamualaikum Cikgu Amirul 👋\n\nSaya ada buat tempahan temu janji di Booth Testpaper (Karnival MBTHO Beriadah 4.0):\n\n👤 Nama: '+f.get('nama')+'\n👦 Anak: '+f.get('anak')+' ('+f.get('tahap')+')\n🎯 Khidmat: '+f.get('servis')+'\n📅 Tarikh: '+fmt(d)+'\n⏰ Slot: '+lbl(t)+'\n\nMohon pengesahan slot ya. Terima kasih! 😊';
+ const waMsg='Assalamualaikum Cikgu Amirul 👋\n\nSaya ada buat tempahan temu janji di Booth Testpaper (Karnival MBTHO Beriadah 4.0):\n\n👤 Nama: '+f.get('nama')+'\n👦 Anak: '+f.get('anak')+' ('+f.get('tahap')+')\n🎯 Khidmat: '+f.get('servis')+'\n📅 Tarikh: '+fmt(d)+'\n⏰ Slot: '+lbl(t)+'\n\nMohon pengesahan slot ya. Terima kasih 😊';
  $('#sahWa').href='https://wa.me/601154026184?text='+encodeURIComponent(waMsg);
  void 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Temu Janji Testpaper: '+f.get('servis'))+'&dates='+st+'/'+en+'&ctz=Asia/Kuala_Lumpur&location='+encodeURIComponent(LOKASI);
  e.target.classList.add('hide');$('#ok').classList.remove('hide');$('#tempah').scrollIntoView({behavior:'smooth'})};

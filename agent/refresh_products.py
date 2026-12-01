@@ -58,28 +58,36 @@ def make_thumbs(rows):
     import io
     d = os.path.join(OUT, "thumbs")
     os.makedirs(d, exist_ok=True)
-    made = 0
+    todo = []
     for r in rows:
         img = r.get("image") or ""
-        tid = img.rstrip("/").rsplit("/", 1)[-1] if img else ""
-        tid = re.sub(r"[^0-9A-Za-z_-]", "", tid)
+        tid = re.sub(r"[^0-9A-Za-z_-]", "", img.rstrip("/").rsplit("/", 1)[-1]) if img else ""
         r["thumb"] = tid
-        if not tid:
-            continue
-        path = os.path.join(d, tid + ".webp")
-        if os.path.exists(path):
-            continue
+        if tid and not os.path.exists(os.path.join(d, tid + ".webp")):
+            todo.append((tid, img))
+
+    def one(job):
+        tid, img = job
         try:
             req = urllib.request.Request(img, headers={"User-Agent": "Mozilla/5.0 (agent-catalog-refresh)"})
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=90) as resp:
                 im = Image.open(io.BytesIO(resp.read())).convert("RGB")
             im.thumbnail((120, 160))
-            im.save(path, "WEBP", quality=60, method=6)
-            made += 1
+            im.save(os.path.join(d, tid + ".webp"), "WEBP", quality=60, method=6)
+            time.sleep(0.3)
+            return True
         except Exception as e:
-            print(f"  thumbnail gagal {r['code']}: {e}", file=sys.stderr)
-            r["thumb"] = ""
-        time.sleep(0.3)
+            print(f"  thumbnail gagal {tid}: {e}", file=sys.stderr)
+            return False
+
+    from concurrent.futures import ThreadPoolExecutor
+    made = 0
+    print(f"Thumbnail perlu dibuat: {len(todo)}")
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for n, ok in enumerate(ex.map(one, todo), 1):
+            made += ok
+            if n % 100 == 0:
+                print(f"  thumbnail {n}/{len(todo)}", flush=True)
     print(f"Thumbnail baru: {made}")
 
 

@@ -30,6 +30,15 @@ main{padding:12px 16px}
 .copy.done{background:var(--ok);border-color:var(--ok);color:#fff}
 .count{font-size:12.5px;color:var(--mute);margin:4px 0 8px}
 .hidden{display:none}
+.act{display:flex;align-items:center;gap:10px}
+.tag{white-space:nowrap}
+@media (max-width:560px){.item{flex-wrap:wrap}.item .info{flex:1 1 0}.act{flex-basis:100%;justify-content:space-between}.act .copy{flex:1;max-width:60%}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:999px;padding:6px 12px;font-size:13.5px;white-space:nowrap}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.exam{border-color:#f5a623}
+.chip.exam.on{background:#f5a623;border-color:#f5a623;color:#1b1f24}
 </style>
 </head>
 <body>
@@ -42,9 +51,10 @@ main{padding:12px 16px}
   </div>
   <div class="row">
     <input id="q" type="search" placeholder="Cari nama / kod TP / subjek / tahap…" autofocus>
-    <select id="lvl"><option value="">Semua tahap</option></select>
-    <select id="jns"><option value="">Semua jenis</option></select>
   </div>
+  <div class="chips" id="lvl"></div>
+  <div class="chips" id="jns"></div>
+  <div class="chips hidden" id="exm"></div>
 </div></header>
 <main class="wrap">
   <div class="count" id="count"></div>
@@ -52,6 +62,7 @@ main{padding:12px 16px}
 </main>
 <script src="products.js"></script>
 <script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='tp_agent_code';
 const st={get(){try{return localStorage.getItem(KEY)||''}catch(e){return''}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}}};
 let agent=st.get();
@@ -70,23 +81,35 @@ const data=(window.PRODUCTS_DATA||{products:[]});
 const P=data.products.map(x=>({code:x.c,name:x.n,url:'https://shop.testpaper.com.my/'+x.u,levels:x.l,subjects:x.s,categories:x.g,jenis:x.j,assessments:x.a,selling_price:x.p,thumb:x.i})).map(p=>({...p,_s:[p.code,p.name,...p.levels,...p.subjects,...p.categories,...p.jenis,...p.assessments].join(' ').toLowerCase().replace(/(tahun|tingkatan) (\d)/g,'$1_$2')}));
 const norm=s=>s.toLowerCase().replace(/\bt(ahun)?\s*(\d)\b/g,'tahun_$2').replace(/\bf(orm)?\s*(\d)\b|\bting(katan)?\s*(\d)\b/g,(m,a,b,c,d)=>'tingkatan_'+(b||d)).replace(/(tahun|tingkatan) (\d)/g,'$1_$2');
 const order=l=>{const m=l.match(/(Pra)|Tahun (\d)|Tingkatan (\d)/);return m?(m[1]?0:m[2]?+m[2]:10+ +m[3]):99};
-[...new Set(P.flatMap(p=>p.levels))].sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).forEach(l=>$('lvl').add(new Option(l,l)));
-[...new Set(P.flatMap(p=>p.jenis))].filter(Boolean).sort().forEach(j=>$('jns').add(new Option(j,j)));
+const F={lvl:'',jns:'',exm:''};let exam=false;
+const short=l=>l.replace(/^Tahun /,'T').replace(/^Tingkatan /,'Ting ').replace(/^Pra$/,'Prasekolah');
+const abbr=a=>(a.match(/\(([^)]+)\)/)||[,a])[1];
+function chips(id,items,label,extra=''){
+  $(id).innerHTML=extra+items.map(([v,t])=>`<button class="chip" data-v="${esc(v)}">${esc(t)}</button>`).join('');
+  $(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+    if(b.dataset.exam!==undefined){exam=!exam;b.classList.toggle('on',exam);$('exm').classList.toggle('hidden',!exam);if(!exam){F.exm='';[...$('exm').children].forEach(c=>c.classList.remove('on'))}render();return}
+    const v=b.dataset.v;F[id]=F[id]===v?'':v;
+    [...$(id).querySelectorAll('.chip[data-v]')].forEach(c=>c.classList.toggle('on',c.dataset.v===F[id]));render()};
+}
+const lvCount={};P.forEach(p=>p.levels.forEach(l=>lvCount[l]=(lvCount[l]||0)+1));
+chips('lvl',Object.keys(lvCount).filter(l=>lvCount[l]>=5).sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).map(l=>[l,short(l)]));
+chips('jns',[...new Set(P.flatMap(p=>p.jenis))].filter(Boolean).sort().map(j=>[j,{Activity:'Activity / Kelas'}[j]||j]),'','<button class="chip exam" data-exam>📝 Persediaan Exam</button>');
+const exCount={};P.forEach(p=>p.assessments.forEach(a=>exCount[a]=(exCount[a]||0)+1));
+chips('exm',Object.entries(exCount).filter(([,n])=>n>=5).sort((a,b)=>b[1]-a[1]).map(([a])=>[a,abbr(a)]));
 
 const link=p=>p.url+(agent?'?code='+encodeURIComponent(agent):'');
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let shown=[];
 function render(){
   const terms=norm($('q').value.trim()).split(/\s+/).filter(Boolean);
-  const lv=$('lvl').value,jn=$('jns').value;
-  const r=P.filter(p=>(!lv||p.levels.includes(lv))&&(!jn||p.jenis.includes(jn))&&terms.every(t=>p._s.includes(t)));
+  const lv=F.lvl,jn=F.jns,ex=F.exm;
+  const r=P.filter(p=>(!lv||p.levels.includes(lv))&&(!jn||p.jenis.includes(jn))&&(!exam||p.assessments.length)&&(!ex||p.assessments.includes(ex))&&terms.every(t=>p._s.includes(t)));
   shown=r.slice(0,60);
   $('count').textContent=`${r.length} produk`+(r.length>60?' (60 pertama dipaparkan)':'')+` · data dikemas kini ${(data.updated||'').slice(0,10)}`;
-  $('list').innerHTML=shown.map((p,i)=>`<div class="item"><img class="thumb" src="${p.thumb?'thumbs/'+esc(p.thumb)+'.webp':''}" alt="" loading="lazy" decoding="async" width="52" height="70" onerror="this.style.visibility='hidden'"><div class="info">
+  $('list').innerHTML=shown.map((p,i)=>`<div class="item"><img class="thumb" src="${p.thumb?'thumbs/'+esc(p.thumb)+'.webp':''}" alt="" loading="lazy" decoding="async" width="52" height="70" onerror="if(!this.dataset.f&&this.src.includes('thumbs/')){this.dataset.f=1;this.src='https://products.testpaper.com.my/product/asset/cover/'+this.src.split('/').pop().replace('.webp','')}else this.style.visibility='hidden'"><div class="info">
     <div class="name">${esc(p.code)} · ${esc(p.name)}</div>
     <div class="meta">${[...p.levels,...p.subjects].map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${p.jenis.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-    </div><div class="price">RM${esc(p.selling_price)}</div>
-    <button class="copy primary" data-i="${i}">Copy Link</button></div>`).join('');
+    </div><div class="act"><div class="price">RM${esc(p.selling_price)}</div>
+    <button class="copy primary" data-i="${i}">Copy Link</button></div></div>`).join('');
 }
 $('list').onclick=async e=>{
   const b=e.target.closest('.copy');if(!b)return;
@@ -96,7 +119,6 @@ $('list').onclick=async e=>{
   b.textContent='Disalin ✓';b.classList.add('done');setTimeout(()=>{b.textContent='Copy Link';b.classList.remove('done')},1500);
 };
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(render,80)};
-$('lvl').onchange=$('jns').onchange=render;
 render();
 </script>
 </body>

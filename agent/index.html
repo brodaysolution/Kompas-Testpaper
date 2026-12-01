@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Agent Testpaper</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1b1f24;--mute:#667085;--line:#e3e6ea;--acc:#1a56db;--ok:#0e9f6e}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c1f24;--fg:#e8eaed;--mute:#9aa3ae;--line:#2c3138;--acc:#6ea0ff;--ok:#34d399}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--line);z-index:2}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:17px;margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,button{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--fg)}
+#q{flex:1 1 240px}
+button{cursor:pointer}
+.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.agent{font-size:13px;color:var(--mute);margin-bottom:8px}
+.agent b{color:var(--fg)}
+main{padding:12px 16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.item .info{flex:1;min-width:0}
+.name{font-weight:600}
+.meta{font-size:12.5px;color:var(--mute);margin-top:2px}
+.tag{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin:3px 4px 0 0}
+.price{font-weight:600;white-space:nowrap}
+.copy.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.count{font-size:12.5px;color:var(--mute);margin:4px 0 8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Link Agent Testpaper</h1>
+  <div id="agentSet" class="agent">Kod agent: <b id="agentShow"></b> · <a href="#" id="changeCode">tukar</a></div>
+  <div id="agentForm" class="row agent hidden">
+    <input id="codeIn" placeholder="Masukkan kod agent (cth. DIGI002)" autocapitalize="characters">
+    <button class="primary" id="saveCode">Simpan</button>
+  </div>
+  <div class="row">
+    <input id="q" type="search" placeholder="Cari nama / kod TP / subjek / tahap…" autofocus>
+    <select id="lvl"><option value="">Semua tahap</option></select>
+    <select id="jns"><option value="">Semua jenis</option></select>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</main>
+<script src="products.js"></script>
+<script>
+const KEY='tp_agent_code';
+const st={get(){try{return localStorage.getItem(KEY)||''}catch(e){return''}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}}};
+let agent=st.get();
+const $=id=>document.getElementById(id);
+function showAgent(){
+  $('agentSet').classList.toggle('hidden',!agent);
+  $('agentForm').classList.toggle('hidden',!!agent);
+  $('agentShow').textContent=agent;
+}
+$('saveCode').onclick=()=>{const v=$('codeIn').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');if(!v)return;agent=v;st.set(v);showAgent();render()};
+$('codeIn').onkeydown=e=>{if(e.key==='Enter')$('saveCode').click()};
+$('changeCode').onclick=e=>{e.preventDefault();$('codeIn').value=agent;agent='';showAgent();$('codeIn').focus()};
+showAgent();
+
+const data=(window.PRODUCTS_DATA||{products:[]});
+const P=data.products.map(p=>({...p,_s:[p.code,p.name,...p.levels,...p.subjects,...p.categories,...p.jenis,...p.assessments].join(' ').toLowerCase().replace(/(tahun|tingkatan) (\d)/g,'$1_$2')}));
+const norm=s=>s.toLowerCase().replace(/\bt(ahun)?\s*(\d)\b/g,'tahun_$2').replace(/\bf(orm)?\s*(\d)\b|\bting(katan)?\s*(\d)\b/g,(m,a,b,c,d)=>'tingkatan_'+(b||d)).replace(/(tahun|tingkatan) (\d)/g,'$1_$2');
+const order=l=>{const m=l.match(/(Pra)|Tahun (\d)|Tingkatan (\d)/);return m?(m[1]?0:m[2]?+m[2]:10+ +m[3]):99};
+[...new Set(P.flatMap(p=>p.levels))].sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).forEach(l=>$('lvl').add(new Option(l,l)));
+[...new Set(P.flatMap(p=>p.jenis))].filter(Boolean).sort().forEach(j=>$('jns').add(new Option(j,j)));
+
+const link=p=>p.url+(agent?'?code='+encodeURIComponent(agent):'');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let shown=[];
+function render(){
+  const terms=norm($('q').value.trim()).split(/\s+/).filter(Boolean);
+  const lv=$('lvl').value,jn=$('jns').value;
+  const r=P.filter(p=>(!lv||p.levels.includes(lv))&&(!jn||p.jenis.includes(jn))&&terms.every(t=>p._s.includes(t)));
+  shown=r.slice(0,100);
+  $('count').textContent=`${r.length} produk`+(r.length>100?' (100 pertama dipaparkan)':'')+` · data dikemas kini ${(data.updated||'').slice(0,10)}`;
+  $('list').innerHTML=shown.map((p,i)=>`<div class="item"><div class="info">
+    <div class="name">${esc(p.code)} · ${esc(p.name)}</div>
+    <div class="meta">${[...p.levels,...p.subjects].map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${p.jenis.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+    </div><div class="price">RM${esc(p.selling_price)}</div>
+    <button class="copy primary" data-i="${i}">Copy Link</button></div>`).join('');
+}
+$('list').onclick=async e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  if(!agent){alert('Masukkan kod agent dahulu.');$('codeIn').focus();return}
+  const t=link(shown[b.dataset.i]);
+  try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+  b.textContent='Disalin ✓';b.classList.add('done');setTimeout(()=>{b.textContent='Copy Link';b.classList.remove('done')},1500);
+};
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(render,80)};
+$('lvl').onchange=$('jns').onchange=render;
+render();
+</script>
+</body>
+</html>

@@ -67,7 +67,7 @@ $('changeCode').onclick=e=>{e.preventDefault();$('codeIn').value=agent;agent='';
 showAgent();
 
 const data=(window.PRODUCTS_DATA||{products:[]});
-const P=data.products.map(p=>({...p,_s:[p.code,p.name,...p.levels,...p.subjects,...p.categories,...p.jenis,...p.assessments].join(' ').toLowerCase().replace(/(tahun|tingkatan) (\d)/g,'$1_$2')}));
+const P=data.products.map(x=>({code:x.c,name:x.n,url:'https://shop.testpaper.com.my/'+x.u,levels:x.l,subjects:x.s,categories:x.g,jenis:x.j,assessments:x.a,selling_price:x.p,thumb:x.i})).map(p=>({...p,_s:[p.code,p.name,...p.levels,...p.subjects,...p.categories,...p.jenis,...p.assessments].join(' ').toLowerCase().replace(/(tahun|tingkatan) (\d)/g,'$1_$2')}));
 const norm=s=>s.toLowerCase().replace(/\bt(ahun)?\s*(\d)\b/g,'tahun_$2').replace(/\bf(orm)?\s*(\d)\b|\bting(katan)?\s*(\d)\b/g,(m,a,b,c,d)=>'tingkatan_'+(b||d)).replace(/(tahun|tingkatan) (\d)/g,'$1_$2');
 const order=l=>{const m=l.match(/(Pra)|Tahun (\d)|Tingkatan (\d)/);return m?(m[1]?0:m[2]?+m[2]:10+ +m[3]):99};
 [...new Set(P.flatMap(p=>p.levels))].sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).forEach(l=>$('lvl').add(new Option(l,l)));
@@ -82,7 +82,7 @@ function render(){
   const r=P.filter(p=>(!lv||p.levels.includes(lv))&&(!jn||p.jenis.includes(jn))&&terms.every(t=>p._s.includes(t)));
   shown=r.slice(0,60);
   $('count').textContent=`${r.length} produk`+(r.length>60?' (60 pertama dipaparkan)':'')+` · data dikemas kini ${(data.updated||'').slice(0,10)}`;
-  $('list').innerHTML=shown.map((p,i)=>`<div class="item"><img class="thumb" src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="52" height="70" onerror="this.style.visibility='hidden'"><div class="info">
+  $('list').innerHTML=shown.map((p,i)=>`<div class="item"><img class="thumb" src="${p.thumb?'thumbs/'+esc(p.thumb)+'.webp':''}" alt="" loading="lazy" decoding="async" width="52" height="70" onerror="this.style.visibility='hidden'"><div class="info">
     <div class="name">${esc(p.code)} · ${esc(p.name)}</div>
     <div class="meta">${[...p.levels,...p.subjects].map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${p.jenis.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
     </div><div class="price">RM${esc(p.selling_price)}</div>

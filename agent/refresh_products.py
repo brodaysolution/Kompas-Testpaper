@@ -46,6 +46,43 @@ def tahap_sort(levels):
     return m.group(0) if m else ""
 
 
+def make_thumbs(rows):
+    """Buat thumbnail WebP kecil (thumbs/<id>.webp). Hanya muat turun yang belum ada."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("Pillow tiada: pip install pillow (thumbnail dilangkau)", file=sys.stderr)
+        for r in rows:
+            r["thumb"] = ""
+        return
+    import io
+    d = os.path.join(OUT, "thumbs")
+    os.makedirs(d, exist_ok=True)
+    made = 0
+    for r in rows:
+        img = r.get("image") or ""
+        tid = img.rstrip("/").rsplit("/", 1)[-1] if img else ""
+        tid = re.sub(r"[^0-9A-Za-z_-]", "", tid)
+        r["thumb"] = tid
+        if not tid:
+            continue
+        path = os.path.join(d, tid + ".webp")
+        if os.path.exists(path):
+            continue
+        try:
+            req = urllib.request.Request(img, headers={"User-Agent": "Mozilla/5.0 (agent-catalog-refresh)"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                im = Image.open(io.BytesIO(resp.read())).convert("RGB")
+            im.thumbnail((120, 160))
+            im.save(path, "WEBP", quality=60, method=6)
+            made += 1
+        except Exception as e:
+            print(f"  thumbnail gagal {r['code']}: {e}", file=sys.stderr)
+            r["thumb"] = ""
+        time.sleep(0.3)
+    print(f"Thumbnail baru: {made}")
+
+
 def main():
     rows, seen = [], set()
     for view in VIEWS:
@@ -89,10 +126,15 @@ def main():
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with open(os.path.join(OUT, "products.json"), "w", encoding="utf-8") as f:
         json.dump({"updated": stamp, "count": len(rows), "products": rows}, f, ensure_ascii=False, indent=1)
-    # products.js supaya index.html boleh dibuka terus (file://) tanpa server
+    make_thumbs(rows)
+    # products.js: versi ringkas untuk page (medan pendek, hanya yang digunakan)
+    slim = [{"c": r["code"], "n": r["name"], "u": r["url"][len(BASE) + 1:],
+             "l": r["levels"], "s": r["subjects"], "g": r["categories"], "j": r["jenis"],
+             "a": r["assessments"], "p": r["selling_price"],
+             "i": r["thumb"]} for r in rows]
     with open(os.path.join(OUT, "products.js"), "w", encoding="utf-8") as f:
         f.write("window.PRODUCTS_DATA=")
-        json.dump({"updated": stamp, "count": len(rows), "products": rows}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"updated": stamp, "count": len(rows), "products": slim}, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
     cols = list(rows[0].keys())
     with open(os.path.join(OUT, "products.csv"), "w", encoding="utf-8-sig", newline="") as f:

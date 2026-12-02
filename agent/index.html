@@ -32,10 +32,10 @@ main{padding:12px 16px}
 .hidden{display:none}
 .act{display:flex;align-items:center;gap:10px}
 .tag{white-space:nowrap}
-@media (max-width:560px){.item{flex-wrap:wrap}.item .info{flex:1 1 0}.act{flex-basis:100%;justify-content:space-between}.act .copy{flex:1;max-width:60%}}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){header{position:static}.item{flex-wrap:wrap}.item .info{flex:1 1 0}.act{flex-basis:100%;justify-content:space-between}.act .copy{flex:1;max-width:60%}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border-radius:999px;padding:6px 12px;font-size:13.5px;white-space:nowrap}
+.chip{flex:none;border-radius:999px;padding:5px 11px;font-size:13px;white-space:nowrap}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .chip.exam{border-color:#f5a623}
 .chip.exam.on{background:#f5a623;border-color:#f5a623;color:#1b1f24}
@@ -83,7 +83,7 @@ const norm=s=>s.toLowerCase().replace(/\bt(ahun)?\s*(\d)\b/g,'tahun_$2').replace
 const order=l=>{const m=l.match(/(Pra)|Tahun (\d)|Tingkatan (\d)/);return m?(m[1]?0:m[2]?+m[2]:10+ +m[3]):99};
 const F={lvl:'',jns:'',exm:''};let exam=false;
 const short=l=>l.replace(/^Tahun /,'T').replace(/^Tingkatan /,'Ting ').replace(/^Pra$/,'Prasekolah');
-const abbr=a=>(a.match(/\(([^)]+)\)/)||[,a])[1];
+const abbr=a=>a==='Matriks Pembelajaran Malaysia'?'MPT4':(a.match(/\(([^)]+)\)/)||[,a])[1];
 function chips(id,items,label,extra=''){
   $(id).innerHTML=extra+items.map(([v,t])=>`<button class="chip" data-v="${esc(v)}">${esc(t)}</button>`).join('');
   $(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
@@ -93,7 +93,7 @@ function chips(id,items,label,extra=''){
 }
 const lvCount={};P.forEach(p=>p.levels.forEach(l=>lvCount[l]=(lvCount[l]||0)+1));
 chips('lvl',Object.keys(lvCount).filter(l=>lvCount[l]>=5).sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).map(l=>[l,short(l)]));
-chips('jns',[...new Set(P.flatMap(p=>p.jenis))].filter(Boolean).sort().map(j=>[j,{Activity:'Activity / Kelas'}[j]||j]),'','<button class="chip exam" data-exam>📝 Persediaan Exam</button>');
+chips('jns',[...new Set(P.flatMap(p=>p.jenis))].filter(j=>j&&j!=='Merchandise'&&j!=='Digital').sort().map(j=>[j,{Activity:'Activity / Kelas'}[j]||j]),'','<button class="chip exam" data-exam>📝 Persediaan Exam</button>');
 const exCount={};P.forEach(p=>p.assessments.forEach(a=>exCount[a]=(exCount[a]||0)+1));
 chips('exm',Object.entries(exCount).filter(([,n])=>n>=5).sort((a,b)=>b[1]-a[1]).map(([a])=>[a,abbr(a)]));
 

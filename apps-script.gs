@@ -201,6 +201,12 @@ const RV_HEAD = ["Masa", "Kod Voucher", "Nama", "WhatsApp", "Emel", "Platform Re
   "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Ditebus Pada", "Catatan Admin"];
 const RV = { kod: 1, nama: 2, wa: 3, emel: 4, hash: 8, status: 9, aktif: 10, tamat: 11, tebus: 12 }; // index 0-based
 const WA_ADMIN = "60127976184";
+// Langkah guna voucher dalam emel "Lulus". {KOD} diganti dengan kod customer. (Sementara - tunggu langkah sebenar)
+const LANGKAH_TEBUS = [
+  "Layari <a href=\"https://testpaper.com.my\">testpaper.com.my</a> dan pilih produk (min. RM20).",
+  "Di halaman checkout, masukkan kod {KOD} di ruangan kupon/voucher.",
+  "Tekan Apply dan teruskan pembayaran.",
+];
 const EMEL_DARI = "testpaper.edu@gmail.com";
 const RV_HARI = 30;
 
@@ -317,27 +323,19 @@ function handleReview(e) {
       const r = rows[i];
       if (/ditolak/i.test(r[RV.status])) continue;
       if (normWa(r[RV.wa]) === wa) return response({ ok: false, dup: true,
-        error: "Nombor WhatsApp ini sudah menuntut voucher. Semak emel anda untuk kod voucher." });
+        error: "Nombor WhatsApp ini sudah menuntut voucher. Kod akan dihantar ke emel selepas review disahkan." });
       if (normEmel(r[RV.emel]) === emel) return response({ ok: false, dup: true,
-        error: "Emel ini sudah menuntut voucher. Semak emel anda untuk kod voucher." });
+        error: "Emel ini sudah menuntut voucher. Kod akan dihantar ke emel selepas review disahkan." });
       if (r[RV.hash] === hash) return response({ ok: false,
         error: "Screenshot ini sudah pernah dihantar. Sila guna screenshot review anda sendiri." });
-    }
-    const k = kodSeterusnya();
-    if (!k) {
-      try { notifyStok(0); } catch (err) { console.error(err); }
-      return response({ ok: false, error: "Maaf, stok voucher sedang dikemas kini. Sila WhatsApp Admin Testpaper untuk bantuan." });
     }
     const folderId = PropertiesService.getScriptProperties().getProperty("REVIEW_FOLDER");
     const folder = folderId ? DriveApp.getFolderById(folderId) : DriveApp.getRootFolder();
     const file = folder.createFile(blob);
-    const kod = k.kod;
-    tandaKodDiberi(k, p.nama, wa);
-    if (k.baki <= KV_AMARAN) { try { notifyStok(k.baki); } catch (err) { console.error(err); } }
-    sh.appendRow([new Date(), kod, p.nama, "'" + wa, emel, p.platform,
+    sh.appendRow([new Date(), "", p.nama, "'" + wa, emel, p.platform,
       p.link || "", file.getUrl(), hash, "Menunggu Semakan", "", "", "", ""]);
-    try { emelVoucher(emel, p.nama, kod, "terima"); } catch (err) { console.error(err); }
-    try { notifyReview(p, kod, wa, file.getUrl()); } catch (err) { console.error(err); }
+    try { emelVoucher(emel, p.nama, "", "terima"); } catch (err) { console.error(err); }
+    try { notifyReview(p, wa, file.getUrl()); } catch (err) { console.error(err); }
     return response({ ok: true, status: "Menunggu Semakan" });
   } catch (error) {
     return response({ ok: false, error: error.message });
@@ -401,35 +399,55 @@ function onEditReview(e) {
   const row = e.range.getRow();
   const r = sh.getRange(row, 1, 1, RV_HEAD.length).getValues()[0];
   if (/^lulus$/i.test(String(e.value || "")) && !r[RV.aktif]) {
-    const now = new Date(), tamat = new Date(now.getTime() + RV_HARI * 864e5);
-    sh.getRange(row, RV.aktif + 1, 1, 2).setValues([[now, tamat]]);
-    try { emelVoucher(r[RV.emel], r[RV.nama], r[RV.kod], "lulus", tamat); } catch (err) { console.error(err); }
+    const lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      let kod = String(r[RV.kod] || "").trim();
+      if (!kod) {
+        const k = kodSeterusnya();
+        if (!k) {
+          sh.getRange(row, RV.status + 1).setValue("Menunggu Semakan");
+          sh.getRange(row, RV_HEAD.length).setValue("STOK KOD HABIS - tambah kod dalam tab " + KV_SHEET + ", kemudian tukar ke Lulus semula");
+          try { notifyStok(0); } catch (err) { console.error(err); }
+          return;
+        }
+        kod = k.kod;
+        tandaKodDiberi(k, r[RV.nama], normWa(r[RV.wa]));
+        sh.getRange(row, RV.kod + 1).setValue(kod);
+        if (k.baki <= KV_AMARAN) { try { notifyStok(k.baki); } catch (err) { console.error(err); } }
+      }
+      const now = new Date(), tamat = new Date(now.getTime() + RV_HARI * 864e5);
+      sh.getRange(row, RV.aktif + 1, 1, 2).setValues([[now, tamat]]);
+      try { emelVoucher(r[RV.emel], r[RV.nama], kod, "lulus", tamat); } catch (err) { console.error(err); }
+    } finally {
+      lock.releaseLock();
+    }
   } else if (/^ditolak$/i.test(String(e.value || ""))) {
-    try { emelVoucher(r[RV.emel], r[RV.nama], r[RV.kod], "tolak"); } catch (err) { console.error(err); }
+    try { emelVoucher(r[RV.emel], r[RV.nama], "", "tolak"); } catch (err) { console.error(err); }
   }
 }
 
 function emelVoucher(emel, nama, kod, jenis, tamat) {
   if (!emel) return;
-  const semak = "https://kompas.testpaper.com.my/share-review/?kod=" + kod;
   const box = '<div style="border:3px dashed #15803d;border-radius:16px;padding:16px;text-align:center;background:#f0fdf4;margin:16px 0">'
     + '<div style="font-size:36px;font-weight:700;color:#0b5d2a">RM5</div>'
     + '<div style="font:700 24px monospace;letter-spacing:2px;margin:8px 0">' + kod + '</div></div>';
   const btn = function (href, t) { return '<p style="text-align:center"><a href="' + href + '" style="display:inline-block;background:#16a34a;color:#fff;padding:12px 24px;border-radius:99px;text-decoration:none;font-weight:700">' + t + '</a></p>'; };
   let subj, body;
   if (jenis === "terima") {
-    subj = "Kod Voucher RM5 Testpaper anda (sedang disemak)";
-    body = "<p>Hai " + esc(nama) + ",</p><p>Terima kasih kerana berkongsi review! Ini kod voucher anda:</p>" + box
-      + "<p>Review anda sedang disemak dalam tempoh <b>48 jam</b>. Kami akan emel sekali lagi bila voucher sudah <b>aktif</b> (sah 30 hari).</p>"
-      + btn(semak, "Semak Status Voucher");
+    subj = "Tuntutan Voucher RM5 Testpaper diterima";
+    body = "<p>Hai " + esc(nama) + ",</p><p>Terima kasih kerana berkongsi review! Tuntutan Voucher RM5 anda telah kami terima.</p>"
+      + "<p>Review anda akan disemak dalam tempoh <b>48 jam</b>. Selepas disahkan, kami akan emel <b>kod voucher</b> beserta cara menggunakannya.</p>";
   } else if (jenis === "lulus") {
     subj = "Voucher RM5 Testpaper anda sudah AKTIF";
-    body = "<p>Hai " + esc(nama) + ",</p><p>Review anda telah disahkan. Voucher anda kini <b>aktif</b>:</p>" + box
-      + "<p>Sah sehingga <b>" + fmtTarikh(tamat) + "</b>. Min. belanja RM20 untuk apa sahaja produk di testpaper.com.my. Sekali guna.</p>"
-      + btn(semak, "Tebus Voucher");
+    body = "<p>Hai " + esc(nama) + ",</p><p>Review anda telah disahkan. Ini kod Voucher RM5 anda:</p>" + box
+      + "<p>Sah sehingga <b>" + fmtTarikh(tamat) + "</b>. Min. belanja RM20. Sekali guna.</p>"
+      + "<p style=\"font-weight:700;margin-bottom:6px\">Cara guna voucher:</p><ol style=\"padding-left:20px;margin-top:0\">"
+      + LANGKAH_TEBUS.map(function (l) { return "<li style=\"margin-bottom:6px\">" + l.replace("{KOD}", "<b>" + kod + "</b>") + "</li>"; }).join("")
+      + "</ol>";
   } else {
     subj = "Tuntutan Voucher RM5 Testpaper";
-    body = "<p>Hai " + esc(nama) + ",</p><p>Maaf, tuntutan voucher <b>" + kod + "</b> tidak dapat diluluskan kerana review tidak dapat disahkan.</p>"
+    body = "<p>Hai " + esc(nama) + ",</p><p>Maaf, tuntutan Voucher RM5 anda tidak dapat diluluskan kerana review tidak dapat disahkan.</p>"
       + btn("https://wa.me/" + WA_ADMIN, "WhatsApp Admin Testpaper");
   }
   body = '<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0f2e1b">' + body
@@ -443,7 +461,7 @@ function emelVoucher(emel, nama, kod, jenis, tamat) {
   }
 }
 
-function notifyReview(p, kod, wa, url) {
+function notifyReview(p, wa, url) {
   const props = PropertiesService.getScriptProperties();
   const token = props.getProperty("TG_TOKEN"), chat = props.getProperty("TG_CHAT");
   if (!token || !chat) return;
@@ -451,7 +469,7 @@ function notifyReview(p, kod, wa, url) {
     "👤 " + esc(p.nama), "📱 <a href=\"https://wa.me/6" + wa + "\">" + esc(wa) + "</a>",
     "✉️ " + esc(p.emel), "🌐 " + esc(p.platform),
     p.link ? "🔗 " + esc(p.link) : "", "🖼 <a href=\"" + url + "\">Screenshot</a>",
-    "🎟 " + kod, "", "Tukar Status ke <b>Lulus</b> / <b>Ditolak</b> dalam tab \"" + RV_SHEET + "\" (dalam 48 jam)."
+    "", "Tukar Status ke <b>Lulus</b> / <b>Ditolak</b> dalam tab \"" + RV_SHEET + "\" (dalam 48 jam)."
   ].filter(String).join("\n");
   UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
     method: "post", contentType: "application/json", muteHttpExceptions: true,

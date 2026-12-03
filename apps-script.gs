@@ -187,15 +187,15 @@ function testTelegram() {
 // Aliran (Cara C): customer hantar review + screenshot -> kod unik dijana terus (status "Menunggu Semakan")
 // -> admin semak dalam 48 jam: tukar lajur Status ke "Lulus" atau "Ditolak" dalam tab "Review Voucher"
 // -> trigger onEditReview isi Tarikh Aktif & Tamat (30 hari) & emel customer. Voucher: RM5, min belanja RM20, sekali guna.
-// Tebus: customer WhatsApp Admin (0127976184); admin tukar Status ke "Ditebus".
+// Tebus: customer WhatsApp Admin (0127976184). Tiada pemantauan tebus dalam Sheet.
 // Script Properties tambahan:
 //   REVIEW_FOLDER = ID folder Google Drive untuk simpan screenshot (pilihan; kalau kosong guna root Drive)
 // PENTING: selepas tambah kod ini, jalankan setupReview() sekali (Run) untuk beri kebenaran Drive & Gmail
 // dan pasang trigger onEditReview.
 const RV_SHEET = "Review Voucher";
 const RV_HEAD = ["Masa", "Kod Voucher", "Nama", "WhatsApp", "Emel", "Platform Review",
-  "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Ditebus Pada", "Catatan Admin"];
-const RV = { kod: 1, nama: 2, wa: 3, emel: 4, hash: 8, status: 9, aktif: 10, tamat: 11, tebus: 12 }; // index 0-based
+  "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Catatan Admin"];
+const RV = { kod: 1, nama: 2, wa: 3, emel: 4, hash: 8, status: 9, aktif: 10, tamat: 11 }; // index 0-based
 const WA_ADMIN = "60127976184";
 const RV_HARI = 30;
 
@@ -207,7 +207,7 @@ function rvSheet() {
     sh.appendRow(RV_HEAD);
     sh.setFrozenRows(1);
     const rule = SpreadsheetApp.newDataValidation()
-      .requireValueInList(["Menunggu Semakan", "Lulus", "Ditolak", "Ditebus"], true).build();
+      .requireValueInList(["Menunggu Semakan", "Lulus", "Ditolak"], true).build();
     sh.getRange("J2:J").setDataValidation(rule);
   }
   return sh;
@@ -295,7 +295,7 @@ function semakVoucher(p) {
   rows.forEach(function (r) {
     if (r[RV.kod] === kod) {
       out.push({ kod: r[RV.kod], nama: String(r[2]).split(" ")[0], status: rvStatus(r),
-        aktif: fmtTarikh(r[RV.aktif]), tamat: fmtTarikh(r[RV.tamat]), tebus: fmtTarikh(r[RV.tebus]) });
+        aktif: fmtTarikh(r[RV.aktif]), tamat: fmtTarikh(r[RV.tamat]) });
     }
   });
   if (!out.length) return { ok: false, error: "Voucher tidak dijumpai." };
@@ -313,8 +313,6 @@ function onEditReview(e) {
     const now = new Date(), tamat = new Date(now.getTime() + RV_HARI * 864e5);
     sh.getRange(row, RV.aktif + 1, 1, 2).setValues([[now, tamat]]);
     try { emelVoucher(r[RV.emel], r[RV.nama], r[RV.kod], "lulus", tamat); } catch (err) { console.error(err); }
-  } else if (/^ditebus$/i.test(String(e.value || "")) && !r[RV.tebus]) {
-    sh.getRange(row, RV.tebus + 1).setValue(new Date());
   } else if (/^ditolak$/i.test(String(e.value || ""))) {
     try { emelVoucher(r[RV.emel], r[RV.nama], r[RV.kod], "tolak"); } catch (err) { console.error(err); }
   }

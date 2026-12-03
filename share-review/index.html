@@ -154,13 +154,11 @@ $('#qb').onclick=async()=>{const q=$('#q').value.trim();if(!q)return;showErr($('
   else $('#qout').innerHTML=j.voucher.map(v=>`<div class="vc"><div class="amt">RM5</div><div class="kod">${v.kod}</div><span class="st ${cls(v.status)}">${label(v.status)}</span>
    <p class="mini">${/menunggu/i.test(v.status)?'Review sedang disemak (dalam 48 jam).':/^lulus$/i.test(v.status)?'Aktif '+v.aktif+' hingga <b>'+v.tamat+'</b>. Min. belanja RM20.<button class="btn wa tb" data-k="'+v.kod+'">Tebus Voucher</button>Sekali guna. Selepas ditekan, voucher tidak boleh digunakan lagi.':/ditebus/i.test(v.status)?'Telah ditebus pada <b>'+v.tebus+'</b>.':/tamat/i.test(v.status)?'Tamat pada '+v.tamat+'.':'Tuntutan tidak diluluskan. Hubungi Admin Testpaper untuk maklumat.'}</p></div>`).join('');
  }catch(_){showErr($('#qerr'),'Ralat rangkaian. Sila cuba lagi.')}$('#qb').disabled=false};
-$('#qout').onclick=async e=>{const b=e.target.closest('.tb');if(!b)return;const k=b.dataset.k;
+$('#qout').onclick=e=>{const b=e.target.closest('.tb');if(!b)return;const k=b.dataset.k;
  if(!confirm('Tebus voucher '+k+' sekarang? Voucher hanya boleh digunakan sekali.'))return;
- const w=window.open('about:blank','_blank');b.disabled=true;b.textContent='Memproses...';
- try{const j=await post({jenis:'tebus',kod:k});
-  if(j.ok){const u=waTebus(k);if(w)w.location=u;else location.href=u;$('#qb').click()}
-  else{if(w)w.close();alert(j.error);b.disabled=false;b.textContent='Tebus Voucher'}
- }catch(_){if(w)w.close();alert('Ralat rangkaian. Sila cuba lagi.');b.disabled=false;b.textContent='Tebus Voucher'}};
+ b.disabled=true;b.textContent='Membuka WhatsApp...';
+ try{fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({jenis:'tebus',kod:k}),keepalive:true}).then(r=>r.json()).then(j=>{if(!j.ok)alert(j.error);$('#qb').click()}).catch(()=>{})}catch(_){}
+ const u=waTebus(k);if(!window.open(u,'_blank'))location.href=u};
 const pk=new URLSearchParams(location.search).get('kod');if(pk){$('#q').value=pk;document.querySelector('[data-t=semak]').click();$('#qb').click()}
 
 </script>

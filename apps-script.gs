@@ -198,7 +198,8 @@ function testTelegram() {
 // dan pasang trigger onEditReview.
 const RV_SHEET = "Review Voucher";
 const RV_HEAD = ["Masa", "Kod Voucher", "Nama", "WhatsApp", "Emel", "Platform Review",
-  "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Ditebus Pada", "Catatan Admin"];
+  "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Ditebus Pada", "Catatan Admin", "Negeri", "Tahun Lahir Anak"];
+const RV_CATATAN = 14; // lajur Catatan Admin (1-based)
 const RV = { kod: 1, nama: 2, wa: 3, emel: 4, hash: 8, status: 9, aktif: 10, tamat: 11, tebus: 12 }; // index 0-based
 const WA_ADMIN = "60127976184";
 // Langkah tebus dalam emel "Lulus"
@@ -226,6 +227,7 @@ function rvSheet() {
       .requireValueInList(["Menunggu Semakan", "Lulus", "Ditolak", "Ditebus"], true).build();
     sh.getRange("J2:J").setDataValidation(rule);
   }
+  if (sh.getLastColumn() < RV_HEAD.length) sh.getRange(1, 1, 1, RV_HEAD.length).setValues([RV_HEAD]);
   return sh;
 }
 
@@ -338,7 +340,7 @@ function handleReview(e) {
     const folder = folderId ? DriveApp.getFolderById(folderId) : DriveApp.getRootFolder();
     const file = folder.createFile(blob);
     sh.appendRow([new Date(), "", p.nama, "'" + wa, emel, p.platform,
-      p.link || "", file.getUrl(), hash, "Menunggu Semakan", "", "", "", ""]);
+      p.link || "", file.getUrl(), hash, "Menunggu Semakan", "", "", "", "", p.negeri || "", "'" + (p.anak || "")]);
     try { emelVoucher(emel, p.nama, "", "terima"); } catch (err) { console.error(err); }
     try { notifyReview(p, wa, file.getUrl()); } catch (err) { console.error(err); }
     return response({ ok: true, status: "Menunggu Semakan" });
@@ -412,7 +414,7 @@ function onEditReview(e) {
         const k = kodSeterusnya();
         if (!k) {
           sh.getRange(row, RV.status + 1).setValue("Menunggu Semakan");
-          sh.getRange(row, RV_HEAD.length).setValue("STOK KOD HABIS - tambah kod dalam tab " + KV_SHEET + ", kemudian tukar ke Lulus semula");
+          sh.getRange(row, RV_CATATAN).setValue("STOK KOD HABIS - tambah kod dalam tab " + KV_SHEET + ", kemudian tukar ke Lulus semula");
           try { notifyStok(0); } catch (err) { console.error(err); }
           return;
         }
@@ -473,6 +475,7 @@ function notifyReview(p, wa, url) {
   const text = ["⭐ <b>REVIEW BARU - PERLU SEMAK</b>", "",
     "👤 " + esc(p.nama), "📱 <a href=\"https://wa.me/6" + wa + "\">" + esc(wa) + "</a>",
     "✉️ " + esc(p.emel), "🌐 " + esc(p.platform),
+    "📍 " + esc(p.negeri) + "  👶 Tahun lahir anak: " + esc(p.anak),
     p.link ? "🔗 " + esc(p.link) : "", "🖼 <a href=\"" + url + "\">Screenshot</a>",
     "", "Tukar Status ke <b>Lulus</b> / <b>Ditolak</b> dalam tab \"" + RV_SHEET + "\" (dalam 48 jam)."
   ].filter(String).join("\n");

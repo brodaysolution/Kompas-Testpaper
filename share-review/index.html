@@ -28,6 +28,8 @@ h1{font-size:clamp(28px,7vw,40px);margin:.3em 0 .15em;line-height:1.1}h1 span{co
 label.t{display:block;font-weight:700;margin:14px 0 6px}label.t small{font-weight:400;color:var(--mut)}
 input,select{width:100%;padding:13px 15px;border:2px solid #bbf7d0;border-radius:12px;font:16px 'Poppins';background:#fff;color:var(--navy)}
 input:focus,select:focus{outline:none;border-color:var(--g2)}
+.akr{display:flex;gap:8px;align-items:center;margin-bottom:10px}.akr select{flex:1}.akr button{flex:none;width:50px;height:52px;border:2px solid #fecaca;border-radius:12px;background:#fff;color:var(--red);font:700 18px Poppins;cursor:pointer}
+.addk{width:100%;padding:11px;border:2px dashed var(--g3);border-radius:14px;background:#fff;color:var(--g2);font:700 15px Poppins;cursor:pointer}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-top:14px}.chk input{width:auto;margin-top:3px}
 .btn{display:block;width:100%;background:linear-gradient(180deg,var(--y2),var(--y));color:var(--navy);font-weight:700;padding:15px 24px;border-radius:99px;border:0;font-size:18px;cursor:pointer;box-shadow:0 5px 0 #ca8a04;margin-top:20px;text-align:center;text-decoration:none}
 .btn.wa{background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;box-shadow:0 5px 0 #166534}
@@ -72,6 +74,11 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
   <label class="t">Nama penuh</label><input name="nama" required autocomplete="name">
   <label class="t">No. WhatsApp</label><input name="wa" type="tel" inputmode="numeric" placeholder="0123456789" required>
   <label class="t">Emel <small>(kod voucher dihantar ke sini)</small></label><input name="emel" type="email" autocomplete="email" required>
+  <label class="t">Tinggal di negeri mana?</label>
+  <select name="negeri" required><option value="">- Pilih negeri -</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Labuan</option><option>W.P. Putrajaya</option><option>Luar Negara</option></select>
+  <label class="t">Tahun lahir anak <small>(boleh tambah lebih dari seorang)</small></label>
+  <div id="anakList"></div>
+  <button type="button" class="addk" id="addAnak">+ Tambah anak</button>
   <label class="t">Platform review</label>
   <select name="platform" required><option value="">- Pilih -</option><option>Google Reviews</option><option>Facebook</option></select>
   <label class="t">Link review <small>(pilihan)</small></label><input name="link" type="url" placeholder="https://">
@@ -135,8 +142,22 @@ $('#img').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new 
 const showErr=(el,m)=>{el.textContent=m;el.classList.toggle('hide',!m)};
 async function post(d){const r=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams(d)});return r.json()}
 
+const YRS=[];for(let y=new Date().getFullYear()-1;y>=2005;y--)YRS.push(y);
+let ANAK=[null];
+const qa=s=>[...document.querySelectorAll(s)];
+function renderAnak(){
+ $('#anakList').innerHTML=ANAK.map((v,i)=>`<div class="akr"><select data-i="${i}"><option value="">Anak ${i+1}: pilih tahun lahir</option>${YRS.map(y=>`<option ${v==y?'selected':''}>${y}</option>`).join('')}</select>${ANAK.length>1?`<button type="button" data-rm="${i}" aria-label="Buang">✕</button>`:''}</div>`).join('');
+ $('#addAnak').classList.toggle('hide',ANAK.length>=6);
+ qa('#anakList select').forEach(x=>x.onchange=()=>{ANAK[x.dataset.i]=+x.value||null});
+ qa('#anakList [data-rm]').forEach(x=>x.onclick=()=>{ANAK.splice(+x.dataset.rm,1);renderAnak()});
+}
+$('#addAnak').onclick=()=>{ANAK.push(null);renderAnak()};
+renderAnak();
 $('#f').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const err=$('#err');
  if(!f.nama||!f.platform)return showErr(err,'Sila lengkapkan semua maklumat.');
+ if(!f.negeri)return showErr(err,'Sila pilih negeri.');
+ if(ANAK.some(x=>!x))return showErr(err,'Sila pilih tahun lahir setiap anak.');
+ f.anak=ANAK.join(', ');
  if(f.wa.replace(/\D/g,'').length<9)return showErr(err,'No. WhatsApp tidak sah.');
  if(!/^\S+@\S+\.\S+$/.test(f.emel||''))return showErr(err,'Emel tidak sah.');
  if(!IMG)return showErr(err,'Sila muat naik screenshot review.');

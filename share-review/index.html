@@ -39,7 +39,7 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
 <div class="w">
 <div class="top">
  <img class="logo" src="../img/logo-footer.webp" alt="Testpaper.com.my">
- <div><span class="tag">Terima kasih kerana membeli!</span></div>
+ <div><span class="tag">Lebih SCORE dengan Testpaper!</span></div>
  <h1>Kongsi Review, Dapat <span>Voucher RM5</span></h1>
  <p class="sub">Untuk pembelian seterusnya di website Testpaper (min. belanja RM20)</p>
 </div>
@@ -53,9 +53,9 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
  <ol class="steps">
   <li>Tulis review <b>jujur</b> tentang produk/kelas/webinar di Testpaper yang anda dapat di salah satu platform di bawah.</li>
   <li>Screenshot review anda.</li>
-  <li>Isi borang &amp; muat naik screenshot. Kod voucher RM5 akan keluar <b>serta-merta</b>.</li>
+  <li>Isi borang &amp; muat naik screenshot. Kod voucher RM5 akan dihantar ke <b>emel</b> anda.</li>
   <li>Kami akan semak review anda dalam tempoh <b>48 jam</b>. Selepas lulus, voucher akan <b>aktif selama 30 hari</b>.</li>
-  <li>Boleh tebus untuk apa sahaja produk Testpaper melalui website <b>testpaper.com.my</b>.</li>
+  <li>Tekan butang <b>Tebus Voucher</b> untuk WhatsApp Admin Testpaper dan guna voucher untuk apa sahaja produk di <b>testpaper.com.my</b>.</li>
  </ol>
  <div class="plat">
   <a id="lnGoogle" target="_blank" rel="noopener"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Kongsi di Google Reviews</span></a>
@@ -63,9 +63,8 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
  </div>
  <form id="f" novalidate>
   <label class="t">Nama penuh</label><input name="nama" required autocomplete="name">
-  <label class="t">No. WhatsApp <small>(voucher dihantar ke sini)</small></label><input name="wa" type="tel" inputmode="numeric" placeholder="0123456789" required>
-  <label class="t">Emel <small>(pilihan)</small></label><input name="emel" type="email" autocomplete="email">
-  <label class="t">No. Order pembelian <small>(dalam emel/resit pesanan)</small></label><input name="order" required placeholder="cth: #12345">
+  <label class="t">No. WhatsApp</label><input name="wa" type="tel" inputmode="numeric" placeholder="0123456789" required>
+  <label class="t">Emel <small>(kod voucher dihantar ke sini)</small></label><input name="emel" type="email" autocomplete="email" required>
   <label class="t">Platform review</label>
   <select name="platform" required><option value="">- Pilih -</option><option>Google Reviews</option><option>Facebook</option></select>
   <label class="t">Link review <small>(pilihan)</small></label><input name="link" type="url" placeholder="https://">
@@ -78,10 +77,9 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
 </div>
 <div class="card hide" id="okCard">
  <h2 style="margin:0">🎉 Terima kasih!</h2>
- <div class="vc"><div class="amt">RM5</div><div class="kod" id="okKod"></div><span class="st p">Menunggu Semakan</span></div>
- <p>Simpan kod ini. Kami akan semak review anda dalam <b>48 jam</b>. Selepas lulus, voucher <b>aktif 30 hari</b>. Semak status di tab <b>Semak Voucher</b>.</p>
- <a class="btn wa" id="saveWa" target="_blank" rel="noopener">Simpan kod ke WhatsApp saya</a>
- <button class="btn" id="copy">Salin Kod</button>
+ <div class="vc"><div class="amt">RM5</div><p style="margin:8px 0">Kod voucher telah dihantar ke<br><b id="okEmel"></b></p><span class="st p">Menunggu Semakan</span></div>
+ <p>Kami akan semak review anda dalam <b>48 jam</b>. Selepas lulus, voucher <b>aktif 30 hari</b> dan anda akan terima emel pengesahan. Tak jumpa emel? Semak folder <b>Spam/Promotions</b>.</p>
+ <a class="btn wa" id="okTebus" target="_blank" rel="noopener">Tebus Voucher (WhatsApp Admin)</a>
 </div>
 </div>
 
@@ -89,16 +87,10 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
 <div id="semak" class="hide">
 <div class="card">
  <h2 style="margin-top:0">Semak status voucher</h2>
- <label class="t">Kod voucher atau No. WhatsApp</label><input id="q" placeholder="KMP-XXXX-XXXX atau 0123456789">
+ <label class="t">Kod voucher <small>(dalam emel anda)</small></label><input id="q" placeholder="KMP-XXXX-XXXX">
  <button class="btn" id="qb">Semak</button>
  <div id="qerr" class="err hide"></div>
  <div id="qout"></div>
- <details style="margin-top:20px"><summary class="mini">Untuk staf: tebus voucher</summary>
-  <label class="t">Kod voucher</label><input id="tk">
-  <label class="t">No. Order baru (min RM20)</label><input id="to">
-  <label class="t">PIN staf</label><input id="tp" type="password" inputmode="numeric">
-  <button class="btn" id="tb">Tanda Ditebus</button><div id="tout" class="err hide"></div>
- </details>
 </div>
 </div>
 
@@ -106,7 +98,7 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
  <h3 style="margin-top:0">Terma & Syarat</h3>
  <ul class="tnc">
   <li>Voucher RM5 untuk pembelian apa sahaja produk di website testpaper.com.my dengan belanja minimum RM20.</li>
-  <li>Satu voucher bagi setiap No. WhatsApp dan setiap No. Order.</li>
+  <li>Satu voucher bagi setiap No. WhatsApp dan setiap emel.</li>
   <li>Voucher aktif selepas review disahkan (dalam 48 jam) dan sah selama 30 hari.</li>
   <li>Sekali guna. Tidak boleh ditukar kepada tunai atau digabung dengan voucher lain.</li>
   <li>Voucher diberi untuk maklum balas jujur, tidak kira penarafan yang diberi.</li>
@@ -114,18 +106,19 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
  </ul>
 </div>
 </div>
-<footer>Perlu bantuan? WhatsApp Cikgu Amirul: 011-5402 6184<br>© Testpaper.com.my</footer>
-<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp Cikgu Amirul"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<footer>Perlu bantuan? WhatsApp Admin Testpaper: 012-797 6184<br>© Testpaper.com.my</footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp Admin Testpaper"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 
 <script>
 // ===== Tetapan =====
 const SHEET_URL='https://script.google.com/macros/s/AKfycbxLRW6lBlLZzDKsvOdFophJull84e-mIwMST_63X-ZwUA2nmVt71QiDVAxUjatXebaJiQ/exec';
 const LINK={google:'https://share.google/144t7XX9y2OsN7iOZ',fb:'#'}; // TODO: ganti dengan URL review sebenar
-const WA_ADMIN='601154026184';
+const WA_ADMIN='60127976184';
 // ====================
 const $=s=>document.querySelector(s);
 $('#lnGoogle').href=LINK.google;$('#lnFb').href=LINK.fb;
-const waHelp=k=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Cikgu Amirul, saya perlukan bantuan berkenaan Voucher Review Testpaper'+(k?' ('+k+')':'')+'.');
+const waTebus=k=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Admin Testpaper, saya nak tebus Voucher RM5'+(k?' kod '+k:'')+' untuk pembelian di testpaper.com.my.');
+const waHelp=k=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Admin Testpaper, saya perlukan bantuan berkenaan Voucher Review Testpaper'+(k?' ('+k+')':'')+'.');
 $('#fab').href=waHelp();
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#claim').classList.toggle('hide',b.dataset.t!=='claim');$('#semak').classList.toggle('hide',b.dataset.t!=='semak')});
 
@@ -136,36 +129,29 @@ const showErr=(el,m)=>{el.textContent=m;el.classList.toggle('hide',!m)};
 async function post(d){const r=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams(d)});return r.json()}
 
 $('#f').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const err=$('#err');
- if(!f.nama||!f.order||!f.platform)return showErr(err,'Sila lengkapkan semua maklumat.');
+ if(!f.nama||!f.platform)return showErr(err,'Sila lengkapkan semua maklumat.');
  if(f.wa.replace(/\D/g,'').length<9)return showErr(err,'No. WhatsApp tidak sah.');
+ if(!/^\S+@\S+\.\S+$/.test(f.emel||''))return showErr(err,'Emel tidak sah.');
  if(!IMG)return showErr(err,'Sila muat naik screenshot review.');
  if(!$('#setuju').checked)return showErr(err,'Sila tandakan pengesahan.');
  showErr(err,'');$('#sb').disabled=true;$('#sb').textContent='Menghantar...';
  try{const j=await post({jenis:'review',...f,img:IMG});
-  if(j.ok){$('#okKod').textContent=j.kod;
-   $('#saveWa').href='https://wa.me/?text='+encodeURIComponent('Kod Voucher RM5 Testpaper saya: '+j.kod+'\nSemak status: '+location.href.split('?')[0]);
-   $('#formCard').classList.add('hide');$('#okCard').classList.remove('hide');$('#fab').href=waHelp(j.kod);scrollTo(0,0);
-   try{localStorage.setItem('kmpKod',j.kod)}catch(_){}
+  if(j.ok){$('#okEmel').textContent=f.emel;$('#okTebus').href=waTebus();
+   $('#formCard').classList.add('hide');$('#okCard').classList.remove('hide');scrollTo(0,0);
    if(window.fbq)fbq('track','Lead');
   }else showErr(err,j.error+(j.kod?' Kod anda: '+j.kod:''));
- }catch(_){showErr(err,'Ralat rangkaian. Sila cuba lagi atau WhatsApp Cikgu Amirul.')}
+ }catch(_){showErr(err,'Ralat rangkaian. Sila cuba lagi atau WhatsApp Admin Testpaper.')}
  $('#sb').disabled=false;$('#sb').textContent='Tuntut Voucher RM5'};
-$('#copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('#okKod').textContent);$('#copy').textContent='Disalin ✓'};
 
 const cls=s=>/lulus/i.test(s)?'l':/menunggu/i.test(s)?'p':/ditebus/i.test(s)?'d':'x';
 const label=s=>/^lulus$/i.test(s)?'Aktif':s;
 $('#qb').onclick=async()=>{const q=$('#q').value.trim();if(!q)return;showErr($('#qerr'),'');$('#qout').innerHTML='';$('#qb').disabled=true;
- try{const isKod=/^KMP/i.test(q);const r=await fetch(SHEET_URL+'?action=voucher&'+(isKod?'kod=':'wa=')+encodeURIComponent(q));const j=await r.json();
+ try{const r=await fetch(SHEET_URL+'?action=voucher&kod='+encodeURIComponent(q));const j=await r.json();
   if(!j.ok)showErr($('#qerr'),j.error);
   else $('#qout').innerHTML=j.voucher.map(v=>`<div class="vc"><div class="amt">RM5</div><div class="kod">${v.kod}</div><span class="st ${cls(v.status)}">${label(v.status)}</span>
-   <p class="mini">${/menunggu/i.test(v.status)?'Review sedang disemak (dalam 48 jam).':/^lulus$/i.test(v.status)?'Aktif '+v.aktif+' hingga <b>'+v.tamat+'</b>. Min. belanja RM20.':/ditebus/i.test(v.status)?'Telah digunakan pada '+v.tebus+'.':/tamat/i.test(v.status)?'Tamat pada '+v.tamat+'.':'Tuntutan tidak diluluskan. Hubungi Cikgu Amirul untuk maklumat.'}</p></div>`).join('');
+   <p class="mini">${/menunggu/i.test(v.status)?'Review sedang disemak (dalam 48 jam).':/^lulus$/i.test(v.status)?'Aktif '+v.aktif+' hingga <b>'+v.tamat+'</b>. Min. belanja RM20.<a class="btn wa" target="_blank" rel="noopener" href="'+waTebus(v.kod)+'">Tebus Voucher</a>':/ditebus/i.test(v.status)?'Telah digunakan pada '+v.tebus+'.':/tamat/i.test(v.status)?'Tamat pada '+v.tamat+'.':'Tuntutan tidak diluluskan. Hubungi Admin Testpaper untuk maklumat.'}</p></div>`).join('');
  }catch(_){showErr($('#qerr'),'Ralat rangkaian. Sila cuba lagi.')}$('#qb').disabled=false};
-try{const k=localStorage.getItem('kmpKod');if(k)$('#q').value=k}catch(_){}
 const pk=new URLSearchParams(location.search).get('kod');if(pk){$('#q').value=pk;document.querySelector('[data-t=semak]').click();$('#qb').click()}
 
-$('#tb').onclick=async()=>{const o=$('#tout');$('#tb').disabled=true;
- try{const j=await post({jenis:'tebus',kod:$('#tk').value.trim(),order:$('#to').value.trim(),pin:$('#tp').value});
-  o.style.background=j.ok?'#dcfce7':'';o.style.color=j.ok?'#166534':'';showErr(o,j.ok?'✓ '+j.kod+' ditanda Ditebus.':j.error)}
- catch(_){showErr(o,'Ralat rangkaian.')}$('#tb').disabled=false};
 </script>
 </body></html>

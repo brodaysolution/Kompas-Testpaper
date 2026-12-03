@@ -201,6 +201,7 @@ const RV_HEAD = ["Masa", "Kod Voucher", "Nama", "WhatsApp", "Emel", "Platform Re
   "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Ditebus Pada", "Catatan Admin"];
 const RV = { kod: 1, nama: 2, wa: 3, emel: 4, hash: 8, status: 9, aktif: 10, tamat: 11, tebus: 12 }; // index 0-based
 const WA_ADMIN = "60127976184";
+const EMEL_DARI = "testpaper.edu@gmail.com";
 const RV_HARI = 30;
 
 function rvSheet() {
@@ -370,7 +371,13 @@ function emelVoucher(emel, nama, kod, jenis, tamat) {
   }
   body = '<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0f2e1b">' + body
     + '<p style="font-size:12px;color:#4b5d52">Perlu bantuan? WhatsApp Admin Testpaper 012-797 6184.<br>Lebih SCORE dengan Testpaper!</p></div>';
-  MailApp.sendEmail({ to: emel, subject: subj, htmlBody: body, name: "Testpaper" });
+  // Hantar dari testpaper.edu@gmail.com jika ia alias "Send mail as" dalam Gmail akaun ini;
+  // jika belum, hantar dari akaun ini tetapi balasan pergi ke testpaper.edu.
+  if (GmailApp.getAliases().indexOf(EMEL_DARI) >= 0) {
+    GmailApp.sendEmail(emel, subj, "", { htmlBody: body, name: "Testpaper", from: EMEL_DARI, replyTo: EMEL_DARI });
+  } else {
+    MailApp.sendEmail({ to: emel, subject: subj, htmlBody: body, name: "Testpaper", replyTo: EMEL_DARI });
+  }
 }
 
 function notifyReview(p, kod, wa, url) {
@@ -399,6 +406,8 @@ function setupReview() {
     Logger.log("Folder screenshot: " + f.getUrl());
   }
   MailApp.getRemainingDailyQuota();
+  GmailApp.getAliases();
+  Logger.log("Alias Gmail: " + GmailApp.getAliases().join(", "));
   const ada = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onEditReview"; });
   if (!ada) ScriptApp.newTrigger("onEditReview").forSpreadsheet(SHEET_ID).onEdit().create();
   Logger.log("Tab '" + RV_SHEET + "' sedia.");

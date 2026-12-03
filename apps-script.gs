@@ -22,6 +22,9 @@ function doPost(e) {
   if (e && e.parameter && e.parameter.jenis === "review") {
     return handleReview(e);
   }
+  if (e && e.parameter && e.parameter.jenis === "tebus") {
+    return handleTebus(e);
+  }
   try {
     const data = JSON.parse(e.postData.contents || "{}");
     if (data.secret !== WEBHOOK_SECRET) {
@@ -187,15 +190,16 @@ function testTelegram() {
 // Aliran (Cara C): customer hantar review + screenshot -> kod unik dijana terus (status "Menunggu Semakan")
 // -> admin semak dalam 48 jam: tukar lajur Status ke "Lulus" atau "Ditolak" dalam tab "Review Voucher"
 // -> trigger onEditReview isi Tarikh Aktif & Tamat (30 hari) & emel customer. Voucher: RM5, min belanja RM20, sekali guna.
-// Tebus: customer WhatsApp Admin (0127976184). Tiada pemantauan tebus dalam Sheet.
+// Tebus (sekali guna, automatik): customer tekan "Tebus Voucher" -> status jadi "Ditebus" + masa,
+// kemudian WhatsApp Admin (0127976184) dengan link semak. Admin buka link: masa tebus mesti baru sahaja.
 // Script Properties tambahan:
 //   REVIEW_FOLDER = ID folder Google Drive untuk simpan screenshot (pilihan; kalau kosong guna root Drive)
 // PENTING: selepas tambah kod ini, jalankan setupReview() sekali (Run) untuk beri kebenaran Drive & Gmail
 // dan pasang trigger onEditReview.
 const RV_SHEET = "Review Voucher";
 const RV_HEAD = ["Masa", "Kod Voucher", "Nama", "WhatsApp", "Emel", "Platform Review",
-  "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Catatan Admin"];
-const RV = { kod: 1, nama: 2, wa: 3, emel: 4, hash: 8, status: 9, aktif: 10, tamat: 11 }; // index 0-based
+  "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Ditebus Pada", "Catatan Admin"];
+const RV = { kod: 1, nama: 2, wa: 3, emel: 4, hash: 8, status: 9, aktif: 10, tamat: 11, tebus: 12 }; // index 0-based
 const WA_ADMIN = "60127976184";
 const RV_HARI = 30;
 
@@ -207,7 +211,7 @@ function rvSheet() {
     sh.appendRow(RV_HEAD);
     sh.setFrozenRows(1);
     const rule = SpreadsheetApp.newDataValidation()
-      .requireValueInList(["Menunggu Semakan", "Lulus", "Ditolak"], true).build();
+      .requireValueInList(["Menunggu Semakan", "Lulus", "Ditolak", "Ditebus"], true).build();
     sh.getRange("J2:J").setDataValidation(rule);
   }
   return sh;
@@ -295,11 +299,34 @@ function semakVoucher(p) {
   rows.forEach(function (r) {
     if (r[RV.kod] === kod) {
       out.push({ kod: r[RV.kod], nama: String(r[2]).split(" ")[0], status: rvStatus(r),
-        aktif: fmtTarikh(r[RV.aktif]), tamat: fmtTarikh(r[RV.tamat]) });
+        aktif: fmtTarikh(r[RV.aktif]), tamat: fmtTarikh(r[RV.tamat]),
+        tebus: r[RV.tebus] instanceof Date ? Utilities.formatDate(r[RV.tebus], "Asia/Kuala_Lumpur", "dd/MM/yyyy h:mm a") : "" });
     }
   });
   if (!out.length) return { ok: false, error: "Voucher tidak dijumpai." };
   return { ok: true, voucher: out };
+}
+
+// POST jenis=tebus&kod=...  (sekali guna)
+function handleTebus(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    const sh = rvSheet(), rows = rvRows(sh), kod = String(e.parameter.kod || "").toUpperCase().trim();
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i][RV.kod] !== kod) continue;
+      const st = rvStatus(rows[i]);
+      if (st !== "Lulus") return response({ ok: false, status: st, error: "Voucher tidak boleh ditebus (status: " + st + ")." });
+      sh.getRange(i + 2, RV.status + 1).setValue("Ditebus");
+      sh.getRange(i + 2, RV.tebus + 1).setValue(new Date());
+      return response({ ok: true });
+    }
+    return response({ ok: false, error: "Voucher tidak dijumpai." });
+  } catch (error) {
+    return response({ ok: false, error: error.message });
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 // Trigger boleh-pasang (dipasang oleh setupReview): bila admin tukar Status ke "Lulus"
@@ -321,7 +348,6 @@ function onEditReview(e) {
 function emelVoucher(emel, nama, kod, jenis, tamat) {
   if (!emel) return;
   const semak = "https://kompas.testpaper.com.my/share-review/?kod=" + kod;
-  const tebus = "https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent("Salam Admin Testpaper, saya nak tebus Voucher RM5 kod " + kod + " untuk pembelian di testpaper.com.my.");
   const box = '<div style="border:3px dashed #15803d;border-radius:16px;padding:16px;text-align:center;background:#f0fdf4;margin:16px 0">'
     + '<div style="font-size:36px;font-weight:700;color:#0b5d2a">RM5</div>'
     + '<div style="font:700 24px monospace;letter-spacing:2px;margin:8px 0">' + kod + '</div></div>';
@@ -336,7 +362,7 @@ function emelVoucher(emel, nama, kod, jenis, tamat) {
     subj = "Voucher RM5 Testpaper anda sudah AKTIF";
     body = "<p>Hai " + esc(nama) + ",</p><p>Review anda telah disahkan. Voucher anda kini <b>aktif</b>:</p>" + box
       + "<p>Sah sehingga <b>" + fmtTarikh(tamat) + "</b>. Min. belanja RM20 untuk apa sahaja produk di testpaper.com.my. Sekali guna.</p>"
-      + btn(tebus, "Tebus Voucher (WhatsApp Admin)");
+      + btn(semak, "Tebus Voucher");
   } else {
     subj = "Tuntutan Voucher RM5 Testpaper";
     body = "<p>Hai " + esc(nama) + ",</p><p>Maaf, tuntutan voucher <b>" + kod + "</b> tidak dapat diluluskan kerana review tidak dapat disahkan.</p>"

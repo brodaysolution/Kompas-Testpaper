@@ -19,6 +19,12 @@ function doPost(e) {
   if (e && e.parameter && e.parameter.jenis === "scan") {
     return handleScan(e);
   }
+  if (e && e.parameter && e.parameter.jenis === "review") {
+    return handleReview(e);
+  }
+  if (e && e.parameter && e.parameter.jenis === "tebus") {
+    return handleTebus(e);
+  }
   try {
     const data = JSON.parse(e.postData.contents || "{}");
     if (data.secret !== WEBHOOK_SECRET) {
@@ -122,6 +128,9 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.action === "slots") {
     return response({ ok: true, slots: slotCounts() });
   }
+  if (e && e.parameter && e.parameter.action === "voucher") {
+    return response(semakVoucher(e.parameter));
+  }
   return response({ ok: true, message: "Testpaper registration webhook aktif." });
 }
 
@@ -175,4 +184,183 @@ function esc(v) {
 function testTelegram() {
   notifyTelegram({ nama: "TEST", anak: "Anak Test", tahap: "Tahun 6", wa: "0123456789", emel: "test@test.com",
     servis: "Saringan RIASEC", tarikh: "2026-11-28", masa: "09:00" }, false);
+}
+
+// ===== Review & Voucher RM5 (kompas.testpaper.com.my/review-done) =====
+// Aliran (Cara C): customer hantar review + screenshot -> kod unik dijana terus (status "Menunggu Semakan")
+// -> admin semak dalam 48 jam: tukar lajur Status ke "Lulus" atau "Ditolak" dalam tab "Review Voucher"
+// -> onEdit isi Tarikh Aktif & Tamat (30 hari). Voucher: RM5, min belanja RM20, sekali guna.
+// Script Properties tambahan:
+//   REVIEW_FOLDER = ID folder Google Drive untuk simpan screenshot (pilihan; kalau kosong guna root Drive)
+//   STAFF_PIN     = PIN staf untuk tebus voucher di page /review-done (tab Staf)
+// PENTING: selepas tambah kod ini, jalankan setupReview() sekali (Run) untuk beri kebenaran Drive.
+const RV_SHEET = "Review Voucher";
+const RV_HEAD = ["Masa", "Kod Voucher", "Nama", "WhatsApp", "Emel", "No. Order", "Platform Review",
+  "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Ditebus Pada", "Order Tebus", "Catatan Admin"];
+const RV = { kod: 1, wa: 3, order: 5, hash: 9, status: 10, aktif: 11, tamat: 12, tebus: 13, orderTebus: 14 }; // index 0-based
+const RV_HARI = 30;
+
+function rvSheet() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sh = ss.getSheetByName(RV_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(RV_SHEET);
+    sh.appendRow(RV_HEAD);
+    sh.setFrozenRows(1);
+    const rule = SpreadsheetApp.newDataValidation()
+      .requireValueInList(["Menunggu Semakan", "Lulus", "Ditolak", "Ditebus"], true).build();
+    sh.getRange("K2:K").setDataValidation(rule);
+  }
+  return sh;
+}
+
+function rvRows(sh) {
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, RV_HEAD.length).getValues();
+}
+
+function normWa(v) {
+  let d = String(v || "").replace(/\D/g, "");
+  if (d.indexOf("60") === 0) d = d.slice(1);
+  return d; // cth 0123456789
+}
+function normOrder(v) { return String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+
+function genKod(existing) {
+  const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // tiada 0/O/1/I/L
+  for (let n = 0; n < 50; n++) {
+    let k = "";
+    for (let i = 0; i < 8; i++) k += A.charAt(Math.floor(Math.random() * A.length));
+    k = "KMP-" + k.slice(0, 4) + "-" + k.slice(4);
+    if (!existing[k]) return k;
+  }
+  throw new Error("Gagal jana kod");
+}
+
+function handleReview(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    const p = e.parameter;
+    const wa = normWa(p.wa), order = normOrder(p.order);
+    if (!p.nama || wa.length < 9 || !order || !p.platform || !p.img) {
+      return response({ ok: false, error: "Sila lengkapkan semua maklumat." });
+    }
+    const sh = rvSheet(), rows = rvRows(sh);
+    const blob = Utilities.newBlob(Utilities.base64Decode(String(p.img).replace(/^data:[^,]+,/, "")),
+      "image/jpeg", order + "_" + wa + ".jpg");
+    const hash = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, blob.getBytes())
+      .map(function (b) { return ((b + 256) % 256).toString(16).padStart(2, "0"); }).join("");
+    const kods = {};
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      kods[r[RV.kod]] = 1;
+      if (/ditolak/i.test(r[RV.status])) continue;
+      if (normWa(r[RV.wa]) === wa) return response({ ok: false, dup: true, kod: r[RV.kod],
+        error: "Nombor WhatsApp ini sudah menuntut voucher." });
+      if (normOrder(r[RV.order]) === order) return response({ ok: false, dup: true,
+        error: "No. Order ini sudah digunakan untuk menuntut voucher." });
+      if (r[RV.hash] === hash) return response({ ok: false,
+        error: "Screenshot ini sudah pernah dihantar. Sila guna screenshot review anda sendiri." });
+    }
+    const folderId = PropertiesService.getScriptProperties().getProperty("REVIEW_FOLDER");
+    const folder = folderId ? DriveApp.getFolderById(folderId) : DriveApp.getRootFolder();
+    const file = folder.createFile(blob);
+    const kod = genKod(kods);
+    sh.appendRow([new Date(), kod, p.nama, "'" + wa, p.emel || "", "'" + order, p.platform,
+      p.link || "", file.getUrl(), hash, "Menunggu Semakan", "", "", "", "", ""]);
+    try { notifyReview(p, kod, wa, file.getUrl()); } catch (err) { console.error(err); }
+    return response({ ok: true, kod: kod, status: "Menunggu Semakan" });
+  } catch (error) {
+    return response({ ok: false, error: error.message });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function fmtTarikh(d) { return d instanceof Date ? Utilities.formatDate(d, "Asia/Kuala_Lumpur", "dd/MM/yyyy") : String(d || ""); }
+
+function rvStatus(r) {
+  let s = String(r[RV.status] || "Menunggu Semakan");
+  if (/^lulus$/i.test(s) && r[RV.tamat] instanceof Date && new Date() > r[RV.tamat]) s = "Tamat Tempoh";
+  return s;
+}
+
+// GET ?action=voucher&kod=KMP-XXXX-XXXX  atau  &wa=0123456789
+function semakVoucher(p) {
+  const rows = rvRows(rvSheet());
+  const kod = String(p.kod || "").toUpperCase().trim(), wa = normWa(p.wa);
+  if (!kod && wa.length < 9) return { ok: false, error: "Masukkan kod voucher atau no. WhatsApp." };
+  const out = [];
+  rows.forEach(function (r) {
+    if ((kod && r[RV.kod] === kod) || (!kod && normWa(r[RV.wa]) === wa)) {
+      out.push({ kod: r[RV.kod], nama: String(r[2]).split(" ")[0], status: rvStatus(r),
+        aktif: fmtTarikh(r[RV.aktif]), tamat: fmtTarikh(r[RV.tamat]), tebus: fmtTarikh(r[RV.tebus]) });
+    }
+  });
+  if (!out.length) return { ok: false, error: "Voucher tidak dijumpai." };
+  return { ok: true, voucher: out };
+}
+
+// POST jenis=tebus&pin=...&kod=...&order=...  (staf tanda voucher sudah diguna)
+function handleTebus(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    const p = e.parameter;
+    const pin = PropertiesService.getScriptProperties().getProperty("STAFF_PIN");
+    if (!pin || String(p.pin) !== pin) return response({ ok: false, error: "PIN staf salah." });
+    const sh = rvSheet(), rows = rvRows(sh), kod = String(p.kod || "").toUpperCase().trim();
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i][RV.kod] !== kod) continue;
+      const s = rvStatus(rows[i]);
+      if (s !== "Lulus") return response({ ok: false, error: "Voucher tidak boleh ditebus (status: " + s + ")." });
+      sh.getRange(i + 2, RV.status + 1).setValue("Ditebus");
+      sh.getRange(i + 2, RV.tebus + 1).setValue(new Date());
+      sh.getRange(i + 2, RV.orderTebus + 1).setValue("'" + (p.order || ""));
+      return response({ ok: true, kod: kod });
+    }
+    return response({ ok: false, error: "Voucher tidak dijumpai." });
+  } catch (error) {
+    return response({ ok: false, error: error.message });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Bila admin tukar Status ke "Lulus" -> isi Tarikh Aktif & Tamat (+30 hari)
+function onEdit(e) {
+  const sh = e.range.getSheet();
+  if (sh.getName() !== RV_SHEET || e.range.getColumn() !== RV.status + 1 || e.range.getRow() < 2) return;
+  if (/^lulus$/i.test(String(e.value || ""))) {
+    const row = e.range.getRow();
+    if (!sh.getRange(row, RV.aktif + 1).getValue()) {
+      const now = new Date();
+      sh.getRange(row, RV.aktif + 1).setValue(now);
+      sh.getRange(row, RV.tamat + 1).setValue(new Date(now.getTime() + RV_HARI * 864e5));
+    }
+  }
+}
+
+function notifyReview(p, kod, wa, url) {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty("TG_TOKEN"), chat = props.getProperty("TG_CHAT");
+  if (!token || !chat) return;
+  const text = ["⭐ <b>REVIEW BARU - PERLU SEMAK</b>", "",
+    "👤 " + esc(p.nama), "📱 <a href=\"https://wa.me/6" + wa + "\">" + esc(wa) + "</a>",
+    "🧾 Order: " + esc(p.order), "🌐 " + esc(p.platform),
+    p.link ? "🔗 " + esc(p.link) : "", "🖼 <a href=\"" + url + "\">Screenshot</a>",
+    "🎟 " + kod, "", "Tukar Status ke <b>Lulus</b> / <b>Ditolak</b> dalam tab \"" + RV_SHEET + "\" (dalam 48 jam)."
+  ].filter(String).join("\n");
+  UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+    method: "post", contentType: "application/json", muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: chat, text: text, parse_mode: "HTML", disable_web_page_preview: true }),
+  });
+}
+
+// Run sekali: cipta tab & minta kebenaran Drive
+function setupReview() {
+  rvSheet();
+  DriveApp.getRootFolder();
+  Logger.log("Tab '" + RV_SHEET + "' sedia.");
 }

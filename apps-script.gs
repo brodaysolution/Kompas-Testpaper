@@ -205,12 +205,12 @@ const WA_ADMIN = "60127976184";
 const SHOP_URL = "https://shop.testpaper.com.my";
 const LANGKAH_TEBUS = [
   "Salin Kod Baucar untuk tebus rebat RM5 dengan min pembelian RM20.",
-  "Layari pautan <a href=\"https://shop.testpaper.com.my\">shop.testpaper.com.my</a> untuk carian produk &amp; <b>Add to cart</b>.",
-  "Klik butang <b>In Cart</b> 🛒",
-  "Isi details anda: <b>Nama, Email &amp; No. Tel WhatsApp</b> dengan betul.",
-  "Masukkan Kod Baucar di \"<b>Enter Code Voucher</b>\".",
+  "Layari Pautan <a href=\"https://shop.testpaper.com.my\">shop.testpaper.com.my</a> untuk carian produk &amp; Add to cart",
+  "Klik butang <b>In Cart</b>",
+  "Isi details anda : <b>Nama,Email &amp; No.Tel</b> whatsapp dengan betul.",
+  "Masukkan Kod Baucar di \"<b>Enter Code Voucher</b>\"",
   "Klik butang <b>Checkout</b> untuk bayaran.",
-  "Selepas pembayaran berjaya, layari <a href=\"https://shop.testpaper.com.my/login\">shop.testpaper.com.my/login</a> untuk akses atau muat turun bahan pembelian.",
+  "Selepas pembayaran berjaya, layari <a href=\"https://shop.testpaper.com.my/login\">https://shop.testpaper.com.my/login</a> untuk akses atau muat turun bahan pembelian.",
 ];
 const EMEL_DARI = "testpaper.edu@gmail.com";
 const RV_HARI = 30;
@@ -445,9 +445,9 @@ function emelVoucher(emel, nama, kod, jenis, tamat) {
       + "<p>Review anda akan disemak dalam tempoh <b>48 jam</b>. Selepas disahkan, kami akan emel <b>kod voucher</b> beserta cara menggunakannya.</p>";
   } else if (jenis === "lulus") {
     subj = "Voucher RM5 Testpaper anda sudah AKTIF";
-    body = "<p>Salam Hai " + esc(nama) + ",</p><p>Voucher anda kini <b>aktif</b>:</p>" + box
-      + "<p>Sah sehingga <b>" + fmtTarikh(tamat) + "</b>. Min. belanja RM20 untuk semua produk di Testpaper.</p>"
-      + "<p>Untuk tebus Kod Baucar, boleh ikuti langkah² seperti di bawah ya 👇</p><ol style=\"padding-left:20px\">"
+    body = "<p>Salam Hai " + esc(nama) + ",</p><p>Voucher anda kini aktif:</p>" + box
+      + "<p>Sah sehingga " + fmtTarikh(tamat) + ". Min. belanja RM20 untuk semua produk di Testpaper</p>"
+      + "<p><b>Untuk tebus Kod Baucar, boleh ikuti langkah² seperti dibawah ya.</b></p><ol style=\"padding-left:20px\">"
       + LANGKAH_TEBUS.map(function (l) { return "<li style=\"margin-bottom:8px\">" + l + "</li>"; }).join("")
       + "</ol>" + btn(SHOP_URL, "Tebus Baucar RM5 sekarang");
   } else {

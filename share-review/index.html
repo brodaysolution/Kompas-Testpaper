@@ -77,8 +77,9 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
   <label class="t">Tinggal di negeri mana?</label>
   <select name="negeri" required><option value="">- Pilih negeri -</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Labuan</option><option>W.P. Putrajaya</option><option>Luar Negara</option></select>
   <label class="t">Tahun lahir anak <small>(boleh tambah lebih dari seorang)</small></label>
-  <div id="anakList"></div>
-  <button type="button" class="addk" id="addAnak">+ Tambah anak</button>
+  <div id="anakBox"><div id="anakList"></div>
+  <button type="button" class="addk" id="addAnak">+ Tambah anak</button></div>
+  <label class="chk" style="margin-top:10px"><input type="checkbox" id="tiadaAnak"><span>Tiada anak</span></label>
   <label class="t">Platform review</label>
   <select name="platform" required><option value="">- Pilih -</option><option>Google Reviews</option><option>Facebook</option></select>
   <label class="t">Link review <small>(pilihan)</small></label><input name="link" type="url" placeholder="https://">
@@ -152,12 +153,14 @@ function renderAnak(){
  qa('#anakList [data-rm]').forEach(x=>x.onclick=()=>{ANAK.splice(+x.dataset.rm,1);renderAnak()});
 }
 $('#addAnak').onclick=()=>{ANAK.push(null);renderAnak()};
+$('#tiadaAnak').onchange=e=>$('#anakBox').classList.toggle('hide',e.target.checked);
 renderAnak();
 $('#f').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const err=$('#err');
  if(!f.nama||!f.platform)return showErr(err,'Sila lengkapkan semua maklumat.');
  if(!f.negeri)return showErr(err,'Sila pilih negeri.');
- if(ANAK.some(x=>!x))return showErr(err,'Sila pilih tahun lahir setiap anak.');
- f.anak=ANAK.join(', ');
+ const tiada=$('#tiadaAnak').checked;
+ if(!tiada&&ANAK.some(x=>!x))return showErr(err,'Sila pilih tahun lahir setiap anak, atau tandakan Tiada anak.');
+ f.anak=tiada?'Tiada anak':ANAK.join(', ');
  if(f.wa.replace(/\D/g,'').length<9)return showErr(err,'No. WhatsApp tidak sah.');
  if(!/^\S+@\S+\.\S+$/.test(f.emel||''))return showErr(err,'Emel tidak sah.');
  if(!IMG)return showErr(err,'Sila muat naik screenshot review.');

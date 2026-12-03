@@ -186,13 +186,13 @@ function testTelegram() {
     servis: "Saringan RIASEC", tarikh: "2026-11-28", masa: "09:00" }, false);
 }
 
-// ===== Review & Voucher RM5 (kompas.testpaper.com.my/review-done) =====
+// ===== Review & Voucher RM5 (kompas.testpaper.com.my/share-review) =====
 // Aliran (Cara C): customer hantar review + screenshot -> kod unik dijana terus (status "Menunggu Semakan")
 // -> admin semak dalam 48 jam: tukar lajur Status ke "Lulus" atau "Ditolak" dalam tab "Review Voucher"
 // -> onEdit isi Tarikh Aktif & Tamat (30 hari). Voucher: RM5, min belanja RM20, sekali guna.
 // Script Properties tambahan:
 //   REVIEW_FOLDER = ID folder Google Drive untuk simpan screenshot (pilihan; kalau kosong guna root Drive)
-//   STAFF_PIN     = PIN staf untuk tebus voucher di page /review-done (tab Staf)
+//   STAFF_PIN     = PIN staf untuk tebus voucher di page /share-review (tab Staf)
 // PENTING: selepas tambah kod ini, jalankan setupReview() sekali (Run) untuk beri kebenaran Drive.
 const RV_SHEET = "Review Voucher";
 const RV_HEAD = ["Masa", "Kod Voucher", "Nama", "WhatsApp", "Emel", "No. Order", "Platform Review",

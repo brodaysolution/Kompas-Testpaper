@@ -56,7 +56,7 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
   <li>Screenshot review anda.</li>
   <li>Isi borang &amp; muat naik screenshot. Selepas disahkan, kod voucher RM5 dihantar ke <b>emel</b> anda.</li>
   <li>Kami akan semak review anda dalam tempoh <b>48 jam</b>. Selepas lulus, voucher akan <b>aktif selama 30 hari</b>.</li>
-  <li>Bila sudah aktif, tekan butang <b>Tebus Voucher</b> dalam emel. Anda akan disambungkan ke WhatsApp Admin Testpaper untuk guna voucher pada apa sahaja produk di <b>testpaper.com.my</b>. <b>Sekali guna sahaja.</b></li>
+  <li>Tebus kod voucher di <b>shop.testpaper.com.my</b>: masukkan kod di ruangan <b>Enter Code Voucher</b> semasa checkout. <b>Sekali guna sahaja.</b></li>
  </ol>
  <div class="plat">
   <a id="lnGoogle" target="_blank" rel="noopener"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Kongsi di Google Reviews</span></a>
@@ -98,10 +98,10 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
 <div class="card">
  <h3 style="margin-top:0">Terma & Syarat</h3>
  <ul class="tnc">
-  <li>Voucher RM5 untuk pembelian apa sahaja produk di website testpaper.com.my dengan belanja minimum RM20.</li>
+  <li>Voucher RM5 untuk pembelian semua produk di shop.testpaper.com.my dengan belanja minimum RM20.</li>
   <li>Satu voucher bagi setiap No. WhatsApp dan setiap emel.</li>
   <li>Voucher aktif selepas review disahkan (dalam 48 jam) dan sah selama 30 hari.</li>
-  <li>Sekali guna sahaja: voucher dikira digunakan sebaik butang Tebus Voucher ditekan. Tidak boleh ditukar kepada tunai atau digabung dengan voucher lain.</li>
+  <li>Sekali guna sahaja. Tidak boleh ditukar kepada tunai atau digabung dengan voucher lain.</li>
   <li>Voucher diberi untuk maklum balas jujur, tidak kira penarafan yang diberi.</li>
   <li>Testpaper berhak menolak tuntutan yang tidak sah atau screenshot palsu.</li>
  </ul>
@@ -118,7 +118,6 @@ const WA_ADMIN='60127976184';
 // ====================
 const $=s=>document.querySelector(s);
 $('#lnGoogle').href=LINK.google;$('#lnFb').href=LINK.fb;
-const waTebus=k=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Admin Testpaper, saya nak tebus Voucher RM5 kod '+k+' untuk pembelian di testpaper.com.my.\nSemak: https://kompas.testpaper.com.my/share-review/?kod='+k);
 const waClaim=f=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Admin Testpaper, saya '+f.nama+' dah tulis review di '+f.platform+' dan nak dapatkan Voucher RM5.\nNo. WhatsApp: '+f.wa+'\nEmel: '+f.emel);
 const waHelp=k=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Admin Testpaper, saya perlukan bantuan berkenaan Voucher Review Testpaper'+(k?' ('+k+')':'')+'.');
 $('#fab').href=waHelp();
@@ -152,13 +151,8 @@ $('#qb').onclick=async()=>{const q=$('#q').value.trim();if(!q)return;showErr($('
  try{const r=await fetch(SHEET_URL+'?action=voucher&kod='+encodeURIComponent(q));const j=await r.json();
   if(!j.ok)showErr($('#qerr'),j.error);
   else $('#qout').innerHTML=j.voucher.map(v=>`<div class="vc"><div class="amt">RM5</div><div class="kod">${v.kod}</div><span class="st ${cls(v.status)}">${label(v.status)}</span>
-   <p class="mini">${/menunggu/i.test(v.status)?'Review sedang disemak (dalam 48 jam).':/^lulus$/i.test(v.status)?'Aktif '+v.aktif+' hingga <b>'+v.tamat+'</b>. Min. belanja RM20.<button class="btn wa tb" data-k="'+v.kod+'">Tebus Voucher</button>Sekali guna. Selepas ditekan, voucher tidak boleh digunakan lagi.':/ditebus/i.test(v.status)?'Telah ditebus pada <b>'+v.tebus+'</b>.':/tamat/i.test(v.status)?'Tamat pada '+v.tamat+'.':'Tuntutan tidak diluluskan. Hubungi Admin Testpaper untuk maklumat.'}</p></div>`).join('');
+   <p class="mini">${/menunggu/i.test(v.status)?'Review sedang disemak (dalam 48 jam).':/^lulus$/i.test(v.status)?'Aktif '+v.aktif+' hingga <b>'+v.tamat+'</b>. Min. belanja RM20.<a class="btn wa" href="https://shop.testpaper.com.my" target="_blank" rel="noopener">Tebus Baucar RM5 sekarang</a>Masukkan kod di ruangan <b>Enter Code Voucher</b> semasa checkout. Sekali guna.':/ditebus/i.test(v.status)?'Telah ditebus pada <b>'+v.tebus+'</b>.':/tamat/i.test(v.status)?'Tamat pada '+v.tamat+'.':'Tuntutan tidak diluluskan. Hubungi Admin Testpaper untuk maklumat.'}</p></div>`).join('');
  }catch(_){showErr($('#qerr'),'Ralat rangkaian. Sila cuba lagi.')}$('#qb').disabled=false};
-$('#qout').onclick=e=>{const b=e.target.closest('.tb');if(!b)return;const k=b.dataset.k;
- if(!confirm('Tebus voucher '+k+' sekarang? Voucher hanya boleh digunakan sekali.'))return;
- b.disabled=true;b.textContent='Membuka WhatsApp...';
- try{fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({jenis:'tebus',kod:k}),keepalive:true}).then(r=>r.json()).then(j=>{if(!j.ok)alert(j.error);$('#qb').click()}).catch(()=>{})}catch(_){}
- const u=waTebus(k);if(!window.open(u,'_blank'))location.href=u};
 const pk=new URLSearchParams(location.search).get('kod');if(pk){$('#q').value=pk;document.querySelector('[data-t=semak]').click();$('#qb').click()}
 
 </script>

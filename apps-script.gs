@@ -201,11 +201,16 @@ const RV_HEAD = ["Masa", "Kod Voucher", "Nama", "WhatsApp", "Emel", "Platform Re
   "Link Review", "Screenshot", "Hash Gambar", "Status", "Tarikh Aktif", "Tamat", "Ditebus Pada", "Catatan Admin"];
 const RV = { kod: 1, nama: 2, wa: 3, emel: 4, hash: 8, status: 9, aktif: 10, tamat: 11, tebus: 12 }; // index 0-based
 const WA_ADMIN = "60127976184";
-// Langkah guna voucher dalam emel "Lulus". {KOD} diganti dengan kod customer. (Sementara - tunggu langkah sebenar)
+// Langkah tebus dalam emel "Lulus"
+const SHOP_URL = "https://shop.testpaper.com.my";
 const LANGKAH_TEBUS = [
-  "Layari <a href=\"https://testpaper.com.my\">testpaper.com.my</a> dan pilih produk (min. RM20).",
-  "Di halaman checkout, masukkan kod {KOD} di ruangan kupon/voucher.",
-  "Tekan Apply dan teruskan pembayaran.",
+  "Salin Kod Baucar untuk tebus rebat RM5 dengan min pembelian RM20.",
+  "Layari pautan <a href=\"https://shop.testpaper.com.my\">shop.testpaper.com.my</a> untuk carian produk &amp; <b>Add to cart</b>.",
+  "Klik butang <b>In Cart</b> 🛒",
+  "Isi details anda: <b>Nama, Email &amp; No. Tel WhatsApp</b> dengan betul.",
+  "Masukkan Kod Baucar di \"<b>Enter Code Voucher</b>\".",
+  "Klik butang <b>Checkout</b> untuk bayaran.",
+  "Selepas pembayaran berjaya, layari <a href=\"https://shop.testpaper.com.my/login\">shop.testpaper.com.my/login</a> untuk akses atau muat turun bahan pembelian.",
 ];
 const EMEL_DARI = "testpaper.edu@gmail.com";
 const RV_HARI = 30;
@@ -440,11 +445,11 @@ function emelVoucher(emel, nama, kod, jenis, tamat) {
       + "<p>Review anda akan disemak dalam tempoh <b>48 jam</b>. Selepas disahkan, kami akan emel <b>kod voucher</b> beserta cara menggunakannya.</p>";
   } else if (jenis === "lulus") {
     subj = "Voucher RM5 Testpaper anda sudah AKTIF";
-    body = "<p>Hai " + esc(nama) + ",</p><p>Review anda telah disahkan. Ini kod Voucher RM5 anda:</p>" + box
-      + "<p>Sah sehingga <b>" + fmtTarikh(tamat) + "</b>. Min. belanja RM20. Sekali guna.</p>"
-      + "<p style=\"font-weight:700;margin-bottom:6px\">Cara guna voucher:</p><ol style=\"padding-left:20px;margin-top:0\">"
-      + LANGKAH_TEBUS.map(function (l) { return "<li style=\"margin-bottom:6px\">" + l.replace("{KOD}", "<b>" + kod + "</b>") + "</li>"; }).join("")
-      + "</ol>";
+    body = "<p>Salam Hai " + esc(nama) + ",</p><p>Voucher anda kini <b>aktif</b>:</p>" + box
+      + "<p>Sah sehingga <b>" + fmtTarikh(tamat) + "</b>. Min. belanja RM20 untuk semua produk di Testpaper.</p>"
+      + "<p>Untuk tebus Kod Baucar, boleh ikuti langkah² seperti di bawah ya 👇</p><ol style=\"padding-left:20px\">"
+      + LANGKAH_TEBUS.map(function (l) { return "<li style=\"margin-bottom:8px\">" + l + "</li>"; }).join("")
+      + "</ol>" + btn(SHOP_URL, "Tebus Baucar RM5 sekarang");
   } else {
     subj = "Tuntutan Voucher RM5 Testpaper";
     body = "<p>Hai " + esc(nama) + ",</p><p>Maaf, tuntutan Voucher RM5 anda tidak dapat diluluskan kerana review tidak dapat disahkan.</p>"

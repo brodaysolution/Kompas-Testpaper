@@ -143,13 +143,13 @@ $('#f').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new For
  }catch(_){showErr(err,'Ralat rangkaian. Sila cuba lagi atau WhatsApp Admin Testpaper.')}
  $('#sb').disabled=false;$('#sb').textContent='Tuntut Voucher RM5'};
 
-const cls=s=>/lulus/i.test(s)?'l':/menunggu/i.test(s)?'p':/ditebus/i.test(s)?'d':'x';
+const cls=s=>/lulus/i.test(s)?'l':/menunggu/i.test(s)?'p':'x';
 const label=s=>/^lulus$/i.test(s)?'Aktif':s;
 $('#qb').onclick=async()=>{const q=$('#q').value.trim();if(!q)return;showErr($('#qerr'),'');$('#qout').innerHTML='';$('#qb').disabled=true;
  try{const r=await fetch(SHEET_URL+'?action=voucher&kod='+encodeURIComponent(q));const j=await r.json();
   if(!j.ok)showErr($('#qerr'),j.error);
   else $('#qout').innerHTML=j.voucher.map(v=>`<div class="vc"><div class="amt">RM5</div><div class="kod">${v.kod}</div><span class="st ${cls(v.status)}">${label(v.status)}</span>
-   <p class="mini">${/menunggu/i.test(v.status)?'Review sedang disemak (dalam 48 jam).':/^lulus$/i.test(v.status)?'Aktif '+v.aktif+' hingga <b>'+v.tamat+'</b>. Min. belanja RM20.<a class="btn wa" target="_blank" rel="noopener" href="'+waTebus(v.kod)+'">Tebus Voucher</a>':/ditebus/i.test(v.status)?'Telah digunakan pada '+v.tebus+'.':/tamat/i.test(v.status)?'Tamat pada '+v.tamat+'.':'Tuntutan tidak diluluskan. Hubungi Admin Testpaper untuk maklumat.'}</p></div>`).join('');
+   <p class="mini">${/menunggu/i.test(v.status)?'Review sedang disemak (dalam 48 jam).':/^lulus$/i.test(v.status)?'Aktif '+v.aktif+' hingga <b>'+v.tamat+'</b>. Min. belanja RM20.<a class="btn wa" target="_blank" rel="noopener" href="'+waTebus(v.kod)+'">Tebus Voucher</a>':/tamat/i.test(v.status)?'Tamat pada '+v.tamat+'.':'Tuntutan tidak diluluskan. Hubungi Admin Testpaper untuk maklumat.'}</p></div>`).join('');
  }catch(_){showErr($('#qerr'),'Ralat rangkaian. Sila cuba lagi.')}$('#qb').disabled=false};
 const pk=new URLSearchParams(location.search).get('kod');if(pk){$('#q').value=pk;document.querySelector('[data-t=semak]').click();$('#qb').click()}
 

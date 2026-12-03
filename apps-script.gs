@@ -193,7 +193,7 @@ function testTelegram() {
 // Tebus (sekali guna, automatik): customer tekan "Tebus Voucher" -> status jadi "Ditebus" + masa,
 // kemudian WhatsApp Admin (0127976184) dengan link semak. Admin buka link: masa tebus mesti baru sahaja.
 // Script Properties tambahan:
-//   REVIEW_FOLDER = ID folder Google Drive untuk simpan screenshot (pilihan; kalau kosong guna root Drive)
+//   REVIEW_FOLDER = ID folder screenshot (dicipta automatik oleh setupReview)
 // PENTING: selepas tambah kod ini, jalankan setupReview() sekali (Run) untuk beri kebenaran Drive & Gmail
 // dan pasang trigger onEditReview.
 const RV_SHEET = "Review Voucher";
@@ -392,7 +392,12 @@ function notifyReview(p, kod, wa, url) {
 // Run sekali: cipta tab, minta kebenaran Drive/Gmail & pasang trigger onEditReview
 function setupReview() {
   rvSheet();
-  DriveApp.getRootFolder();
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty("REVIEW_FOLDER")) {
+    const f = DriveApp.createFolder("Screenshot Review Voucher");
+    props.setProperty("REVIEW_FOLDER", f.getId());
+    Logger.log("Folder screenshot: " + f.getUrl());
+  }
   MailApp.getRemainingDailyQuota();
   const ada = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onEditReview"; });
   if (!ada) ScriptApp.newTrigger("onEditReview").forSpreadsheet(SHEET_ID).onEdit().create();

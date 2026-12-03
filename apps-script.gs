@@ -187,7 +187,7 @@ function testTelegram() {
 }
 
 // ===== Review & Voucher RM5 (kompas.testpaper.com.my/share-review) =====
-// Aliran (Cara C): customer hantar review + screenshot -> kod unik dijana terus (status "Menunggu Semakan")
+// Aliran (Cara C): customer hantar review + screenshot -> kod diambil ikut urutan dari tab "Kod Voucher" (status "Menunggu Semakan")
 // -> admin semak dalam 48 jam: tukar lajur Status ke "Lulus" atau "Ditolak" dalam tab "Review Voucher"
 // -> trigger onEditReview isi Tarikh Aktif & Tamat (30 hari) & emel customer. Voucher: RM5, min belanja RM20, sekali guna.
 // Tebus (sekali guna, automatik): customer tekan "Tebus Voucher" -> status jadi "Ditebus" + masa,
@@ -230,15 +230,73 @@ function normWa(v) {
 }
 function normEmel(v) { return String(v || "").trim().toLowerCase(); }
 
-function genKod(existing) {
-  const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // tiada 0/O/1/I/L
-  for (let n = 0; n < 50; n++) {
-    let k = "";
-    for (let i = 0; i < 8; i++) k += A.charAt(Math.floor(Math.random() * A.length));
-    k = "KMP-" + k.slice(0, 4) + "-" + k.slice(4);
-    if (!existing[k]) return k;
+// ===== Stok kod voucher (tab "Kod Voucher") =====
+// Team sistem tampal kod (dicipta di website) dalam lajur A mulai baris 2. Sistem ambil ikut urutan
+// dari atas: baris pertama yang lajur B (Status) kosong. Selepas diberi, B = "Diberi", C-E diisi.
+const KV_SHEET = "Kod Voucher";
+const KV_AMARAN = 10; // noti Telegram bila baki kod <= nilai ini
+
+function kvSheet() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sh = ss.getSheetByName(KV_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(KV_SHEET);
+    sh.appendRow(["Kod Voucher", "Status", "Diberi Kepada", "WhatsApp", "Masa Diberi"]);
+    sh.setFrozenRows(1);
   }
-  throw new Error("Gagal jana kod");
+  return sh;
+}
+
+// Pulangkan { row, kod, baki } untuk kod pertama yang belum diberi, atau null jika habis
+function kodSeterusnya() {
+  const sh = kvSheet();
+  if (sh.getLastRow() < 2) return null;
+  const v = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues();
+  let first = null, baki = 0;
+  for (let i = 0; i < v.length; i++) {
+    if (String(v[i][0]).trim() && !String(v[i][1]).trim()) {
+      baki++;
+      if (!first) first = { row: i + 2, kod: String(v[i][0]).trim() };
+    }
+  }
+  if (first) first.baki = baki - 1;
+  return first;
+}
+
+// Run sekali (atau bila stok rendah): tambah kod baru di hujung senarai, format SCORE5-XXXXX
+// (huruf/nombor tanpa 0/O/1/I/L supaya tak keliru). Kemudian team sistem import lajur A ke website.
+function janaKodVoucher() {
+  const BILANGAN = 300;
+  const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const sh = kvSheet();
+  const ada = {};
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues()
+    .forEach(function (r) { ada[String(r[0]).trim().toUpperCase()] = 1; });
+  const out = [];
+  while (out.length < BILANGAN) {
+    let k = "SCORE5-";
+    for (let i = 0; i < 5; i++) k += A.charAt(Math.floor(Math.random() * A.length));
+    if (!ada[k]) { ada[k] = 1; out.push([k]); }
+  }
+  sh.getRange(sh.getLastRow() + 1, 1, out.length, 1).setValues(out);
+  Logger.log(BILANGAN + " kod ditambah. Jumlah dalam senarai: " + (sh.getLastRow() - 1));
+}
+
+function tandaKodDiberi(k, nama, wa) {
+  kvSheet().getRange(k.row, 2, 1, 4).setValues([["Diberi", nama, "'" + wa, new Date()]]);
+}
+
+function notifyStok(baki) {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty("TG_TOKEN"), chat = props.getProperty("TG_CHAT");
+  if (!token || !chat) return;
+  const text = baki <= 0
+    ? "🚨 <b>KOD VOUCHER HABIS!</b>\nCustomer tidak dapat menuntut voucher. Sila tambah kod dalam tab \"" + KV_SHEET + "\" segera."
+    : "⚠️ <b>Stok kod voucher tinggal " + baki + "</b>\nSila tambah kod dalam tab \"" + KV_SHEET + "\".";
+  UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+    method: "post", contentType: "application/json", muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: chat, text: text, parse_mode: "HTML" }),
+  });
 }
 
 function handleReview(e) {
@@ -255,10 +313,8 @@ function handleReview(e) {
       "image/jpeg", wa + "_" + Date.now() + ".jpg");
     const hash = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, blob.getBytes())
       .map(function (b) { return ((b + 256) % 256).toString(16).padStart(2, "0"); }).join("");
-    const kods = {};
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i];
-      kods[r[RV.kod]] = 1;
       if (/ditolak/i.test(r[RV.status])) continue;
       if (normWa(r[RV.wa]) === wa) return response({ ok: false, dup: true,
         error: "Nombor WhatsApp ini sudah menuntut voucher. Semak emel anda untuk kod voucher." });
@@ -267,10 +323,17 @@ function handleReview(e) {
       if (r[RV.hash] === hash) return response({ ok: false,
         error: "Screenshot ini sudah pernah dihantar. Sila guna screenshot review anda sendiri." });
     }
+    const k = kodSeterusnya();
+    if (!k) {
+      try { notifyStok(0); } catch (err) { console.error(err); }
+      return response({ ok: false, error: "Maaf, stok voucher sedang dikemas kini. Sila WhatsApp Admin Testpaper untuk bantuan." });
+    }
     const folderId = PropertiesService.getScriptProperties().getProperty("REVIEW_FOLDER");
     const folder = folderId ? DriveApp.getFolderById(folderId) : DriveApp.getRootFolder();
     const file = folder.createFile(blob);
-    const kod = genKod(kods);
+    const kod = k.kod;
+    tandaKodDiberi(k, p.nama, wa);
+    if (k.baki <= KV_AMARAN) { try { notifyStok(k.baki); } catch (err) { console.error(err); } }
     sh.appendRow([new Date(), kod, p.nama, "'" + wa, emel, p.platform,
       p.link || "", file.getUrl(), hash, "Menunggu Semakan", "", "", "", ""]);
     try { emelVoucher(emel, p.nama, kod, "terima"); } catch (err) { console.error(err); }
@@ -291,14 +354,14 @@ function rvStatus(r) {
   return s;
 }
 
-// GET ?action=voucher&kod=KMP-XXXX-XXXX
+// GET ?action=voucher&kod=SCORE5-XXXXX
 function semakVoucher(p) {
   const rows = rvRows(rvSheet());
   const kod = String(p.kod || "").toUpperCase().trim();
   if (!kod) return { ok: false, error: "Masukkan kod voucher." };
   const out = [];
   rows.forEach(function (r) {
-    if (r[RV.kod] === kod) {
+    if (String(r[RV.kod]).trim().toUpperCase() === kod) {
       out.push({ kod: r[RV.kod], nama: String(r[2]).split(" ")[0], status: rvStatus(r),
         aktif: fmtTarikh(r[RV.aktif]), tamat: fmtTarikh(r[RV.tamat]),
         tebus: r[RV.tebus] instanceof Date ? Utilities.formatDate(r[RV.tebus], "Asia/Kuala_Lumpur", "dd/MM/yyyy h:mm a") : "" });
@@ -315,7 +378,7 @@ function handleTebus(e) {
     lock.waitLock(20000);
     const sh = rvSheet(), rows = rvRows(sh), kod = String(e.parameter.kod || "").toUpperCase().trim();
     for (let i = 0; i < rows.length; i++) {
-      if (rows[i][RV.kod] !== kod) continue;
+      if (String(rows[i][RV.kod]).trim().toUpperCase() !== kod) continue;
       const st = rvStatus(rows[i]);
       if (st !== "Lulus") return response({ ok: false, status: st, error: "Voucher tidak boleh ditebus (status: " + st + ")." });
       sh.getRange(i + 2, RV.status + 1).setValue("Ditebus");
@@ -399,6 +462,7 @@ function notifyReview(p, kod, wa, url) {
 // Run sekali: cipta tab, minta kebenaran Drive/Gmail & pasang trigger onEditReview
 function setupReview() {
   rvSheet();
+  kvSheet();
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty("REVIEW_FOLDER")) {
     const f = DriveApp.createFolder("Screenshot Review Voucher");

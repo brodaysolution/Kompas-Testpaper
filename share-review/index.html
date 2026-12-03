@@ -80,6 +80,7 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
  <h2 style="margin:0">🎉 Terima kasih!</h2>
  <div class="vc"><div class="amt">RM5</div><p style="margin:8px 0">Kod voucher telah dihantar ke<br><b id="okEmel"></b></p><span class="st p">Menunggu Semakan</span></div>
  <p>Kami akan semak review anda dalam <b>48 jam</b>. Selepas lulus, voucher <b>aktif 30 hari</b> dan anda akan terima emel pengesahan. Tak jumpa emel? Semak folder <b>Spam/Promotions</b>.</p>
+ <a class="btn wa" id="okWa" target="_blank" rel="noopener">WhatsApp tidak terbuka? Tekan sini</a>
 </div>
 </div>
 
@@ -118,6 +119,7 @@ const WA_ADMIN='60127976184';
 const $=s=>document.querySelector(s);
 $('#lnGoogle').href=LINK.google;$('#lnFb').href=LINK.fb;
 const waTebus=k=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Admin Testpaper, saya nak tebus Voucher RM5 kod '+k+' untuk pembelian di testpaper.com.my.\nSemak: https://kompas.testpaper.com.my/share-review/?kod='+k);
+const waClaim=f=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Admin Testpaper, saya '+f.nama+' dah tulis review di '+f.platform+' dan nak dapatkan Voucher RM5.\nNo. WhatsApp: '+f.wa+'\nEmel: '+f.emel);
 const waHelp=k=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Admin Testpaper, saya perlukan bantuan berkenaan Voucher Review Testpaper'+(k?' ('+k+')':'')+'.');
 $('#fab').href=waHelp();
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#claim').classList.toggle('hide',b.dataset.t!=='claim');$('#semak').classList.toggle('hide',b.dataset.t!=='semak')});
@@ -134,13 +136,14 @@ $('#f').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new For
  if(!/^\S+@\S+\.\S+$/.test(f.emel||''))return showErr(err,'Emel tidak sah.');
  if(!IMG)return showErr(err,'Sila muat naik screenshot review.');
  if(!$('#setuju').checked)return showErr(err,'Sila tandakan pengesahan.');
- showErr(err,'');$('#sb').disabled=true;$('#sb').textContent='Menghantar...';
+ showErr(err,'');const w=window.open('about:blank','_blank');$('#sb').disabled=true;$('#sb').textContent='Menghantar...';
  try{const j=await post({jenis:'review',...f,img:IMG});
   if(j.ok){$('#okEmel').textContent=f.emel;
+   const u=waClaim(f);if(w)w.location=u;else setTimeout(()=>location.href=u,1500);$('#okWa').href=u;
    $('#formCard').classList.add('hide');$('#okCard').classList.remove('hide');scrollTo(0,0);
    if(window.fbq)fbq('track','Lead');
-  }else showErr(err,j.error+(j.kod?' Kod anda: '+j.kod:''));
- }catch(_){showErr(err,'Ralat rangkaian. Sila cuba lagi atau WhatsApp Admin Testpaper.')}
+  }else{if(w)w.close();showErr(err,j.error)}
+ }catch(_){if(w)w.close();showErr(err,'Ralat rangkaian. Sila cuba lagi atau WhatsApp Admin Testpaper.')}
  $('#sb').disabled=false;$('#sb').textContent='Tuntut Voucher RM5'};
 
 const cls=s=>/lulus/i.test(s)?'l':/menunggu/i.test(s)?'p':/ditebus/i.test(s)?'d':'x';

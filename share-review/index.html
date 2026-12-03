@@ -17,7 +17,7 @@ h1{font-size:clamp(28px,7vw,40px);margin:.3em 0 .15em;line-height:1.1}h1 span{co
 .tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:10px;border:0;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;font:600 14px Poppins;cursor:pointer}.tabs button.on{background:#fff;color:var(--g1)}
 .card{background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.3);margin-bottom:20px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0 0 6px}.steps li{counter-increment:s;position:relative;padding:0 0 12px 40px}.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--g2);color:#fff;font:700 15px/28px Fredoka;text-align:center}
-.plat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}.plat a{display:block;text-align:center;padding:12px 4px;border:2px solid #bbf7d0;border-radius:14px;background:#f7fef9;text-decoration:none;color:var(--navy);font:600 13px Poppins}.plat a b{display:block;font-size:24px}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.plat a{display:block;text-align:center;padding:12px 4px;border:2px solid #bbf7d0;border-radius:14px;background:#f7fef9;text-decoration:none;color:var(--navy);font:600 13px Poppins}.plat a{display:flex;flex-direction:column;align-items:center;gap:8px}.plat svg{width:44px;height:44px}.plat small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
 label.t{display:block;font-weight:700;margin:14px 0 6px}label.t small{font-weight:400;color:var(--mut)}
 input,select{width:100%;padding:13px 15px;border:2px solid #bbf7d0;border-radius:12px;font:16px 'Poppins';background:#fff;color:var(--navy)}
 input:focus,select:focus{outline:none;border-color:var(--g2)}
@@ -51,15 +51,15 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
 <div class="card" id="formCard">
  <h2 style="margin-top:0">Cara tuntut</h2>
  <ol class="steps">
-  <li>Tulis review <b>jujur</b> tentang Testpaper yang anda beli di salah satu platform di bawah.</li>
+  <li>Tulis review <b>jujur</b> tentang produk/kelas/webinar di Testpaper yang anda dapat di salah satu platform di bawah.</li>
   <li>Screenshot review anda.</li>
-  <li>Isi borang & muat naik screenshot. Kod voucher keluar <b>serta-merta</b>.</li>
-  <li>Kami semak dalam <b>48 jam</b>. Selepas lulus, voucher <b>aktif selama 30 hari</b>.</li>
+  <li>Isi borang &amp; muat naik screenshot. Kod voucher RM5 akan keluar <b>serta-merta</b>.</li>
+  <li>Kami akan semak review anda dalam tempoh <b>48 jam</b>. Selepas lulus, voucher akan <b>aktif selama 30 hari</b>.</li>
+  <li>Boleh tebus untuk apa sahaja produk Testpaper melalui website <b>testpaper.com.my</b>.</li>
  </ol>
  <div class="plat">
-  <a id="lnGoogle" target="_blank" rel="noopener"><b>⭐</b>Google</a>
-  <a id="lnFb" target="_blank" rel="noopener"><b>👍</b>Facebook</a>
-  <a id="lnFoto" target="_blank" rel="noopener"><b>📸</b>Gambar Produk</a>
+  <a id="lnGoogle" target="_blank" rel="noopener"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Kongsi di Google Reviews</span></a>
+  <a id="lnFb" target="_blank" rel="noopener"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1877F2"/><path fill="#fff" d="M26.7 46V30.5h5.2l.8-6.1h-6V20.6c0-1.7.5-2.9 3-2.9h3.2v-5.4c-.6-.1-2.4-.2-4.6-.2-4.6 0-7.7 2.8-7.7 7.9v4.4h-5.2v6.1H20.6V46z"/></svg><span>Facebook<small>(Webinar atau Kelas Anda Sertai)</small></span></a>
  </div>
  <form id="f" novalidate>
   <label class="t">Nama penuh</label><input name="nama" required autocomplete="name">
@@ -67,7 +67,7 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
   <label class="t">Emel <small>(pilihan)</small></label><input name="emel" type="email" autocomplete="email">
   <label class="t">No. Order pembelian <small>(dalam emel/resit pesanan)</small></label><input name="order" required placeholder="cth: #12345">
   <label class="t">Platform review</label>
-  <select name="platform" required><option value="">- Pilih -</option><option>Google</option><option>Facebook Post</option><option>Gambar Produk</option></select>
+  <select name="platform" required><option value="">- Pilih -</option><option>Google Reviews</option><option>Facebook</option></select>
   <label class="t">Link review <small>(pilihan)</small></label><input name="link" type="url" placeholder="https://">
   <label class="t">Screenshot review</label><input id="img" type="file" accept="image/*" required>
   <img id="prev" class="prev hide" alt="">
@@ -105,7 +105,7 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
 <div class="card">
  <h3 style="margin-top:0">Terma & Syarat</h3>
  <ul class="tnc">
-  <li>Voucher RM5 untuk pembelian di website Testpaper dengan belanja minimum RM20.</li>
+  <li>Voucher RM5 untuk pembelian apa sahaja produk di website testpaper.com.my dengan belanja minimum RM20.</li>
   <li>Satu voucher bagi setiap No. WhatsApp dan setiap No. Order.</li>
   <li>Voucher aktif selepas review disahkan (dalam 48 jam) dan sah selama 30 hari.</li>
   <li>Sekali guna. Tidak boleh ditukar kepada tunai atau digabung dengan voucher lain.</li>
@@ -120,11 +120,11 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
 <script>
 // ===== Tetapan =====
 const SHEET_URL='https://script.google.com/macros/s/AKfycbxLRW6lBlLZzDKsvOdFophJull84e-mIwMST_63X-ZwUA2nmVt71QiDVAxUjatXebaJiQ/exec';
-const LINK={google:'https://share.google/144t7XX9y2OsN7iOZ',fb:'#',foto:'#'}; // TODO: ganti dengan URL review sebenar
+const LINK={google:'https://share.google/144t7XX9y2OsN7iOZ',fb:'#'}; // TODO: ganti dengan URL review sebenar
 const WA_ADMIN='601154026184';
 // ====================
 const $=s=>document.querySelector(s);
-$('#lnGoogle').href=LINK.google;$('#lnFb').href=LINK.fb;$('#lnFoto').href=LINK.foto;
+$('#lnGoogle').href=LINK.google;$('#lnFb').href=LINK.fb;
 const waHelp=k=>'https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Salam Cikgu Amirul, saya perlukan bantuan berkenaan Voucher Review Testpaper'+(k?' ('+k+')':'')+'.');
 $('#fab').href=waHelp();
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#claim').classList.toggle('hide',b.dataset.t!=='claim');$('#semak').classList.toggle('hide',b.dataset.t!=='semak')});

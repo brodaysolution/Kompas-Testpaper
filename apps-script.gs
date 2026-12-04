@@ -189,7 +189,7 @@ function testTelegram() {
 // ===== Review & Voucher RM5 (kompas.testpaper.com.my/share-review) =====
 // Aliran (Cara C): customer hantar review + screenshot -> kod diambil ikut urutan dari tab "Kod Voucher" (status "Menunggu Semakan")
 // -> admin semak dalam 48 jam: tukar lajur Status ke "Lulus" atau "Ditolak" dalam tab "Review Voucher"
-// -> trigger onEditReview isi Tarikh Aktif & Tamat (30 hari) & emel customer. Voucher: RM5, tiada minimum belian, sekali guna.
+// -> trigger onEditReview isi Tarikh Aktif & Tamat (tarikh tetap TAMAT_VOUCHER) & emel customer. Voucher: RM5, tiada minimum belian, sekali guna.
 // Tebus (sekali guna, automatik): customer tekan "Tebus Voucher" -> status jadi "Ditebus" + masa,
 // kemudian WhatsApp Admin (0127976184) dengan link semak. Admin buka link: masa tebus mesti baru sahaja.
 // Script Properties tambahan:
@@ -214,7 +214,9 @@ const LANGKAH_TEBUS = [
   "Selepas pembayaran berjaya, layari <a href=\"https://shop.testpaper.com.my/login\">https://shop.testpaper.com.my/login</a> untuk akses atau muat turun bahan pembelian.",
 ];
 const EMEL_DARI = "testpaper.edu@gmail.com";
-const RV_HARI = 30;
+// Tarikh tamat kod voucher (mesti sama dengan end date kupon di shop.testpaper.com.my).
+// Tuntutan baru ditutup selepas tarikh ini. Tukar di sini jika kempen dilanjutkan.
+const TAMAT_VOUCHER = new Date("2027-01-31T23:59:59+08:00");
 
 function rvSheet() {
   const ss = SpreadsheetApp.openById(SHEET_ID);
@@ -321,6 +323,9 @@ function handleReview(e) {
     if (!p.nama || wa.length < 9 || !/^\S+@\S+\.\S+$/.test(emel) || !p.platform || !p.img) {
       return response({ ok: false, error: "Sila lengkapkan semua maklumat." });
     }
+    if (new Date() > TAMAT_VOUCHER) {
+      return response({ ok: false, error: "Maaf, kempen Voucher RM5 telah tamat. Terima kasih atas sokongan anda!" });
+    }
     const sh = rvSheet(), rows = rvRows(sh);
     const blob = Utilities.newBlob(Utilities.base64Decode(String(p.img).replace(/^data:[^,]+,/, "")),
       "image/jpeg", wa + "_" + Date.now() + ".jpg");
@@ -399,7 +404,7 @@ function handleTebus(e) {
 }
 
 // Trigger boleh-pasang (dipasang oleh setupReview): bila admin tukar Status ke "Lulus"
-// -> isi Tarikh Aktif & Tamat (+30 hari) & emel customer
+// -> isi Tarikh Aktif & Tamat (TAMAT_VOUCHER) & emel customer
 function onEditReview(e) {
   const sh = e.range.getSheet();
   if (sh.getName() !== RV_SHEET || e.range.getColumn() !== RV.status + 1 || e.range.getRow() < 2) return;
@@ -423,7 +428,7 @@ function onEditReview(e) {
         sh.getRange(row, RV.kod + 1).setValue(kod);
         if (k.baki <= KV_AMARAN) { try { notifyStok(k.baki); } catch (err) { console.error(err); } }
       }
-      const now = new Date(), tamat = new Date(now.getTime() + RV_HARI * 864e5);
+      const now = new Date(), tamat = TAMAT_VOUCHER;
       sh.getRange(row, RV.aktif + 1, 1, 2).setValues([[now, tamat]]);
       try { emelVoucher(r[RV.emel], r[RV.nama], kod, "lulus", tamat); } catch (err) { console.error(err); }
     } finally {

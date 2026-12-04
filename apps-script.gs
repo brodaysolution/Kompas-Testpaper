@@ -407,7 +407,20 @@ function handleTebus(e) {
 // -> isi Tarikh Aktif & Tamat (TAMAT_VOUCHER) & emel customer
 function onEditReview(e) {
   const sh = e.range.getSheet();
-  if (sh.getName() !== RV_SHEET || e.range.getColumn() !== RV.status + 1 || e.range.getRow() < 2) return;
+  if (sh.getName() !== RV_SHEET || e.range.getRow() < 2 || e.range.getNumRows() > 1) return;
+  // Admin tukar tarikh dalam lajur "Tamat" untuk voucher yang sudah Lulus -> emel makluman lanjutan
+  if (e.range.getColumn() === RV.tamat + 1) {
+    const rr = sh.getRange(e.range.getRow(), 1, 1, RV_HEAD.length).getValues()[0];
+    const baru = rr[RV.tamat];
+    if (/^lulus$/i.test(String(rr[RV.status])) && rr[RV.kod] && baru instanceof Date) {
+      baru.setHours(23, 59, 59);
+      sh.getRange(e.range.getRow(), RV.tamat + 1).setValue(baru);
+      try { emelVoucher(rr[RV.emel], rr[RV.nama], rr[RV.kod], "lanjut", baru); } catch (err) { console.error(err); }
+      sh.getRange(e.range.getRow(), RV_CATATAN).setValue("Dilanjutkan ke " + fmtTarikh(baru) + " (emel dihantar " + fmtTarikh(new Date()) + ")");
+    }
+    return;
+  }
+  if (e.range.getColumn() !== RV.status + 1) return;
   const row = e.range.getRow();
   const r = sh.getRange(row, 1, 1, RV_HEAD.length).getValues()[0];
   if (/^lulus$/i.test(String(e.value || "")) && !r[RV.aktif]) {
@@ -457,6 +470,12 @@ function emelVoucher(emel, nama, kod, jenis, tamat) {
       + "<p><b>Untuk tebus Kod Baucar, boleh ikuti langkah² seperti dibawah ya.</b></p><ol style=\"padding-left:20px\">"
       + LANGKAH_TEBUS.map(function (l) { return "<li style=\"margin-bottom:8px\">" + l + "</li>"; }).join("")
       + "</ol>" + btn(SHOP_URL, "Tebus Baucar RM5 sekarang");
+  } else if (jenis === "lanjut") {
+    subj = "Tempoh Voucher RM5 Testpaper anda telah dilanjutkan";
+    body = "<p>Salam Hai " + esc(nama) + ",</p><p>Tempoh sah Voucher RM5 anda telah <b>dilanjutkan</b>:</p>" + box
+      + "<p>Kini sah sehingga <b>" + fmtTarikh(tamat) + "</b>. Tiada minimum belian untuk semua produk di Testpaper.</p>"
+      + "<p>Cara tebus masih sama: masukkan kod di \"<b>Enter Code Voucher</b>\" semasa checkout di shop.testpaper.com.my.</p>"
+      + btn(SHOP_URL, "Tebus Baucar RM5 sekarang");
   } else {
     subj = "Tuntutan Voucher RM5 Testpaper";
     body = "<p>Hai " + esc(nama) + ",</p><p>Maaf, tuntutan Voucher RM5 anda tidak dapat diluluskan kerana review tidak dapat disahkan.</p>"

@@ -1,7 +1,133 @@
 {
- "updated": "2026-12-02T21:23:29+00:00",
- "count": 2275,
+ "updated": "2026-12-04T20:20:27+00:00",
+ "count": 2281,
  "products": [
+  {
+   "code": "TP3419",
+   "name": "Tahun 6 :54 Set Modul PBD (9 Subjek) – Topikal 360° Mega Deals 2026",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [],
+   "levels": [],
+   "subjects": [],
+   "assessments": [],
+   "schools": [],
+   "variation": "Softcopy",
+   "price": "10000.00",
+   "selling_price": "10000.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3773",
+   "url": "https://shop.testpaper.com.my/modules/TP3419/details/tahun-6-54-set-modul-pbd-9-subjek-topikal-360-mega-deals-2026"
+  },
+  {
+   "code": "TP3418",
+   "name": "Tahun 5 : 54 Set Modul PBD (9 Subjek) – Topikal 360° Mega Deals 2026",
+   "product_type": "Modules",
+   "jenis": [
+    "Kombo",
+    "Modul"
+   ],
+   "categories": [
+    "Latihan",
+    "Kombo",
+    "Topikal"
+   ],
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "10000.00",
+   "selling_price": "10000.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3771",
+   "url": "https://shop.testpaper.com.my/modules/TP3418/details/tahun-5-54-set-modul-pbd-9-subjek-topikal-360-mega-deals-2026"
+  },
+  {
+   "code": "TP3417",
+   "name": "Tahun 4 : 54 Set Modul PBD (9 Subjek) – Topikal 360° Mega Deals 2026",
+   "product_type": "Modules",
+   "jenis": [
+    "Kombo",
+    "Modul"
+   ],
+   "categories": [
+    "Latihan",
+    "Kombo",
+    "Topikal"
+   ],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [],
+   "assessments": [
+    "Pentaksiran Bilik Darjah (PBD)"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "10000.00",
+   "selling_price": "10000.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3770",
+   "url": "https://shop.testpaper.com.my/modules/TP3417/details/tahun-4-54-set-modul-pbd-9-subjek-topikal-360-mega-deals-2026"
+  },
+  {
+   "code": "TP3416",
+   "name": "Tahun 3 : 42 Set Modul PBD (7 Subjek) – Topikal 360° Mega Deals 2026",
+   "product_type": "Modules",
+   "jenis": [
+    "Kombo",
+    "Modul"
+   ],
+   "categories": [
+    "Latihan",
+    "Kombo",
+    "Topikal"
+   ],
+   "levels": [
+    "Tahun 3"
+   ],
+   "subjects": [],
+   "assessments": [
+    "Pentaksiran Bilik Darjah (PBD)"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "10000.00",
+   "selling_price": "10000.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3766",
+   "url": "https://shop.testpaper.com.my/modules/TP3416/details/tahun-3-42-set-modul-pbd-7-subjek-topikal-360-mega-deals-2026"
+  },
+  {
+   "code": "TP3415",
+   "name": "Tahun 2 : 42 Set Modul PBD (7 Subjek) – Topikal 360° Mega Deals 2026",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [],
+   "levels": [],
+   "subjects": [],
+   "assessments": [],
+   "schools": [],
+   "variation": "Softcopy",
+   "price": "10000.00",
+   "selling_price": "10000.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3772",
+   "url": "https://shop.testpaper.com.my/modules/TP3415/details/tahun-2-42-set-modul-pbd-7-subjek-topikal-360-mega-deals-2026"
+  },
   {
    "code": "TP3421",
    "name": "Cadangan Aktiviti PdP Prasekolah 2026 : Minggu 43",
@@ -68228,6 +68354,95 @@
    "url": "https://shop.testpaper.com.my/modules/TP11/details/kalendar-akademik-kementerian-pendidikan-malaysia-edisi-testpaper"
   },
   {
+   "code": "AL3586",
+   "name": "(Khas Cuti Sekolah) : Kelas Cemerlang MPT4 2027",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Melayu",
+    "Bahasa Inggeris",
+    "Matematik",
+    "Sains"
+   ],
+   "assessments": [
+    "Matriks Pembelajaran Malaysia"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "89.00",
+   "selling_price": "55.00",
+   "percent_off": 38,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3768",
+   "url": "https://shop.testpaper.com.my/activity/AL3586/details/khas-cuti-sekolah-kelas-cemerlang-mpt4-2027"
+  },
+  {
+   "code": "AL3585",
+   "name": "(Percuma) Bengkel Math Genius : Sesuai Murid Tahun 4 , 5 dan 6",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 4",
+    "Tahun 5",
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Matematik"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "0.00",
+   "selling_price": "0.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3769",
+   "url": "https://shop.testpaper.com.my/activity/AL3585/details/percuma-bengkel-math-genius-sesuai-murid-tahun-4-5-dan-6"
+  },
+  {
+   "code": "AL3584",
+   "name": "Bengkel Smart KAFA Online 2027 : Kuasai Jawi & Teknik Kefahaman Al-Quran",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 3",
+    "Tahun 4",
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Al-Quran & Jawi"
+   ],
+   "assessments": [
+    "Ujian Penilaian Kelas KAFA (UPKK)"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "40.00",
+   "selling_price": "29.00",
+   "percent_off": 28,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3767",
+   "url": "https://shop.testpaper.com.my/activity/AL3584/details/bengkel-smart-kafa-online-2027-kuasai-jawi-teknik-kefahaman-al-quran"
+  },
+  {
    "code": "AL3412",
    "name": "Langganan Soalan Simulasi UKKM Tingkatan 1 2027 : Khas Premier Stem Excellence",
    "product_type": "Activity",
@@ -68636,70 +68851,6 @@
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3731",
    "url": "https://shop.testpaper.com.my/activity/AL3391/details/percuma-kelas-gegar-skor-kafa-2027-sesuai-tahun-3-4-dan-5"
-  },
-  {
-   "code": "AL3382",
-   "name": "(Percuma) Kelas Bedah Soalan Percubaan UPKK Negeri : Siri 2",
-   "product_type": "Activity",
-   "jenis": [
-    "Activity"
-   ],
-   "categories": [],
-   "levels": [
-    "Tahun 3",
-    "Tahun 4",
-    "Tahun 5"
-   ],
-   "subjects": [
-    "Bahasa Arab",
-    "Jawi",
-    "Sirah (سيراه)"
-   ],
-   "assessments": [
-    "Ujian Penilaian Kelas KAFA (UPKK)"
-   ],
-   "schools": [
-    "Sekolah Kebangsaan",
-    "Sekolah Rendah Agama"
-   ],
-   "variation": "Online",
-   "price": "0.00",
-   "selling_price": "0.00",
-   "percent_off": 0,
-   "image": "https://products.testpaper.com.my/product/asset/cover/3719",
-   "url": "https://shop.testpaper.com.my/activity/AL3382/details/percuma-kelas-bedah-soalan-percubaan-upkk-negeri-siri-2"
-  },
-  {
-   "code": "AL3381",
-   "name": "(Percuma) Kelas Bedah Soalan Percubaan UPKK Negeri : Siri 1",
-   "product_type": "Activity",
-   "jenis": [
-    "Activity"
-   ],
-   "categories": [],
-   "levels": [
-    "Tahun 3",
-    "Tahun 4",
-    "Tahun 5"
-   ],
-   "subjects": [
-    "Adab (ادب)",
-    "Aqidah (عقيدة)",
-    "Ibadah (عباده)"
-   ],
-   "assessments": [
-    "Ujian Penilaian Kelas KAFA (UPKK)"
-   ],
-   "schools": [
-    "Sekolah Kebangsaan",
-    "Sekolah Rendah Agama"
-   ],
-   "variation": "Online",
-   "price": "0.00",
-   "selling_price": "0.00",
-   "percent_off": 0,
-   "image": "https://products.testpaper.com.my/product/asset/cover/3718",
-   "url": "https://shop.testpaper.com.my/activity/AL3381/details/percuma-kelas-bedah-soalan-percubaan-upkk-negeri-siri-1"
   },
   {
    "code": "AL3371",

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Review & Dapat Voucher RM5 | Testpaper</title>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Kongsi maklum balas jujur tentang Testpaper anda & dapatkan Voucher RM5 untuk pembelian seterusnya (min RM20).">
+<meta name="description" content="Kongsi maklum balas jujur tentang Testpaper anda & dapatkan Voucher RM5 untuk pembelian seterusnya.">
 <meta property="og:image" content="https://kompas.testpaper.com.my/img/hero.webp">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -50,7 +50,7 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
  <img class="logo" src="../img/logo-footer.webp" alt="Testpaper.com.my">
  <div><span class="tag">Lebih SCORE dengan Testpaper!</span></div>
  <h1>Kongsi Review, Dapat <span>Voucher RM5</span></h1>
- <p class="sub">Untuk pembelian seterusnya di website Testpaper (min. belanja RM20)</p>
+ <p class="sub">Untuk pembelian seterusnya di website Testpaper. Tiada minimum belian!</p>
 </div>
 
 <div class="tabs"><button class="on" data-t="claim">Tuntut Voucher</button><button data-t="semak">Semak Voucher</button></div>
@@ -112,7 +112,7 @@ footer{text-align:center;color:#dcfce7;font-size:12px;padding:0 0 90px}
 <div class="card">
  <h3 style="margin-top:0">Terma & Syarat</h3>
  <ul class="tnc">
-  <li>Voucher RM5 untuk pembelian semua produk di shop.testpaper.com.my dengan belanja minimum RM20.</li>
+  <li>Voucher RM5 untuk pembelian semua produk di shop.testpaper.com.my. Tiada minimum belian.</li>
   <li>Satu voucher bagi setiap No. WhatsApp dan setiap emel.</li>
   <li>Voucher aktif selepas review disahkan (dalam 48 jam) dan sah selama 30 hari.</li>
   <li>Sekali guna sahaja. Tidak boleh ditukar kepada tunai atau digabung dengan voucher lain.</li>
@@ -181,7 +181,7 @@ $('#qb').onclick=async()=>{const q=$('#q').value.trim();if(!q)return;showErr($('
  try{const r=await fetch(SHEET_URL+'?action=voucher&kod='+encodeURIComponent(q));const j=await r.json();
   if(!j.ok)showErr($('#qerr'),j.error);
   else $('#qout').innerHTML=j.voucher.map(v=>`<div class="vc"><div class="amt">RM5</div><div class="kod">${v.kod}</div><span class="st ${cls(v.status)}">${label(v.status)}</span>
-   <p class="mini">${/menunggu/i.test(v.status)?'Review sedang disemak (dalam 48 jam).':/^lulus$/i.test(v.status)?'Aktif '+v.aktif+' hingga <b>'+v.tamat+'</b>. Min. belanja RM20.<a class="btn wa" href="https://shop.testpaper.com.my" target="_blank" rel="noopener">Tebus Baucar RM5 sekarang</a>Masukkan kod di ruangan <b>Enter Code Voucher</b> semasa checkout. Sekali guna.':/ditebus/i.test(v.status)?'Telah ditebus pada <b>'+v.tebus+'</b>.':/tamat/i.test(v.status)?'Tamat pada '+v.tamat+'.':'Tuntutan tidak diluluskan. Hubungi Admin Testpaper untuk maklumat.'}</p></div>`).join('');
+   <p class="mini">${/menunggu/i.test(v.status)?'Review sedang disemak (dalam 48 jam).':/^lulus$/i.test(v.status)?'Aktif '+v.aktif+' hingga <b>'+v.tamat+'</b>. Tiada minimum belian.<a class="btn wa" href="https://shop.testpaper.com.my" target="_blank" rel="noopener">Tebus Baucar RM5 sekarang</a>Masukkan kod di ruangan <b>Enter Code Voucher</b> semasa checkout. Sekali guna.':/ditebus/i.test(v.status)?'Telah ditebus pada <b>'+v.tebus+'</b>.':/tamat/i.test(v.status)?'Tamat pada '+v.tamat+'.':'Tuntutan tidak diluluskan. Hubungi Admin Testpaper untuk maklumat.'}</p></div>`).join('');
  }catch(_){showErr($('#qerr'),'Ralat rangkaian. Sila cuba lagi.')}$('#qb').disabled=false};
 const pk=new URLSearchParams(location.search).get('kod');if(pk){$('#q').value=pk;document.querySelector('[data-t=semak]').click();$('#qb').click()}
 

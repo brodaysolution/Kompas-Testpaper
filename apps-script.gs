@@ -189,7 +189,7 @@ function testTelegram() {
 // ===== Review & Voucher RM5 (kompas.testpaper.com.my/share-review) =====
 // Aliran (Cara C): customer hantar review + screenshot -> kod diambil ikut urutan dari tab "Kod Voucher" (status "Menunggu Semakan")
 // -> admin semak dalam 48 jam: tukar lajur Status ke "Lulus" atau "Ditolak" dalam tab "Review Voucher"
-// -> trigger onEditReview isi Tarikh Aktif & Tamat (30 hari) & emel customer. Voucher: RM5, min belanja RM20, sekali guna.
+// -> trigger onEditReview isi Tarikh Aktif & Tamat (30 hari) & emel customer. Voucher: RM5, tiada minimum belian, sekali guna.
 // Tebus (sekali guna, automatik): customer tekan "Tebus Voucher" -> status jadi "Ditebus" + masa,
 // kemudian WhatsApp Admin (0127976184) dengan link semak. Admin buka link: masa tebus mesti baru sahaja.
 // Script Properties tambahan:
@@ -205,7 +205,7 @@ const WA_ADMIN = "60127976184";
 // Langkah tebus dalam emel "Lulus"
 const SHOP_URL = "https://shop.testpaper.com.my";
 const LANGKAH_TEBUS = [
-  "Salin Kod Baucar untuk tebus rebat RM5 dengan min pembelian RM20.",
+  "Salin Kod Baucar untuk tebus rebat RM5.",
   "Layari Pautan <a href=\"https://shop.testpaper.com.my\">shop.testpaper.com.my</a> untuk carian produk &amp; Add to cart",
   "Klik butang <b>In Cart</b>",
   "Isi details anda : <b>Nama,Email &amp; No.Tel</b> whatsapp dengan betul.",
@@ -448,7 +448,7 @@ function emelVoucher(emel, nama, kod, jenis, tamat) {
   } else if (jenis === "lulus") {
     subj = "Voucher RM5 Testpaper anda sudah AKTIF";
     body = "<p>Salam Hai " + esc(nama) + ",</p><p>Voucher anda kini aktif:</p>" + box
-      + "<p>Sah sehingga " + fmtTarikh(tamat) + ". Min. belanja RM20 untuk semua produk di Testpaper</p>"
+      + "<p>Sah sehingga " + fmtTarikh(tamat) + ". Tiada minimum belian untuk semua produk di Testpaper</p>"
       + "<p><b>Untuk tebus Kod Baucar, boleh ikuti langkah² seperti dibawah ya.</b></p><ol style=\"padding-left:20px\">"
       + LANGKAH_TEBUS.map(function (l) { return "<li style=\"margin-bottom:8px\">" + l + "</li>"; }).join("")
       + "</ol>" + btn(SHOP_URL, "Tebus Baucar RM5 sekarang");

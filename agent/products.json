@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10T20:42:34+00:00",
- "count": 2066,
+ "updated": "2026-12-11T20:40:33+00:00",
+ "count": 2073,
  "products": [
   {
    "code": "TP3422",
@@ -62032,6 +62032,231 @@
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/17",
    "url": "https://shop.testpaper.com.my/modules/TP11/details/kalendar-akademik-kementerian-pendidikan-malaysia-edisi-testpaper"
+  },
+  {
+   "code": "AL3601",
+   "name": "Langganan AIP Academic Phase Tahun 5 2027 : Edisi 1",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu",
+    "Kecerdasan Intelek",
+    "Matematik",
+    "Sains"
+   ],
+   "assessments": [
+    "Ujian Akhir Sesi Akademik (UASA)",
+    "Ujian Penilaian Kelas KAFA (UPKK)"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "315.00",
+   "selling_price": "315.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3832",
+   "url": "https://shop.testpaper.com.my/activity/AL3601/details/langganan-aip-academic-phase-tahun-5-2027-edisi-1"
+  },
+  {
+   "code": "AL3600",
+   "name": "Langganan AIP Academic Phase Tahun 4 2027 : Edisi 1",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu",
+    "Kecerdasan Intelek",
+    "Matematik",
+    "Sains"
+   ],
+   "assessments": [
+    "Matriks Pembelajaran Malaysia"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "295.00",
+   "selling_price": "295.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3829",
+   "url": "https://shop.testpaper.com.my/activity/AL3600/details/langganan-aip-academic-phase-tahun-4-2027-edisi-1"
+  },
+  {
+   "code": "AL3599",
+   "name": "Langganan Kelas Cemerlang MPTg3 2027",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu"
+   ],
+   "assessments": [
+    "Matriks Pembelajaran Malaysia"
+   ],
+   "schools": [
+    "Sekolah Menengah Kebangsaan",
+    "Sekolah Menengah Kebangsaan Agama",
+    "Sekolah Menengah Agama Bantuan Kerajaan",
+    "Sekolah Berasrama Penuh (SBP)",
+    "Maktab Rendah Sains MARA (MRSM)"
+   ],
+   "variation": "Online",
+   "price": "60.00",
+   "selling_price": "48.00",
+   "percent_off": 20,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3838",
+   "url": "https://shop.testpaper.com.my/activity/AL3599/details/langganan-kelas-cemerlang-mptg3-2027"
+  },
+  {
+   "code": "AL3598",
+   "name": "Langganan Kelas Intelek UASA Tingkatan 2 2027",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu"
+   ],
+   "assessments": [
+    "Ujian Akhir Sesi Akademik (UASA)"
+   ],
+   "schools": [
+    "Sekolah Menengah Kebangsaan",
+    "Sekolah Menengah Kebangsaan Agama",
+    "Sekolah Menengah Agama Bantuan Kerajaan",
+    "Sekolah Berasrama Penuh (SBP)",
+    "Maktab Rendah Sains MARA (MRSM)"
+   ],
+   "variation": "Online",
+   "price": "60.00",
+   "selling_price": "48.00",
+   "percent_off": 20,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3837",
+   "url": "https://shop.testpaper.com.my/activity/AL3598/details/langganan-kelas-intelek-uasa-tingkatan-2-2027"
+  },
+  {
+   "code": "AL3597",
+   "name": "Langganan Kelas Cemerlang UASA Tingkatan 1 2027",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu"
+   ],
+   "assessments": [
+    "Ujian Akhir Sesi Akademik (UASA)"
+   ],
+   "schools": [
+    "Sekolah Menengah Kebangsaan",
+    "Sekolah Menengah Kebangsaan Agama",
+    "Sekolah Menengah Agama Bantuan Kerajaan",
+    "Sekolah Berasrama Penuh (SBP)",
+    "Maktab Rendah Sains MARA (MRSM)"
+   ],
+   "variation": "Online",
+   "price": "60.00",
+   "selling_price": "48.00",
+   "percent_off": 20,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3836",
+   "url": "https://shop.testpaper.com.my/activity/AL3597/details/langganan-kelas-cemerlang-uasa-tingkatan-1-2027"
+  },
+  {
+   "code": "AL3596",
+   "name": "(Pre-Launch) - Langganan Kelas Cemerlang UASA Tahun 5 2027",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu",
+    "Matematik",
+    "Sains",
+    "Sejarah"
+   ],
+   "assessments": [
+    "Ujian Akhir Sesi Akademik (UASA)"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "900.00",
+   "selling_price": "320.00",
+   "percent_off": 64,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3835",
+   "url": "https://shop.testpaper.com.my/activity/AL3596/details/pre-launch-langganan-kelas-cemerlang-uasa-tahun-5-2027"
+  },
+  {
+   "code": "AL3595",
+   "name": "(Pre-Launch) - Langganan Kelas Cemerlang MPT4 2027",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Melayu",
+    "Bahasa Inggeris",
+    "Matematik",
+    "Sains",
+    "Sejarah"
+   ],
+   "assessments": [
+    "Matriks Pembelajaran Malaysia"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "900.00",
+   "selling_price": "320.00",
+   "percent_off": 64,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3834",
+   "url": "https://shop.testpaper.com.my/activity/AL3595/details/pre-launch-langganan-kelas-cemerlang-mpt4-2027"
   },
   {
    "code": "AL3602",

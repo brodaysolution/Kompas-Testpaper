@@ -63,11 +63,13 @@ h1.big .l2{display:block;font-size:clamp(46px,12.5vw,118px);font-style:italic;ma
 .sub{font:800 clamp(15px,4vw,22px) Montserrat;color:#fff;letter-spacing:.3px;margin-top:8px;text-transform:uppercase}
 
 /* countdown */
-.cd{display:flex;justify-content:center;gap:10px;margin:22px auto 6px}
+.cd{display:flex;justify-content:center;gap:10px;margin:10px auto 18px}
 .cd div{width:clamp(66px,19vw,96px);padding:12px 4px 10px;border-radius:18px;background:linear-gradient(180deg,rgba(122,42,209,.45),rgba(44,10,82,.75));border:1.5px solid rgba(255,214,106,.45);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 24px rgba(193,60,255,.25) inset;backdrop-filter:blur(6px)}
 .cd b{display:block;font:900 clamp(28px,8vw,46px)/1 Montserrat;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cd small{display:block;margin-top:6px;font:600 11px Poppins;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
-.cd-live{display:none;margin:22px auto 0;font:900 22px Montserrat;color:#fff}
+.cd-lbl{margin:4px 0 0;text-align:center;font:800 15px Montserrat;letter-spacing:.5px;text-transform:uppercase;color:var(--g1);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.cd.urgent div{border-color:rgba(255,90,120,.8);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 26px rgba(225,29,72,.45)}
+.cd [hidden]{display:none}
 .cd-live.on{display:block}
 
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 34px;border:0;border-radius:99px;background:var(--gold);color:#2a0f00;font:900 18px Montserrat;text-transform:uppercase;letter-spacing:.3px;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 var(--g5),0 14px 34px rgba(245,179,38,.45);position:relative;overflow:hidden;transition:transform .15s}
@@ -239,6 +241,7 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 .qnav a span{font-size:17px}.qnav a.hot{background:var(--gold);color:#2a0f00;border-color:transparent}
 .qnav a:hover{border-color:var(--g2)}
 @media(max-width:420px){.qnav{gap:6px;padding:8px}.qnav a{flex-direction:column;gap:2px;font-size:11.5px;padding:7px 4px}}
+.livebar[hidden]{display:none!important}
 .livebar{position:sticky;top:62px;z-index:39;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;background:linear-gradient(90deg,#e11d48,#be123c);color:#fff;text-decoration:none;font:600 14px Poppins;text-align:center}
 .livebar b{font-family:Montserrat;font-weight:900}.livebar i{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1s infinite;flex:none}
 @keyframes blink{50%{opacity:.2}}
@@ -265,15 +268,15 @@ section{scroll-margin-top:118px}
 
  <!-- HERO -->
  <header class="hero">
+  <p class="cd-lbl" id="cdLbl">LIVE bermula dalam</p>
+  <div class="cd" id="cd" aria-label="Kiraan detik">
+   <div><b id="cdD">0</b><small>Hari</small></div><div><b id="cdH">00</b><small>Jam</small></div><div><b id="cdM">00</b><small>Minit</small></div><div><b id="cdS">00</b><small>Saat</small></div>
+  </div>
   <span class="pill"><span class="dot"></span>Jangan terlepas!</span>
   <div class="crew"><img src="../../img/megadeals/cikgu.webp" alt="Barisan cikgu Testpaper Academy" fetchpriority="high"></div>
   <h1 class="big"><span class="l1">Hari Kemuncak</span><span class="l2 gt">Megadeals 2.0!</span></h1>
   <div class="when"><span>18 DISEMBER 2026</span><i>•</i><span>8PM – 10PM</span></div>
   <p class="sub">Hadiah menarik menanti anda!</p>
-  <div class="cd" id="cd" aria-label="Kiraan detik ke LIVE">
-   <div><b id="cdD">0</b><small>Hari</small></div><div><b id="cdH">00</b><small>Jam</small></div><div><b id="cdM">00</b><small>Minit</small></div><div><b id="cdS">00</b><small>Saat</small></div>
-  </div>
-  <div class="cd-live" id="cdLive"><span class="live-tag"><i></i>LIVE</span>&nbsp; Sedang berlangsung sekarang!</div>
   <a class="cta" href="#daftar" id="heroCta">Daftar Kehadiran Percuma</a>
   <p class="proof" id="proof">Daftar sekarang & dapatkan <b>reminder</b> sebelum LIVE bermula</p>
  </header>
@@ -505,9 +508,15 @@ const $=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 
 // countdown
 const pad=n=>String(n).padStart(2,'0');
-function tick(){const now=new Date(),ms=LIVE_START-now;
- if(ms<=0){$('#cd').classList.add('hide');const l=$('#cdLive');l.classList.add('on');if(now>LIVE_END)l.innerHTML='LIVE telah tamat. Terima kasih kerana menyertai!';return}
- const s=Math.floor(ms/1000);$('#cdD').textContent=Math.floor(s/86400);$('#cdH').textContent=pad(Math.floor(s%86400/3600));$('#cdM').textContent=pad(Math.floor(s%3600/60));$('#cdS').textContent=pad(s%60)}
+const OFFER_END=new Date('2026-12-18T23:59:59+08:00');
+// uji: ?now=2026-12-18T21:00 (waktu Malaysia)
+const NOW_OFF=(()=>{const v=new URLSearchParams(location.search).get('now');return v?Date.parse(v+(v.length<=16?':00+08:00':''))-Date.now():0})();
+function tick(){const now=new Date(Date.now()+NOW_OFF),L=$('#cdLbl');let tgt;
+ if(now<LIVE_START){tgt=LIVE_START;L.innerHTML='⏰ LIVE bermula dalam'}
+ else if(now<OFFER_END){tgt=OFFER_END;L.innerHTML='<span class="live-tag"><i></i>LIVE</span> '+(now<LIVE_END?'Sedang berlangsung! ':'')+'Tawaran tamat dalam'}
+ else{$('#cd').classList.add('hide');L.innerHTML='Tawaran Megadeals 2.0 telah tamat. Terima kasih kerana menyertai! 💜';return}
+ $('#cd').classList.toggle('urgent',tgt===OFFER_END);
+ const s=Math.floor((tgt-now)/1000);$('#cdD').parentNode.hidden=s<86400;$('#cdD').textContent=Math.floor(s/86400);$('#cdH').textContent=pad(Math.floor(s%86400/3600));$('#cdM').textContent=pad(Math.floor(s%3600/60));$('#cdS').textContent=pad(s%60)}
 tick();setInterval(tick,1000);
 
 // reveal on scroll
@@ -601,7 +610,7 @@ function buildRph(){opts();renderR();
 (()=>{const $=q=>document.querySelector(q),SURL=typeof SHEET_URL!=='undefined'?SHEET_URL:'';
 // banner LIVE: 18 Dis 2026 8PM-10PM (MYT)
 const S=Date.parse('2026-12-18T20:00:00+08:00'),E=Date.parse('2026-12-18T22:00:00+08:00'),PV=new URLSearchParams(location.search).has('livepreview');
-const lb=()=>{const n=Date.now();$('#livebar').hidden=!(PV||(n>=S&&n<E))};lb();setInterval(lb,30000);
+const lb=()=>{const n=Date.now()+(typeof NOW_OFF!=='undefined'?NOW_OFF:0);$('#livebar').hidden=!(PV||(n>=S&&n<E))};lb();setInterval(lb,30000);
 const V={peranan:'Ibu Bapa',topik:'Lain-lain'};
 document.querySelectorAll('.qc').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));V[g.dataset.n]=b.dataset.v});
 const err=m=>{const x=$('#qErr');x.textContent=m;x.hidden=!m};

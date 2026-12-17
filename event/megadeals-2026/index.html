@@ -233,9 +233,30 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 .wafab:hover .wafab-t{opacity:1;transform:none}.wafab:hover .wafab-i{transform:scale(1.08)}
 @keyframes wapulse{70%{box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 0 rgba(37,211,102,0)}}
 
+
+.qnav{position:sticky;top:0;z-index:40;display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px);background:rgba(18,2,31,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,214,106,.2)}
+.qnav a{flex:1;max-width:220px;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:14px;border:1.5px solid rgba(255,214,106,.35);background:rgba(44,10,82,.7);color:#fff;font:700 13px/1.15 Poppins;text-decoration:none;text-align:center}
+.qnav a span{font-size:17px}.qnav a.hot{background:var(--gold);color:#2a0f00;border-color:transparent}
+.qnav a:hover{border-color:var(--g2)}
+@media(max-width:420px){.qnav{gap:6px;padding:8px}.qnav a{flex-direction:column;gap:2px;font-size:11.5px;padding:7px 4px}}
+.livebar{position:sticky;top:62px;z-index:39;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;background:linear-gradient(90deg,#e11d48,#be123c);color:#fff;text-decoration:none;font:600 14px Poppins;text-align:center}
+.livebar b{font-family:Montserrat;font-weight:900}.livebar i{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1s infinite;flex:none}
+@keyframes blink{50%{opacity:.2}}
+@media(max-width:420px){.livebar{top:58px;font-size:12.5px}}
+section{scroll-margin-top:118px}
+.qc{justify-content:flex-start}.qc button{font-size:13px;padding:8px 13px}
+#tanya textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(255,214,106,.35);background:rgba(18,2,31,.7);color:#fff;font:16px Poppins;resize:vertical;outline:none}
+#tanya textarea:focus{border-color:var(--g2)}
+#tanya [hidden]{display:none!important}
 </style></head><body>
 <div class="stage" aria-hidden="true"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div><div id="sparks"></div></div>
 
+<nav class="qnav" id="qnav">
+ <a href="#live"><span>📱</span>Sosial Media</a>
+ <a href="#tanya" class="hot"><span>🙋</span>Tanya Soalan LIVE</a>
+ <a href="#produk"><span>🎁</span>Tawaran</a>
+</nav>
+<a class="livebar" id="livebar" href="#live" hidden><i></i><span><b>LIVE SEKARANG!</b> Tonton di sini →</span></a>
 <div class="w">
  <div class="top">
   <a href="https://shop.testpaper.com.my/?code=DIGI002" target="_blank" rel="noopener" aria-label="Kedai Testpaper"><img class="logo" src="../../img/megadeals/logo.webp" alt="Testpaper.com.my"></a>
@@ -409,6 +430,32 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
  </section>
 
  <!-- WHERE -->
+ <!-- TANYA SOALAN -->
+ <section id="tanya">
+  <span class="eyebrow rv">Soal jawab LIVE</span>
+  <h2 class="sec rv">Tanya soalan <span class="gt">dalam LIVE</span></h2>
+  <p class="lead rv">Ada soalan tentang modul, RPH, kelas atau hadiah? Hantar di sini — host akan jawab semasa LIVE. Boleh hantar awal!</p>
+  <div class="card formwrap rv"><div class="in">
+   <form id="qf" novalidate>
+    <label class="t">Nama</label><input name="nama" maxlength="80" placeholder="cth: Puan Aisyah" autocomplete="name">
+    <label class="t">Saya seorang…</label>
+    <div class="chips2 qc" data-n="peranan"><button type="button" data-v="Ibu Bapa" class="on">👨‍👩‍👧 Ibu Bapa</button><button type="button" data-v="Guru">👩‍🏫 Guru</button></div>
+    <label class="t">Topik soalan</label>
+    <div class="chips2 qc" data-n="topik"><button type="button" data-v="Topikal 360°">📚 Topikal 360°</button><button type="button" data-v="RPH & RPT">📒 RPH &amp; RPT</button><button type="button" data-v="Kelas Online">🎓 Kelas Online</button><button type="button" data-v="Hadiah">🎁 Hadiah</button><button type="button" data-v="Lain-lain" class="on">💬 Lain-lain</button></div>
+    <label class="t">Soalan anda</label><textarea name="soalan" rows="4" maxlength="1000" placeholder="Tulis soalan anda di sini…"></textarea>
+    <label class="t">No. WhatsApp <small>(pilihan — jika soalan tak sempat dijawab, admin akan hubungi)</small></label><input name="wa" inputmode="tel" placeholder="0123456789">
+    <p class="err" id="qErr" hidden></p>
+    <button class="cta full" id="qBtn" style="margin-top:16px">Hantar Soalan 🙋</button>
+   </form>
+   <div id="qOk" class="ok" hidden>
+    <div class="big">✅</div><h3 class="gt">Soalan diterima!</h3>
+    <p>Terima kasih. Host akan cuba jawab semasa LIVE <b style="color:#fff">18 Dis, 8PM</b>.</p>
+    <div class="btns"><a class="cta full" href="q&amp;a/">📖 Lihat Jawapan Q&amp;A</a><button class="btn2" id="qAgain" type="button">Tanya soalan lain</button></div>
+   </div>
+  </div></div>
+  <p class="rv" style="text-align:center;margin-top:18px"><a href="q&amp;a/" style="color:var(--g2);font-weight:700">📖 Lihat soalan yang dah dijawab →</a></p>
+ </section>
+
  <section id="live">
   <div style="text-align:center" class="rv"><span class="live-tag"><i></i>LIVE</span></div>
   <h2 class="sec rv" style="margin-top:14px">Live di semua <span class="gt">sosial media</span></h2>
@@ -550,4 +597,22 @@ function buildRph(){opts();renderR();
 })();
 </script>
 <script>(()=>{const m='Salam Admin Testpaper! 👋 Saya ada pertanyaan tentang Hari Kemuncak Megadeals 2.0 (18 Dis 2026):\n\n'+(typeof AGENT!=='undefined'&&AGENT?'(Kod agent: '+AGENT+')\n':'');document.querySelectorAll('.waHelp').forEach(a=>a.href='https://wa.me/60124776184?text='+encodeURIComponent(m))})();</script>
+<script>
+(()=>{const $=q=>document.querySelector(q),SURL=typeof SHEET_URL!=='undefined'?SHEET_URL:'';
+// banner LIVE: 18 Dis 2026 8PM-10PM (MYT)
+const S=Date.parse('2026-12-18T20:00:00+08:00'),E=Date.parse('2026-12-18T22:00:00+08:00'),PV=new URLSearchParams(location.search).has('livepreview');
+const lb=()=>{const n=Date.now();$('#livebar').hidden=!(PV||(n>=S&&n<E))};lb();setInterval(lb,30000);
+const V={peranan:'Ibu Bapa',topik:'Lain-lain'};
+document.querySelectorAll('.qc').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));V[g.dataset.n]=b.dataset.v});
+const err=m=>{const x=$('#qErr');x.textContent=m;x.hidden=!m};
+$('#qf').onsubmit=async e=>{e.preventDefault();err('');const fd=new FormData(e.target),nama=(fd.get('nama')||'').trim(),soalan=(fd.get('soalan')||'').trim(),wa=(fd.get('wa')||'').trim();
+ if(!nama)return err('Sila isi nama.');if(soalan.length<5)return err('Sila tulis soalan anda.');if(wa&&wa.replace(/\D/g,'').length<9)return err('No. WhatsApp tidak sah.');
+ const b=$('#qBtn');b.disabled=true;b.textContent='Menghantar…';
+ try{const r=await fetch(SURL,{method:'POST',body:new URLSearchParams({jenis:'soalan',nama,soalan,wa,...V,agent:typeof AGENT!=='undefined'?AGENT:''})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Ralat');
+  $('#qf').hidden=true;$('#qOk').hidden=false;if(window.fbq)fbq('trackCustom','TanyaSoalan',{topik:V.topik});
+ }catch(x){err(x.message&&x.message!=='Failed to fetch'?x.message:'Ralat rangkaian. Sila cuba lagi.')}
+ b.disabled=false;b.textContent='Hantar Soalan 🙋'};
+$('#qAgain').onclick=()=>{$('#qf').reset();$('#qf').hidden=false;$('#qOk').hidden=true};
+})();
+</script>
 </body></html>

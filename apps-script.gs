@@ -22,6 +22,9 @@ function doPost(e) {
   if (e && e.parameter && e.parameter.jenis === "review") {
     return handleReview(e);
   }
+  if (e && e.parameter && e.parameter.jenis === "soalan") {
+    return handleSoalan(e);
+  }
   if (e && e.parameter && e.parameter.jenis === "megadeals") {
     return handleMegadeals(e);
   }
@@ -130,6 +133,9 @@ function slotCounts() {
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === "slots") {
     return response({ ok: true, slots: slotCounts() });
+  }
+  if (e && e.parameter && e.parameter.action === "soalan") {
+    return response(senaraiSoalan());
   }
   if (e && e.parameter && e.parameter.action === "voucher") {
     return response(semakVoucher(e.parameter));
@@ -582,6 +588,88 @@ function notifyMegadeals(bil, nama, p) {
   if (!token || !chat) return;
   const esc = s => String(s || "-").replace(/[<>&]/g, m => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[m]));
   const text = "🎉 <b>Daftar MEGADEALS 2.0 #" + bil + "</b>\n" + esc(nama) + " (" + esc(p.peranan) + ", " + esc(p.negeri) + ")\nMinat: " + esc(p.minat) + (p.agent ? "\nAgent: " + esc(p.agent) : "");
+  try {
+    UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+      method: "post", contentType: "application/json", muteHttpExceptions: true,
+      payload: JSON.stringify({ chat_id: chat, text: text, parse_mode: "HTML" }),
+    });
+  } catch (err) {}
+}
+
+
+// ============ SOALAN LIVE MEGADEALS (borang di page event, jawapan di /event/megadeals-2026/q&a) ============
+// Admin: isi lajur "Jawapan" & tukar Status ke "Dijawab" -> keluar automatik di page Q&A.
+// Status "Sembunyi" = tidak dipaparkan. Nama dipaparkan nama pertama sahaja; WhatsApp tidak pernah dipaparkan.
+const SQ_SHEET = "Soalan LIVE";
+const SQ_HEAD = ["Masa", "Nama", "Peranan", "Topik", "Soalan", "WhatsApp", "Kod Agent", "Status", "Jawapan", "Dijawab Pada"];
+
+function sqSheet() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sh = ss.getSheetByName(SQ_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(SQ_SHEET); sh.appendRow(SQ_HEAD); sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, SQ_HEAD.length).setFontWeight("bold");
+    sh.getRange("H2:H").setDataValidation(SpreadsheetApp.newDataValidation()
+      .requireValueInList(["Belum", "Dijawab", "Sembunyi"], true).build());
+    sh.setColumnWidth(5, 380); sh.setColumnWidth(9, 380);
+  }
+  return sh;
+}
+
+function handleSoalan(e) {
+  const p = e.parameter, out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+  const nama = String(p.nama || "").trim().slice(0, 80), soalan = String(p.soalan || "").trim().slice(0, 1000);
+  if (!nama || soalan.length < 5) return out({ ok: false, error: "Sila isi nama & soalan." });
+  let wa = String(p.wa || "").replace(/\D/g, ""); if (wa.indexOf("0") === 0) wa = "6" + wa;
+  const c = v => String(v || "").slice(0, 100);
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = sqSheet();
+    sh.appendRow([new Date(), nama, c(p.peranan), c(p.topik), soalan, wa ? "'" + wa : "", c(p.agent), "Belum", "", ""]);
+    notifySoalan(sh.getLastRow() - 1, nama, p, soalan);
+    return out({ ok: true });
+  } finally { lock.releaseLock(); }
+}
+
+function senaraiSoalan() {
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SQ_SHEET);
+  if (!sh || sh.getLastRow() < 2) return { ok: true, items: [], belum: 0 };
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, SQ_HEAD.length).getValues();
+  let belum = 0;
+  const items = rows.filter(r => {
+    const st = String(r[7]).trim();
+    if (st === "Belum" || st === "") belum++;
+    return st === "Dijawab" && String(r[8]).trim();
+  }).map(r => ({
+    t: r[9] instanceof Date ? r[9].getTime() : (r[0] instanceof Date ? r[0].getTime() : 0),
+    n: String(r[1]).trim().split(/\s+/)[0].slice(0, 20), r: String(r[2]), k: String(r[3]), q: String(r[4]), a: String(r[8]),
+  })).sort((a, b) => b.t - a.t);
+  return { ok: true, items: items, belum: belum, dijawab: items.length };
+}
+
+// Pasang sekali (Run) — isi "Dijawab Pada" automatik bila Status ditukar ke Dijawab
+function setupSoalan() {
+  sqSheet();
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "onEditSoalan").forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("onEditSoalan").forSpreadsheet(SHEET_ID).onEdit().create();
+}
+
+function onEditSoalan(e) {
+  const sh = e.range.getSheet();
+  if (sh.getName() !== SQ_SHEET || e.range.getRow() < 2) return;
+  const col = e.range.getColumn();
+  if (col !== 8 && col !== 9) return;
+  const row = e.range.getRow(), st = sh.getRange(row, 8).getValue();
+  if (col === 9 && String(e.range.getValue()).trim() && st !== "Sembunyi") sh.getRange(row, 8).setValue("Dijawab");
+  if (sh.getRange(row, 8).getValue() === "Dijawab" && !sh.getRange(row, 10).getValue()) sh.getRange(row, 10).setValue(new Date());
+}
+
+function notifySoalan(bil, nama, p, soalan) {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty("TG_TOKEN"), chat = props.getProperty("TG_CHAT");
+  if (!token || !chat) return;
+  const esc = s => String(s || "-").replace(/[<>&]/g, m => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[m]));
+  const text = "🙋 <b>Soalan LIVE #" + bil + "</b> · " + esc(p.topik) + "\n" + esc(nama) + " (" + esc(p.peranan) + ")\n\n" + esc(soalan);
   try {
     UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
       method: "post", contentType: "application/json", muteHttpExceptions: true,

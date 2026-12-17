@@ -68,15 +68,15 @@ body.admin .qa .q{font-size:19px}
  </div>
  <h1>Soal Jawab <span class="gt">LIVE</span></h1>
  <p class="sub">Semua soalan yang dihantar untuk Hari Kemuncak Megadeals 2.0. Host akan jawab semasa LIVE — senarai dikemas kini secara automatik.</p>
- <div class="adm" id="adm" hidden>🔑 <b>Mod Admin</b> — tekan butang pada soalan untuk tandakan. <a href="#" id="admOut">Keluar mod admin</a></div>
+ <div class="adm" id="adm" hidden><b>Mod Admin</b> — tekan butang pada soalan untuk tandakan. <a href="#" id="admOut">Keluar mod admin</a></div>
  <div class="stat"><span class="live"><i></i>Auto kemas kini</span><span><b id="nT">0</b> soalan</span><span><b id="nA">0</b> dijawab</span><span id="upd">Memuatkan…</span></div>
- <div class="chips st" id="stc"><button class="on" data-v="">Semua</button><button data-v="Belum">⏳ Belum dijawab</button><button data-v="Dijawab">✅ Dijawab</button></div>
- <div class="chips" id="chips"><button class="on" data-v="">Semua topik</button><button data-v="Topikal 360°">📚 Topikal 360°</button><button data-v="RPH & RPT">📒 RPH &amp; RPT</button><button data-v="Kelas Online">🎓 Kelas Online</button><button data-v="Hadiah">🎁 Hadiah</button><button data-v="Lain-lain">💬 Lain-lain</button></div>
+ <div class="chips st" id="stc"><button class="on" data-v="">Semua</button><button data-v="Belum">Belum dijawab</button><button data-v="Dijawab">Dijawab</button></div>
+ <div class="chips" id="chips"><button class="on" data-v="">Semua topik</button><button data-v="Topikal 360°">Topikal 360°</button><button data-v="RPH & RPT">RPH &amp; RPT</button><button data-v="Kelas Online">Kelas Online</button><button data-v="Hadiah">Hadiah</button><button data-v="Lain-lain">Lain-lain</button></div>
  <input type="search" id="q" placeholder="🔍 Cari soalan, cth: tumbler, Tahun 4, RPH">
  <div id="list"><div class="empty"><b>⏳</b>Memuatkan soalan…</div></div>
  <p class="foot">Soalan tak sempat dijawab semasa LIVE? Admin akan hubungi melalui WhatsApp jika anda tinggalkan nombor.<br>Bantuan: <a href="https://wa.me/60124776184" target="_blank" rel="noopener" style="color:var(--g2)">012-477 6184</a></p>
 </div>
-<div class="bar"><a class="cta ghost" href="../">← Event</a><a class="cta" href="../#tanya">🙋 Tanya Soalan</a></div>
+<div class="bar"><a class="cta ghost" href="../">← Event</a><a class="cta" href="../#tanya">Tanya Soalan</a></div>
 <script>
 const SHEET_URL='https://script.google.com/macros/s/AKfycbxLRW6lBlLZzDKsvOdFophJull84e-mIwMST_63X-ZwUA2nmVt71QiDVAxUjatXebaJiQ/exec';
 const $=q=>document.querySelector(q),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -90,7 +90,7 @@ function render(){const q=F.q.toLowerCase().split(/\s+/).filter(Boolean);
  $('#list').innerHTML=r.length?r.map(x=>`<div class="qa${x.s==='Dijawab'?' done':''}${seen&&!seen.has(x.id+x.q)?' new':''}" data-id="${x.id}"><div class="in">
   <div class="meta">${x.k?`<span class="tag">${esc(x.k)}</span>`:''}<span>${esc(x.n||'Pengguna')}${x.r?' · '+esc(x.r):''}</span><span>· ${ago(x.t)}</span><span class="badge ${x.s==='Dijawab'?'d':'b'}">${x.s==='Dijawab'?'✅ Dijawab':'⏳ Belum dijawab'}</span></div>
   <p class="q"><span class="ic">S</span><span>${esc(x.q)}</span></p>${x.a?`<p class="a"><span class="ic">J</span><span>${esc(x.a)}</span></p>`:''}
-  ${ADMIN?`<div class="acts">${x.s==='Belum'?`<button class="go" data-a="jawab">✅ Dah jawab</button><button data-a="tulis">✍️ Tulis jawapan</button>`:`<button data-a="belum">↩️ Belum</button><button data-a="tulis">✍️ ${x.a?'Ubah':'Tulis'} jawapan</button>`}<button data-a="sembunyi">🙈 Sembunyi</button></div>`:''}</div></div>`).join('')
+  ${ADMIN?`<div class="acts">${x.s==='Belum'?`<button class="go" data-a="jawab">Dah jawab</button><button data-a="tulis">Tulis jawapan</button>`:`<button data-a="belum">Belum</button><button data-a="tulis">${x.a?'Ubah':'Tulis'} jawapan</button>`}<button data-a="sembunyi">Sembunyi</button></div>`:''}</div></div>`).join('')
   :`<div class="empty"><b>${ALL.length?'🔍':'🙋'}</b>${ALL.length?'Tiada soalan untuk tapisan ini.':'Belum ada soalan lagi.<br>Jadilah yang pertama bertanya!'}</div>`}
 async function load(){try{const r=await fetch(SHEET_URL+'?action=soalan'+(KEY?'&key='+encodeURIComponent(KEY):'')+'&_='+Date.now());const j=await r.json();if(!j.ok)throw 0;
  const prev=ALL.length?new Set(ALL.map(x=>x.id+x.q)):null;ALL=j.items||[];seen=prev;
@@ -104,7 +104,7 @@ async function act(x,aksi,jawapan){const body={jenis:'soalanAdmin',key:KEY,id:x.
  const r=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'Ralat')}
 $('#list').onclick=async e=>{const b=e.target.closest('.acts button');if(!b||!ADMIN)return;const card=b.closest('.qa'),x=ALL.find(i=>i.id==card.dataset.id);if(!x)return;
  const acts=b.parentNode;
- if(b.dataset.a==='tulis'){acts.innerHTML=`<textarea rows="3" placeholder="Taip jawapan (pilihan)…">${esc(x.a||'')}</textarea><button class="go" data-a="simpan">💾 Simpan & tanda dijawab</button><button data-a="batal">Batal</button>`;acts.querySelector('textarea').focus();return}
+ if(b.dataset.a==='tulis'){acts.innerHTML=`<textarea rows="3" placeholder="Taip jawapan (pilihan)…">${esc(x.a||'')}</textarea><button class="go" data-a="simpan">Simpan & tanda dijawab</button><button data-a="batal">Batal</button>`;acts.querySelector('textarea').focus();return}
  if(b.dataset.a==='batal'){render();return}
  if(b.dataset.a==='sembunyi'&&!confirm('Sembunyikan soalan ini dari page?'))return;
  acts.querySelectorAll('button').forEach(y=>y.disabled=true);

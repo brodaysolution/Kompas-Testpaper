@@ -188,6 +188,43 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media(max-width:480px){.when i{display:none}.when{flex-direction:column;gap:2px}}
 .ofb{display:inline-block;margin-top:14px}
+
+/* produk */
+#produk [hidden]{display:none!important}
+.pkt{display:flex;flex-direction:column;gap:4px}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 auto}
+.pkb{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 14px;border-radius:22px;border:1.5px solid rgba(255,214,106,.35);background:linear-gradient(180deg,rgba(75,21,133,.55),rgba(29,6,54,.8));color:var(--txt);cursor:pointer;font:inherit;transition:.25s}
+.pkb:hover{transform:translateY(-3px);border-color:var(--g2)}
+.pkb b{font:800 16px/1.25 Montserrat}.pkb small{color:var(--mut);font-size:13px}.pki{font-size:34px}
+.pkb.on{border-color:var(--g2);background:linear-gradient(180deg,rgba(245,179,38,.25),rgba(75,21,133,.7));box-shadow:0 0 0 2px rgba(255,215,106,.35),0 10px 40px rgba(245,179,38,.25)}
+.pkp{max-width:1080px;margin:26px auto 0;animation:rise .5s both}
+.pkn{text-align:center;color:var(--g1);font-size:14px;margin:0 0 18px}.pkn b{color:var(--g2)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tc{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#2c0a52,#1a0533);border:1px solid rgba(255,214,106,.3)}
+.tc img{width:100%;aspect-ratio:460/640;object-fit:cover;background:#2c0a52}
+.tc .tb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tc h3{margin:0;font:800 18px Montserrat}.tc .ts{color:var(--mut);font-size:13px;margin:0}
+.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pr del{color:var(--mut);font-size:14px}.pr strong{font:900 24px Montserrat;color:var(--g2)}.pr em{font-style:normal;font-size:12px;font-weight:700;background:var(--red);color:#fff;padding:2px 8px;border-radius:99px}
+.tc details{font-size:13px;color:var(--mut)}.tc summary{cursor:pointer;color:var(--g1);font-weight:600}.tc ul{margin:6px 0 0;padding-left:18px}
+.tc .buy{margin-top:auto;padding:12px;font-size:15px;box-shadow:0 4px 0 var(--g5)}
+.rf{display:flex;flex-direction:column;gap:10px;max-width:720px;margin:0 auto 14px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips2 button{padding:9px 16px;border-radius:99px;border:1.5px solid rgba(255,214,106,.35);background:rgba(18,2,31,.5);color:var(--txt);font:600 14px Poppins;cursor:pointer}
+.chips2 button.on{background:var(--gold);color:#2a0f00;border-color:transparent}
+.rrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rf select,.rf input{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(203,184,230,.3);background:#12021f;color:var(--txt);font:500 15px Poppins}
+.rc{text-align:center;color:var(--mut);font-size:14px;margin:4px 0 12px}
+.rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.ri{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(44,10,82,.7);border:1px solid rgba(255,214,106,.2)}
+.ri img{width:46px;height:64px;object-fit:cover;border-radius:6px;flex:none;background:#2c0a52}
+.ri .rn{flex:1;min-width:0}.ri .rn b{display:block;font-size:14px;line-height:1.3}.ri .rn small{color:var(--mut);font-size:12px}
+.ri .rp{text-align:right;flex:none}.ri .rp strong{display:block;color:var(--g2);font:800 16px Montserrat}
+.ri .rp a{display:inline-block;margin-top:4px;padding:6px 14px;border-radius:99px;background:var(--gold);color:#2a0f00;font:800 12px Montserrat;text-decoration:none}
+.rmore{max-width:320px;margin:16px auto 0;width:100%;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:24px;border:1.5px dashed rgba(203,184,230,.3);border-radius:16px;grid-column:1/-1}
+.soon{text-align:center;max-width:520px;margin:0 auto;padding:30px 22px;border-radius:22px;border:1.5px dashed rgba(255,214,106,.45);background:rgba(44,10,82,.5)}.soon span{font-size:44px}.soon h3{font:800 20px Montserrat;margin:8px 0}.soon p{color:var(--mut)}
+@media(max-width:620px){.pk{grid-template-columns:1fr;gap:10px}.pkb{flex-direction:row;text-align:left;padding:14px 16px;gap:14px}.pkb b{font-size:15px}.pkb .pki{font-size:30px}.pkb small{display:block}.pkt{flex:1;gap:2px}.pk,.pkp{padding:0 16px}
+.tg{grid-template-columns:repeat(2,1fr);gap:10px}.tc h3{font-size:15px}.pr strong{font-size:19px}.tc .tb{padding:10px}.tc .buy{font-size:13px;padding:10px}.rl{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}}
 </style></head><body>
 <div class="stage" aria-hidden="true"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div><div id="sparks"></div></div>
 
@@ -241,6 +278,38 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
     <h3>Kelas Online Tahun 4–6</h3>
     <p>PKSK, MPT4 &amp; UASA. Daftar kelas online anak untuk peluang menang RM100 tunai!</p>
    </div></div>
+  </div>
+ </section>
+
+ <!-- PRODUK -->
+ <section id="produk">
+  <span class="eyebrow rv">Pilih produk megadeals</span>
+  <h2 class="sec rv">Apa yang anda <span class="gt">cari?</span></h2>
+  <p class="lead rv">Pilih kategori di bawah untuk lihat produk yang sesuai.</p>
+  <div class="pk rv" role="tablist">
+   <button class="pkb" data-k="topikal" role="tab"><span class="pki">📚</span><span class="pkt"><b>Koleksi Modul Topikal 360°</b><small>Latihan anak Tahun 1 – Tingkatan 3</small></span></button>
+   <button class="pkb" data-k="rph" role="tab"><span class="pki">📒</span><span class="pkt"><b>RPH &amp; RPT 2027</b><small>Untuk cikgu SK, SMK &amp; KP2027</small></span></button>
+   <button class="pkb" data-k="kelas" role="tab"><span class="pki">🎓</span><span class="pkt"><b>Kelas Persediaan Online 2027</b><small>Kelas bersama tutor</small></span></button>
+  </div>
+  <div id="pkPanel" class="pkp" hidden>
+   <div data-p="topikal" hidden>
+    <p class="pkn">✨ Harga megadeals di bawah + <b>EXTRA 18%</b> semasa LIVE 18 Dis, 8PM</p>
+    <div class="tg" id="tgTop"></div>
+   </div>
+   <div data-p="rph" hidden>
+    <p class="pkn">✨ Harga di bawah + <b>EXTRA 50%</b> semasa LIVE 18 Dis, 8PM</p>
+    <div class="rf">
+     <div class="chips2" id="rKat"><button data-v="" class="on">Semua</button><button data-v="SK">SK</button><button data-v="SMK">SMK</button><button data-v="KP2027">KP2027 (Ting. 1)</button></div>
+     <div class="rrow"><select id="rLv"><option value="">Semua tahun / tingkatan</option></select><select id="rSub"><option value="">Semua subjek</option></select></div>
+     <input id="rQ" type="search" placeholder="🔍 Cari subjek, cth: Matematik Tahun 4">
+    </div>
+    <p class="rc" id="rCount"></p>
+    <div class="rl" id="rList"></div>
+    <button class="btn2 rmore" id="rMore" hidden>Papar lebih banyak</button>
+   </div>
+   <div data-p="kelas" hidden>
+    <div class="soon"><span>🎓</span><h3>Kelas Persediaan Online 2027</h3><p>Senarai kelas akan dikemas kini tidak lama lagi. Daftar kehadiran supaya anda dapat info terawal!</p><a class="cta" href="#daftar">Daftar Kehadiran</a></div>
+   </div>
   </div>
  </section>
 
@@ -430,5 +499,41 @@ $('#f').onsubmit=async e=>{e.preventDefault();
   if(window.fbq)fbq('track','CompleteRegistration',{content_name:'Megadeals 2.0'});
  }catch(x){showErr(x.message&&x.message!=='Failed to fetch'?x.message:'Ralat rangkaian. Sila cuba lagi atau WhatsApp Admin 012-797 6184.');b.disabled=false;b.textContent='Daftar Kehadiran Sekarang'}
 };
+</script>
+<script src="products.js"></script>
+<script>
+(()=>{const D=window.MD_PRODUCTS||{topikal:[],rph:[]},$=q=>document.querySelector(q),SHOP='https://shop.testpaper.com.my/';
+const ag=typeof AGENT!=='undefined'&&AGENT?'?code='+encodeURIComponent(AGENT):'';
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rm=v=>'RM'+(+v%1?(+v).toFixed(2):+v);
+let built={};
+document.querySelectorAll('.pkb').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.pkb').forEach(x=>x.classList.toggle('on',x===b));
+ $('#pkPanel').hidden=false;document.querySelectorAll('#pkPanel [data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.k);
+ if(!built[b.dataset.k]){built[b.dataset.k]=1;(b.dataset.k==='topikal'?buildTop:b.dataset.k==='rph'?buildRph:()=>{})()}
+ if(window.fbq)fbq('trackCustom','PilihProduk',{kategori:b.dataset.k});
+ if(innerWidth<620)setTimeout(()=>$('#pkPanel').scrollIntoView({behavior:'smooth',block:'start'}),60);
+});
+function buildTop(){$('#tgTop').innerHTML=D.topikal.map(t=>{const off=+t.o>+t.n?Math.round((1-t.n/t.o)*100):0;return `<div class="tc"><img loading="lazy" src="../../img/megadeals/covers/${t.c}.webp" alt="${esc(t.h)}"><div class="tb"><h3>${esc(t.h)}</h3><p class="ts">${esc(t.s)}</p>
+ <div class="pr">${off?`<del>${rm(t.o)}</del>`:''}<strong>${rm(t.n)}</strong>${off?`<em>-${off}%</em>`:''}</div>
+ ${t.i.length?`<details><summary>Lihat kandungan</summary><ul>${t.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
+ <a class="cta buy" href="${SHOP+t.u+ag}" target="_blank" rel="noopener">Beli Sekarang</a></div></div>`}).join('')}
+const R=D.rph,LV=l=>(l.startsWith('Tahun')?0:100)+parseInt(l.replace(/\D/g,'')||0);let F={k:'',l:'',s:'',q:''},lim=20;
+function opts(){const base=R.filter(r=>!F.k||r.k===F.k);
+ const lv=[...new Set(base.map(r=>r.l))].sort((a,b)=>LV(a)-LV(b));if(!lv.includes(F.l))F.l='';
+ $('#rLv').innerHTML='<option value="">Semua tahun / tingkatan</option>'+lv.map(l=>`<option${l===F.l?' selected':''}>${esc(l)}</option>`).join('');
+ const sb=[...new Set(base.filter(r=>!F.l||r.l===F.l).map(r=>r.s))].sort();if(!sb.includes(F.s))F.s='';
+ $('#rSub').innerHTML='<option value="">Semua subjek</option>'+sb.map(x=>`<option${x===F.s?' selected':''}>${esc(x)}</option>`).join('')}
+function renderR(){const q=F.q.toLowerCase().split(/\s+/).filter(Boolean);
+ const r=R.filter(x=>(!F.k||x.k===F.k)&&(!F.l||x.l===F.l)&&(!F.s||x.s===F.s)&&q.every(t=>(x.n+' '+x.s+' '+x.l).toLowerCase().includes(t)));
+ $('#rCount').textContent=r.length+' RPH & RPT tersedia';
+ $('#rList').innerHTML=r.length?r.slice(0,lim).map(x=>`<div class="ri"><img loading="lazy" src="../../agent/thumbs/${x.t}.webp" alt=""><div class="rn"><b>${esc(x.n)}</b><small>${esc(x.k)} · ${esc(x.l)}</small></div><div class="rp"><strong>${rm(x.p)}</strong><a href="${SHOP+x.u+ag}" target="_blank" rel="noopener">Beli</a></div></div>`).join(''):'<div class="empty">Tiada RPH untuk carian ini lagi. Subjek lain akan menyusul apabila bahan siap.</div>';
+ $('#rMore').hidden=r.length<=lim}
+function buildRph(){opts();renderR();
+ $('#rKat').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#rKat').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));F.k=b.dataset.v;lim=20;opts();renderR()};
+ $('#rLv').onchange=e=>{F.l=e.target.value;lim=20;opts();renderR()};$('#rSub').onchange=e=>{F.s=e.target.value;lim=20;renderR()};
+ let t;$('#rQ').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{F.q=e.target.value.trim();lim=20;renderR()},120)};
+ $('#rMore').onclick=()=>{lim+=20;renderR()}}
+})();
 </script>
 </body></html>

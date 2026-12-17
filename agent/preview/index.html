@@ -42,6 +42,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .search input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px 12px 42px;background:var(--bg);font-size:15px;outline:none}
 .search input:focus{border-color:var(--g3)}
 .mega{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;border:0;border-radius:14px;padding:11px;background:linear-gradient(90deg,#6d28d9,#a21caf);color:#fff;font-weight:700;font-size:14px}
+.megarow{display:flex;gap:8px;margin-top:10px}
+.megarow .mega{margin-top:0;flex:1.6;min-width:0}
+.promo{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;padding:11px 8px;background:var(--y);color:#0f2e1b;font-weight:700;font-size:14px;text-decoration:none;text-align:center}
 .sec{margin-top:12px}
 .lbl{font:600 11.5px 'Poppins';text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
 .clear{background:none;border:0;color:var(--g2);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;padding:0}
@@ -110,7 +113,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Cari produk… (cth: sains t4)">
     </div>
-    <button class="mega" id="mdCopy">🎉 Copy Link Event MEGADEALS 2.0</button>
+    <div class="megarow">
+      <button class="mega" id="mdCopy">🎉 Copy Link MEGADEALS 2.0</button>
+      <a class="promo" href="https://drive.google.com/drive/folders/1OqT43Zv-rbua_L5mRbALbsZYigcS1BMj?usp=sharing" target="_blank" rel="noopener">📣 Bahan Kempen</a>
+    </div>
     <div class="sec"><div class="lbl">Tahap <button class="clear hidden" id="clearAll">Kosongkan penapis ✕</button></div><div class="chips" id="lvl"></div></div>
     <div class="sec"><div class="lbl">Jenis produk</div><div class="chips" id="jns"></div></div>
     <div class="sec exambox"><div class="lbl">📝 Persediaan Exam <span style="text-transform:none;letter-spacing:0;font-weight:400">· set soalan ikut peperiksaan</span></div><div class="chips" id="exm"></div></div>

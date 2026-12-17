@@ -534,7 +534,7 @@ function setupReview() {
 // ============ MEGADEALS 2.0 (kompas.testpaper.com.my/event/megadeals-2026) ============
 const MD_SHEET = "Megadeals 2026";
 const MD_HEAD = ["Masa", "Nama", "WhatsApp", "Emel", "Peranan", "Tahun Lahir Anak", "Negeri",
-  "Minat Offer", "Platform LIVE", "Daftar Berulang?", "utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid"];
+  "Minat Offer", "Platform LIVE", "Daftar Berulang?", "utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid", "Kod Agent"];
 
 function handleMegadeals(e) {
   const p = e.parameter, out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -547,11 +547,12 @@ function handleMegadeals(e) {
     const ss = SpreadsheetApp.openById(SHEET_ID);
     let sh = ss.getSheetByName(MD_SHEET);
     if (!sh) { sh = ss.insertSheet(MD_SHEET); sh.appendRow(MD_HEAD); sh.setFrozenRows(1); sh.getRange(1, 1, 1, MD_HEAD.length).setFontWeight("bold"); }
+    if (sh.getRange(1, MD_HEAD.length).getValue() !== "Kod Agent") sh.getRange(1, MD_HEAD.length).setValue("Kod Agent").setFontWeight("bold");
     const last = sh.getLastRow();
     const ulang = last > 1 && sh.getRange(2, 3, last - 1, 1).getValues().some(r => String(r[0]).replace(/\D/g, "") === wa);
     const c = v => String(v || "").slice(0, 300);
     sh.appendRow([new Date(), nama, "'" + wa, c(p.emel), c(p.peranan), c(p.anak), c(p.negeri), c(p.minat), c(p.platform),
-      ulang ? "Ya" : "", c(p.utm_source), c(p.utm_medium), c(p.utm_campaign), c(p.utm_content), c(p.fbclid)]);
+      ulang ? "Ya" : "", c(p.utm_source), c(p.utm_medium), c(p.utm_campaign), c(p.utm_content), c(p.fbclid), c(p.agent)]);
     if (!ulang) notifyMegadeals(sh.getLastRow() - 1, nama, p);
     return out({ ok: true });
   } finally { lock.releaseLock(); }
@@ -562,7 +563,7 @@ function notifyMegadeals(bil, nama, p) {
   const token = props.getProperty("TG_TOKEN"), chat = props.getProperty("TG_CHAT");
   if (!token || !chat) return;
   const esc = s => String(s || "-").replace(/[<>&]/g, m => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[m]));
-  const text = "🎉 <b>Daftar MEGADEALS 2.0 #" + bil + "</b>\n" + esc(nama) + " (" + esc(p.peranan) + ", " + esc(p.negeri) + ")\nMinat: " + esc(p.minat);
+  const text = "🎉 <b>Daftar MEGADEALS 2.0 #" + bil + "</b>\n" + esc(nama) + " (" + esc(p.peranan) + ", " + esc(p.negeri) + ")\nMinat: " + esc(p.minat) + (p.agent ? "\nAgent: " + esc(p.agent) : "");
   try {
     UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
       method: "post", contentType: "application/json", muteHttpExceptions: true,

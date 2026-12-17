@@ -46,6 +46,7 @@ main{padding:12px 16px}
 <header><div class="wrap">
   <h1>Link Agent Testpaper</h1>
   <div id="agentSet" class="agent">Kod agent: <b id="agentShow"></b> · <a href="#" id="changeCode">tukar</a></div>
+  <button id="mdCopy" class="copy primary" style="width:100%;margin:6px 0 10px;padding:10px;background:linear-gradient(90deg,#6d28d9,#a21caf);border:0;color:#fff;font-weight:700;border-radius:10px">🎉 Copy Link Event MEGADEALS 2.0</button>
   <div id="agentForm" class="row agent hidden">
     <input id="codeIn" placeholder="Masukkan kod agent (cth. DIGI002)" autocapitalize="characters">
     <button class="primary" id="saveCode">Simpan</button>
@@ -118,6 +119,12 @@ $('list').onclick=async e=>{
   const t=link(shown[b.dataset.i]);
   try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
   b.textContent='Disalin ✓';b.classList.add('done');setTimeout(()=>{b.textContent='Copy Link';b.classList.remove('done')},1500);
+};
+$('mdCopy').onclick=async()=>{
+  if(!agent){alert('Masukkan kod agent dahulu.');$('codeIn').focus();return}
+  const t='https://kompas.testpaper.com.my/event/megadeals-2026?code='+encodeURIComponent(agent),b=$('mdCopy'),o=b.textContent;
+  try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+  b.textContent='Disalin ✓ '+t.replace('https://','');setTimeout(()=>b.textContent=o,2000);
 };
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(render,80)};
 render();

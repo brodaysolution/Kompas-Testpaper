@@ -22,6 +22,9 @@ function doPost(e) {
   if (e && e.parameter && e.parameter.jenis === "review") {
     return handleReview(e);
   }
+  if (e && e.parameter && e.parameter.jenis === "soalanAdmin") {
+    return response(adminSoalan(e.parameter));
+  }
   if (e && e.parameter && e.parameter.jenis === "soalan") {
     return handleSoalan(e);
   }
@@ -135,7 +138,7 @@ function doGet(e) {
     return response({ ok: true, slots: slotCounts() });
   }
   if (e && e.parameter && e.parameter.action === "soalan") {
-    return response(senaraiSoalan());
+    return response(senaraiSoalan(e.parameter.key));
   }
   if (e && e.parameter && e.parameter.action === "voucher") {
     return response(semakVoucher(e.parameter));
@@ -599,7 +602,8 @@ function notifyMegadeals(bil, nama, p) {
 
 // ============ SOALAN LIVE MEGADEALS (borang di page event, jawapan di /event/megadeals-2026/q&a) ============
 // Admin: isi lajur "Jawapan" & tukar Status ke "Dijawab" -> keluar automatik di page Q&A.
-// Status "Sembunyi" = tidak dipaparkan. Nama dipaparkan nama pertama sahaja; WhatsApp tidak pernah dipaparkan.
+// Semua soalan dipaparkan (label Belum/Dijawab). Status "Sembunyi" = tidak dipaparkan.
+// Admin tanda soalan terus dari page Q&A melalui link ?admin=<ADMIN_KEY> (dicetak oleh setupSoalan). Nama dipaparkan nama pertama sahaja; WhatsApp tidak pernah dipaparkan.
 const SQ_SHEET = "Soalan LIVE";
 const SQ_HEAD = ["Masa", "Nama", "Peranan", "Topik", "Soalan", "WhatsApp", "Kod Agent", "Status", "Jawapan", "Dijawab Pada"];
 
@@ -631,25 +635,58 @@ function handleSoalan(e) {
   } finally { lock.releaseLock(); }
 }
 
-function senaraiSoalan() {
+function adminKeyOk(key) {
+  const k = PropertiesService.getScriptProperties().getProperty("ADMIN_KEY");
+  return !!k && String(key || "") === k;
+}
+
+// Semua soalan (kecuali "Sembunyi") untuk page Q&A. Nama pertama sahaja; WhatsApp tidak dihantar.
+function senaraiSoalan(key) {
+  const admin = adminKeyOk(key);
   const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SQ_SHEET);
-  if (!sh || sh.getLastRow() < 2) return { ok: true, items: [], belum: 0 };
+  if (!sh || sh.getLastRow() < 2) return { ok: true, admin: admin, items: [] };
   const rows = sh.getRange(2, 1, sh.getLastRow() - 1, SQ_HEAD.length).getValues();
-  let belum = 0;
-  const items = rows.filter(r => {
+  const items = [];
+  rows.forEach((r, i) => {
     const st = String(r[7]).trim();
-    if (st === "Belum" || st === "") belum++;
-    return st === "Dijawab" && String(r[8]).trim();
-  }).map(r => ({
-    t: r[9] instanceof Date ? r[9].getTime() : (r[0] instanceof Date ? r[0].getTime() : 0),
-    n: String(r[1]).trim().split(/\s+/)[0].slice(0, 20), r: String(r[2]), k: String(r[3]), q: String(r[4]), a: String(r[8]),
-  })).sort((a, b) => b.t - a.t);
-  return { ok: true, items: items, belum: belum, dijawab: items.length };
+    if (st === "Sembunyi" || !String(r[4]).trim()) return;
+    items.push({
+      id: i + 2, t: r[0] instanceof Date ? r[0].getTime() : 0, j: r[9] instanceof Date ? r[9].getTime() : 0,
+      n: String(r[1]).trim().split(/\s+/)[0].slice(0, 20), r: String(r[2]), k: String(r[3]), q: String(r[4]),
+      a: String(r[8]), s: st === "Dijawab" ? "Dijawab" : "Belum",
+    });
+  });
+  return { ok: true, admin: admin, items: items };
+}
+
+// POST jenis=soalanAdmin&key=..&id=<baris>&q=<soalan asal>&aksi=jawab|belum|sembunyi[&jawapan=..]
+function adminSoalan(p) {
+  if (!adminKeyOk(p.key)) return { ok: false, error: "Kunci admin tidak sah" };
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SQ_SHEET), row = Number(p.id);
+  if (!sh || !(row >= 2) || row > sh.getLastRow()) return { ok: false, error: "Soalan tidak dijumpai" };
+  if (String(sh.getRange(row, 5).getValue()) !== String(p.q || "")) return { ok: false, error: "Senarai berubah — sila refresh" };
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    if (p.aksi === "jawab") {
+      if (p.jawapan !== undefined) sh.getRange(row, 9).setValue(String(p.jawapan).slice(0, 2000));
+      sh.getRange(row, 8).setValue("Dijawab");
+      if (!sh.getRange(row, 10).getValue()) sh.getRange(row, 10).setValue(new Date());
+    } else if (p.aksi === "belum") {
+      sh.getRange(row, 8).setValue("Belum"); sh.getRange(row, 10).setValue("");
+    } else if (p.aksi === "sembunyi") {
+      sh.getRange(row, 8).setValue("Sembunyi");
+    } else return { ok: false, error: "Aksi tidak sah" };
+    return { ok: true };
+  } finally { lock.releaseLock(); }
 }
 
 // Pasang sekali (Run) — isi "Dijawab Pada" automatik bila Status ditukar ke Dijawab
 function setupSoalan() {
   sqSheet();
+  const props = PropertiesService.getScriptProperties();
+  let key = props.getProperty("ADMIN_KEY");
+  if (!key) { key = Utilities.getUuid().replace(/-/g, "").slice(0, 16); props.setProperty("ADMIN_KEY", key); }
+  Logger.log("LINK ADMIN Q&A (rahsia, jangan kongsi): https://kompas.testpaper.com.my/event/megadeals-2026/qna/?admin=" + key);
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "onEditSoalan").forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger("onEditSoalan").forSpreadsheet(SHEET_ID).onEdit().create();
 }

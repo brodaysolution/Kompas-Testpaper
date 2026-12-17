@@ -46,6 +46,19 @@ input[type=search]:focus{border-color:var(--g2)}
 .cta.ghost{background:rgba(44,10,82,.9);color:#fff;border:1.5px solid rgba(255,214,106,.45);box-shadow:none;max-width:180px}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:26px}
 @media(max-width:520px){.top img.logo{height:38px}.top img.badge{height:42px}.cta{font-size:13px;padding:14px 12px}}
+.adm{margin:0 auto 14px;max-width:560px;text-align:center;padding:10px 14px;border-radius:14px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.5);font-size:14px}.adm a{color:var(--g2);margin-left:6px}
+.st button{font-size:12.5px}
+.qa .badge{margin-left:auto;padding:2px 10px;border-radius:99px;font-weight:700}
+.badge.b{background:rgba(245,179,38,.15);color:#ffd76a}.badge.d{background:rgba(34,197,94,.18);color:#4ade80}
+.qa.done .in{opacity:.82}
+.qa .q{margin-bottom:0}.qa .a{margin-top:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts button{padding:9px 14px;border-radius:99px;border:1.5px solid rgba(255,214,106,.4);background:rgba(18,2,31,.6);color:#fff;font:700 13px Poppins;cursor:pointer}
+.acts button.go{background:#22c55e;border-color:#22c55e;color:#04210f}
+.acts button:disabled{opacity:.5}
+.acts textarea{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(203,184,230,.3);background:#12021f;color:#fff;font:14px Poppins}
+body.admin .qa .q{font-size:19px}
+[hidden]{display:none!important}
 </style>
 </head><body>
 <div class="w">
@@ -54,31 +67,55 @@ input[type=search]:focus{border-color:var(--g2)}
   <a href="../"><img class="badge" src="../../../img/megadeals/badge.webp" alt="Mega Deals 2.0"></a>
  </div>
  <h1>Soal Jawab <span class="gt">LIVE</span></h1>
- <p class="sub">Jawapan untuk soalan yang dihantar semasa Hari Kemuncak Megadeals 2.0. Dikemas kini secara automatik.</p>
- <div class="stat"><span class="live"><i></i>Auto kemas kini</span><span><b id="nA">0</b> dijawab</span><span id="upd">Memuatkan…</span></div>
- <div class="chips" id="chips"><button class="on" data-v="">Semua</button><button data-v="Topikal 360°">📚 Topikal 360°</button><button data-v="RPH & RPT">📒 RPH &amp; RPT</button><button data-v="Kelas Online">🎓 Kelas Online</button><button data-v="Hadiah">🎁 Hadiah</button><button data-v="Lain-lain">💬 Lain-lain</button></div>
+ <p class="sub">Semua soalan yang dihantar untuk Hari Kemuncak Megadeals 2.0. Host akan jawab semasa LIVE — senarai dikemas kini secara automatik.</p>
+ <div class="adm" id="adm" hidden>🔑 <b>Mod Admin</b> — tekan butang pada soalan untuk tandakan. <a href="#" id="admOut">Keluar mod admin</a></div>
+ <div class="stat"><span class="live"><i></i>Auto kemas kini</span><span><b id="nT">0</b> soalan</span><span><b id="nA">0</b> dijawab</span><span id="upd">Memuatkan…</span></div>
+ <div class="chips st" id="stc"><button class="on" data-v="">Semua</button><button data-v="Belum">⏳ Belum dijawab</button><button data-v="Dijawab">✅ Dijawab</button></div>
+ <div class="chips" id="chips"><button class="on" data-v="">Semua topik</button><button data-v="Topikal 360°">📚 Topikal 360°</button><button data-v="RPH & RPT">📒 RPH &amp; RPT</button><button data-v="Kelas Online">🎓 Kelas Online</button><button data-v="Hadiah">🎁 Hadiah</button><button data-v="Lain-lain">💬 Lain-lain</button></div>
  <input type="search" id="q" placeholder="🔍 Cari soalan, cth: tumbler, Tahun 4, RPH">
  <div id="list"><div class="empty"><b>⏳</b>Memuatkan soalan…</div></div>
- <p class="foot">Soalan anda belum dijawab? Admin akan hubungi melalui WhatsApp jika anda tinggalkan nombor.<br>Bantuan: <a href="https://wa.me/60124776184" target="_blank" rel="noopener" style="color:var(--g2)">012-477 6184</a></p>
+ <p class="foot">Soalan tak sempat dijawab semasa LIVE? Admin akan hubungi melalui WhatsApp jika anda tinggalkan nombor.<br>Bantuan: <a href="https://wa.me/60124776184" target="_blank" rel="noopener" style="color:var(--g2)">012-477 6184</a></p>
 </div>
 <div class="bar"><a class="cta ghost" href="../">← Event</a><a class="cta" href="../#tanya">🙋 Tanya Soalan</a></div>
 <script>
 const SHEET_URL='https://script.google.com/macros/s/AKfycbxLRW6lBlLZzDKsvOdFophJull84e-mIwMST_63X-ZwUA2nmVt71QiDVAxUjatXebaJiQ/exec';
 const $=q=>document.querySelector(q),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let ALL=[],F={k:'',q:''},seen=null;
+let ALL=[],F={k:'',q:'',s:''},seen=null;
+const KEY=(()=>{const u=new URLSearchParams(location.search).get('admin');try{if(u){localStorage.setItem('md_admin',u);history.replaceState(null,'',location.pathname)}return u||localStorage.getItem('md_admin')||''}catch(_){return u||''}})();
+let ADMIN=false;
 const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/60000);return m<1?'baru sahaja':m<60?m+' minit lalu':m<1440?Math.round(m/60)+' jam lalu':new Date(t).toLocaleDateString('ms-MY',{day:'numeric',month:'short'})};
 function render(){const q=F.q.toLowerCase().split(/\s+/).filter(Boolean);
- const r=ALL.filter(x=>(!F.k||x.k===F.k)&&q.every(t=>(x.q+' '+x.a+' '+x.k).toLowerCase().includes(t)));
- $('#list').innerHTML=r.length?r.map(x=>`<div class="qa${seen&&!seen.has(x.t+x.q)?' new':''}"><div class="in">
-  <div class="meta">${x.k?`<span class="tag">${esc(x.k)}</span>`:''}<span>${esc(x.n||'Pengguna')}${x.r?' · '+esc(x.r):''}</span><span>· ${ago(x.t)}</span></div>
-  <p class="q"><span class="ic">S</span><span>${esc(x.q)}</span></p><p class="a"><span class="ic">J</span><span>${esc(x.a)}</span></p></div></div>`).join('')
-  :`<div class="empty"><b>${ALL.length?'🔍':'🙋'}</b>${ALL.length?'Tiada soalan untuk carian ini.':'Belum ada soalan dijawab lagi.<br>Jawapan akan muncul di sini semasa LIVE 18 Dis, 8PM.'}</div>`}
-async function load(){try{const r=await fetch(SHEET_URL+'?action=soalan&_='+Date.now());const j=await r.json();if(!j.ok)throw 0;
- const prev=ALL.length?new Set(ALL.map(x=>x.t+x.q)):null;ALL=j.items||[];seen=prev;$('#nA').textContent=ALL.length;
- $('#upd').textContent='Dikemas kini '+new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'});render()}
+ let r=ALL.filter(x=>(!F.k||x.k===F.k)&&(!F.s||x.s===F.s)&&q.every(t=>(x.q+' '+x.a+' '+x.k+' '+x.n).toLowerCase().includes(t)));
+ r=ADMIN?r.sort((a,b)=>(a.s===b.s?(a.s==='Belum'?a.t-b.t:b.j-a.j):a.s==='Belum'?-1:1)):r.sort((a,b)=>b.t-a.t);
+ $('#list').innerHTML=r.length?r.map(x=>`<div class="qa${x.s==='Dijawab'?' done':''}${seen&&!seen.has(x.id+x.q)?' new':''}" data-id="${x.id}"><div class="in">
+  <div class="meta">${x.k?`<span class="tag">${esc(x.k)}</span>`:''}<span>${esc(x.n||'Pengguna')}${x.r?' · '+esc(x.r):''}</span><span>· ${ago(x.t)}</span><span class="badge ${x.s==='Dijawab'?'d':'b'}">${x.s==='Dijawab'?'✅ Dijawab':'⏳ Belum dijawab'}</span></div>
+  <p class="q"><span class="ic">S</span><span>${esc(x.q)}</span></p>${x.a?`<p class="a"><span class="ic">J</span><span>${esc(x.a)}</span></p>`:''}
+  ${ADMIN?`<div class="acts">${x.s==='Belum'?`<button class="go" data-a="jawab">✅ Dah jawab</button><button data-a="tulis">✍️ Tulis jawapan</button>`:`<button data-a="belum">↩️ Belum</button><button data-a="tulis">✍️ ${x.a?'Ubah':'Tulis'} jawapan</button>`}<button data-a="sembunyi">🙈 Sembunyi</button></div>`:''}</div></div>`).join('')
+  :`<div class="empty"><b>${ALL.length?'🔍':'🙋'}</b>${ALL.length?'Tiada soalan untuk tapisan ini.':'Belum ada soalan lagi.<br>Jadilah yang pertama bertanya!'}</div>`}
+async function load(){try{const r=await fetch(SHEET_URL+'?action=soalan'+(KEY?'&key='+encodeURIComponent(KEY):'')+'&_='+Date.now());const j=await r.json();if(!j.ok)throw 0;
+ const prev=ALL.length?new Set(ALL.map(x=>x.id+x.q)):null;ALL=j.items||[];seen=prev;
+ ADMIN=!!j.admin;document.body.classList.toggle('admin',ADMIN);$('#adm').hidden=!ADMIN;
+ if(KEY&&!ADMIN){try{localStorage.removeItem('md_admin')}catch(_){}}
+ $('#nT').textContent=ALL.length;$('#nA').textContent=ALL.filter(x=>x.s==='Dijawab').length;
+ $('#upd').textContent='Dikemas kini '+new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'});
+ if(!document.querySelector('.acts textarea'))render()}
  catch(e){$('#upd').textContent='Gagal muat — cuba semula…';if(!ALL.length)$('#list').innerHTML='<div class="empty"><b>⚠️</b>Tidak dapat memuatkan soalan. Cuba refresh sebentar lagi.</div>'}}
+async function act(x,aksi,jawapan){const body={jenis:'soalanAdmin',key:KEY,id:x.id,q:x.q,aksi};if(jawapan!==undefined)body.jawapan=jawapan;
+ const r=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'Ralat')}
+$('#list').onclick=async e=>{const b=e.target.closest('.acts button');if(!b||!ADMIN)return;const card=b.closest('.qa'),x=ALL.find(i=>i.id==card.dataset.id);if(!x)return;
+ const acts=b.parentNode;
+ if(b.dataset.a==='tulis'){acts.innerHTML=`<textarea rows="3" placeholder="Taip jawapan (pilihan)…">${esc(x.a||'')}</textarea><button class="go" data-a="simpan">💾 Simpan & tanda dijawab</button><button data-a="batal">Batal</button>`;acts.querySelector('textarea').focus();return}
+ if(b.dataset.a==='batal'){render();return}
+ if(b.dataset.a==='sembunyi'&&!confirm('Sembunyikan soalan ini dari page?'))return;
+ acts.querySelectorAll('button').forEach(y=>y.disabled=true);
+ try{if(b.dataset.a==='simpan'){const v=acts.querySelector('textarea').value.trim();await act(x,'jawab',v);x.a=v;x.s='Dijawab'}
+  else{await act(x,b.dataset.a);if(b.dataset.a==='jawab')x.s='Dijawab';else if(b.dataset.a==='belum')x.s='Belum';else ALL=ALL.filter(i=>i!==x)}
+  render();load()}
+ catch(err){alert(err.message);acts.querySelectorAll('button').forEach(y=>y.disabled=false)}};
+$('#admOut').onclick=e=>{e.preventDefault();try{localStorage.removeItem('md_admin')}catch(_){}location.href=location.pathname};
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#chips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));F.k=b.dataset.v;render()};
+$('#stc').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#stc').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));F.s=b.dataset.v;render()};
 let tm;$('#q').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{F.q=e.target.value.trim();render()},120)};
-load();setInterval(()=>{if(!document.hidden)load()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+load();setInterval(()=>{if(!document.hidden)load()},KEY?10000:30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 </script>
 </body></html>

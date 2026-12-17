@@ -187,7 +187,6 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 @media(max-width:520px){.top .logo{height:42px}.top .badge{height:46px}.soc{grid-template-columns:repeat(2,1fr)}.chips{grid-template-columns:1fr}section{padding-top:52px}.crew{margin-bottom:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media(max-width:480px){.when i{display:none}.when{flex-direction:column;gap:2px}}
-.ofb{display:inline-block;margin-top:14px}
 
 /* produk */
 #produk [hidden]{display:none!important}
@@ -227,6 +226,13 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 .soon{text-align:center;max-width:520px;margin:0 auto;padding:30px 22px;border-radius:22px;border:1.5px dashed rgba(255,214,106,.45);background:rgba(44,10,82,.5)}.soon span{font-size:44px}.soon h3{font:800 20px Montserrat;margin:8px 0}.soon p{color:var(--mut)}
 @media(max-width:620px){.pk{grid-template-columns:1fr;gap:10px}.pkb{flex-direction:row;text-align:left;padding:14px 16px;gap:14px}.pkb b{font-size:15px}.pkb .pki{font-size:30px}.pkb small{display:block}.pkt{flex:1;gap:2px}.pk,.pkp{padding:0 16px}
 .tg{grid-template-columns:repeat(2,1fr);gap:10px}.tc h3{font-size:15px}.pr strong{font-size:19px}.tc .tb{padding:10px}.tc .buy{font-size:13px;padding:10px}.rl{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}}
+.wafab{position:fixed;right:16px;bottom:96px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none}
+.wafab-i{width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 0 rgba(37,211,102,.6);animation:wapulse 2.2s infinite;transition:transform .2s}
+.wafab-i svg{width:32px;height:32px;fill:#fff}
+.wafab-t{background:#fff;color:#12021f;font:700 13px Poppins;padding:8px 14px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;transform:translateX(10px);transition:.25s;pointer-events:none;white-space:nowrap}
+.wafab:hover .wafab-t{opacity:1;transform:none}.wafab:hover .wafab-i{transform:scale(1.08)}
+@keyframes wapulse{70%{box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 0 rgba(37,211,102,0)}}
+
 </style></head><body>
 <div class="stage" aria-hidden="true"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div><div id="sparks"></div></div>
 
@@ -263,7 +269,6 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
     <div class="num gt">18<sup>%</sup></div><div class="off">OFF</div>
     <h3>1 Koleksi Topikal 360°</h3>
     <p>Extra 18% untuk modul latihan Topikal 360° untuk persediaan lengkap 2027 anak.</p>
-    <a class="btn2 ofb" href="https://score.testpaper.com.my/megadeals-2026" target="_blank" rel="noopener">Lihat Modul Anak →</a>
    </div></div>
    <div class="card of rv"><div class="in">
     <span class="ribbon">Paling Jimat</span>
@@ -271,7 +276,6 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
     <div class="num gt">50<sup>%</sup></div><div class="off">OFF</div>
     <h3>RPH &amp; RPT 2027</h3>
     <p>Separuh harga. Siap sedia sebelum sesi persekolahan baharu.</p>
-    <a class="btn2 ofb" href="https://score.testpaper.com.my/rph-rpt-2027" target="_blank" rel="noopener">Lihat RPH Cikgu →</a>
    </div></div>
    <div class="card of rv"><div class="in">
     <span class="ribbon">Hadiah Tunai</span>
@@ -426,7 +430,7 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
    <details><summary>Bagaimana nak layak Tumbler Exclusive?</summary><p>Beli 1 modul Topikal 360 atau RPH 2027 dalam tempoh 18 Dis 2026, 8:30 – 11:59 malam. 30 pembeli terawal layak menebus Tumbler Testpaper.</p></details>
    <details><summary>Bagaimana nak berpeluang dapat RM100 cash?</summary><p>Daftar kelas online anak (Tahun 4–6: PKSK, MPT4 &amp; UASA) dan aktifkan produk di portal dalam tempoh 18 Dis 2026, 8:30 – 11:59 malam. 50 pembeli bertuah akan dipilih. Kaedah pemilihan diumumkan di awal sesi LIVE.</p></details>
    <details><summary>Perlu bayar untuk daftar kehadiran?</summary><p>Tidak. Pendaftaran kehadiran adalah percuma. Ia supaya kami boleh ingatkan anda sebelum LIVE bermula.</p></details>
-   <details><summary>Saya perlukan bantuan</summary><p>WhatsApp Admin Testpaper di <a href="https://wa.me/60127976184" target="_blank" rel="noopener" style="color:var(--g2)">012-797 6184</a>.</p></details>
+   <details><summary>Saya perlukan bantuan</summary><p>WhatsApp Admin Testpaper di <a class="waHelp" href="https://wa.me/60124776184" target="_blank" rel="noopener" style="color:var(--g2)">012-477 6184</a>.</p></details>
   </div>
  </section>
 </div>
@@ -501,9 +505,10 @@ $('#f').onsubmit=async e=>{e.preventDefault();
   $('#okNama').textContent=f.nama.split(' ')[0];$('#f').classList.add('hide');$('#ok').classList.remove('hide');
   $('#daftar').scrollIntoView({behavior:'smooth',block:'start'});
   if(window.fbq)fbq('track','CompleteRegistration',{content_name:'Megadeals 2.0'});
- }catch(x){showErr(x.message&&x.message!=='Failed to fetch'?x.message:'Ralat rangkaian. Sila cuba lagi atau WhatsApp Admin 012-797 6184.');b.disabled=false;b.textContent='Daftar Kehadiran Sekarang'}
+ }catch(x){showErr(x.message&&x.message!=='Failed to fetch'?x.message:'Ralat rangkaian. Sila cuba lagi atau WhatsApp Admin 012-477 6184.');b.disabled=false;b.textContent='Daftar Kehadiran Sekarang'}
 };
 </script>
+<a class="wafab waHelp" href="https://wa.me/60124776184" target="_blank" rel="noopener" aria-label="WhatsApp Admin Testpaper"><span class="wafab-t">Ada soalan? WhatsApp kami</span><span class="wafab-i"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span></a>
 <script src="products.js"></script>
 <script>
 (()=>{const D=window.MD_PRODUCTS||{topikal:[],rph:[]},$=q=>document.querySelector(q),SHOP='https://shop.testpaper.com.my/';
@@ -544,4 +549,5 @@ function buildRph(){opts();renderR();
  $('#rMore').onclick=()=>{lim+=20;renderR()}}
 })();
 </script>
+<script>(()=>{const m='Salam Admin Testpaper! 👋 Saya ada pertanyaan tentang Hari Kemuncak Megadeals 2.0 (18 Dis 2026):\n\n'+(typeof AGENT!=='undefined'&&AGENT?'(Kod agent: '+AGENT+')\n':'');document.querySelectorAll('.waHelp').forEach(a=>a.href='https://wa.me/60124776184?text='+encodeURIComponent(m))})();</script>
 </body></html>

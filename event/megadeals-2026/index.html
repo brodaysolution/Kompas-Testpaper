@@ -236,6 +236,22 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 .ri .rp a{display:inline-block;margin-top:4px;padding:6px 14px;border-radius:99px;background:var(--gold);color:#2a0f00;font:800 12px Montserrat;text-decoration:none}
 .rmore{max-width:320px;margin:16px auto 0;width:100%;cursor:pointer}
 .empty{text-align:center;color:var(--mut);padding:24px;border:1.5px dashed rgba(203,184,230,.3);border-radius:16px;grid-column:1/-1}
+.kt{display:flex;justify-content:center;gap:8px;margin:0 0 18px}.kt button{font:700 14px Poppins;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(255,214,106,.4);background:transparent;color:var(--txt);cursor:pointer}.kt button.on{background:linear-gradient(90deg,#ffd76a,#f5b326);color:#2a0b4a;border-color:transparent}
+.cmp{max-width:760px;margin:0 auto;border:1.5px solid var(--g2);border-radius:20px;overflow:hidden;background:rgba(29,6,54,.75)}
+.cmp .ch{display:grid;grid-template-columns:150px 1fr 1fr;background:rgba(75,21,133,.6)}
+.cmp .ch>div{padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cmp .ch img{width:100%;max-width:150px;border-radius:10px}
+.cmp .ch h4{font:800 14px/1.25 Montserrat;margin:0}.cmp .tag{font:600 11px Poppins;color:var(--g2);background:rgba(255,214,106,.12);padding:4px 9px;border-radius:999px}
+.cmp .hp{font:900 24px Montserrat;color:var(--g2)}.cmp .hn{font-size:11px;color:var(--mut);line-height:1.3}
+.cmp .kuota{font:700 10.5px Poppins;color:#fff;background:#e0284a;padding:3px 8px;border-radius:999px}
+.cmp .rw{display:grid;grid-template-columns:150px 1fr 1fr;border-top:1px solid rgba(255,214,106,.15)}
+.cmp .rw:nth-child(even){background:rgba(255,255,255,.03)}
+.cmp .rw>div{padding:12px 10px;font-size:13px;line-height:1.4;text-align:center}.cmp .rw>div:first-child{font:700 13px Poppins;color:var(--g2);text-align:left}
+.cmp .rw b{display:block;color:var(--g2);font:800 14px Montserrat}.cmp .rw small{display:block;color:var(--mut);font-size:11.5px}
+.cmp .cf{display:grid;grid-template-columns:150px 1fr 1fr;border-top:1px solid rgba(255,214,106,.25)}.cmp .cf>div{padding:14px 10px}
+.cmp .cf .cta{width:100%;padding:12px 8px;font-size:13px}
+.kask{text-align:center;margin:16px 0 0;font-size:14px}.kask a{color:var(--g2);font-weight:700}
+@media(max-width:620px){.cmp .ch,.cmp .rw,.cmp .cf{grid-template-columns:1fr 1fr}.cmp .ch>div:first-child,.cmp .cf>div:first-child{display:none}.cmp .rw>div:first-child{grid-column:1/-1;text-align:center;padding:10px 8px 0;font-size:12px;text-transform:uppercase;letter-spacing:.5px}.cmp .rw>div{padding:6px 8px 12px}.cmp .ch>div{padding:12px 8px}.cmp .hp{font-size:21px}.cmp{margin:0 16px}.kask{padding:0 16px}.kt button{padding:8px 14px}}
 .klv{font:900 20px Montserrat;margin:22px 0 12px;color:var(--g2);text-align:center}.klv:first-child{margin-top:0}.kg{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
 .soon{text-align:center;max-width:520px;margin:0 auto;padding:30px 22px;border-radius:22px;border:1.5px dashed rgba(255,214,106,.45);background:rgba(44,10,82,.5)}.soon span{font-size:44px}.soon h3{font:800 20px Montserrat;margin:8px 0}.soon p{color:var(--mut)}
 @media(max-width:620px){.pk{grid-template-columns:1fr;gap:10px}.pkb{flex-direction:row;text-align:left;padding:14px 16px;gap:14px}.pkb b{font-size:15px}.pkb .pki{font-size:30px}.pkb small{display:block}.pkt{flex:1;gap:2px}.pk,.pkp{padding:0 16px}
@@ -351,7 +367,8 @@ section{scroll-margin-top:118px}
     <button class="btn2 rmore" id="rMore" hidden>Papar lebih banyak</button>
    </div>
    <div data-p="kelas" hidden>
-    <p class="pkn">✨ Kelas online persediaan 2027 bersama tutor berpengalaman</p>
+    <p class="pkn">🎁 Beli mana-mana kelas untuk peluang <b>RM100 tunai</b></p>
+    <div class="kt" role="tablist"><button data-t="6" class="on">Tahun 6</button><button data-t="5">Tahun 5</button><button data-t="4">Tahun 4</button></div>
     <div id="kList"></div>
    </div>
   </div>
@@ -600,7 +617,20 @@ function buildTop(){$('#tgTop').innerHTML=D.topikal.map(t=>{const off=+t.o>+t.n?
 function card(t){const off=+t.o>+t.n?Math.round((1-t.n/t.o)*100):0;return `<div class="tc"><img loading="lazy" src="../../img/megadeals/covers/${t.c}.webp" alt="${esc(t.h)}"><div class="tb"><h3>${esc(t.h)}</h3><p class="ts">${esc(t.s)}</p>
  <div class="pr">${off?`<del>${rm(t.o)}</del>`:''}<strong>${rm(t.n)}</strong>${off?`<em>-${off}%</em>`:''}</div>
  <a class="cta buy" href="${SHOP+t.u+ag}" target="_blank" rel="noopener">Daftar Kelas</a></div></div>`}
-function buildKelas(){const K=D.kelas||[];$('#kList').innerHTML=[...new Set(K.map(k=>k.lv))].map(lv=>`<h3 class="klv">${esc(lv)}</h3><div class="tg kg">${K.filter(k=>k.lv===lv).map(card).join('')}</div>`).join('')}
+const KC={
+'6':{c:['AL3594','AL3602'],h:['Fast-Track PKSK','AIP Tahun 6'],tag:['🎯 Fokus lulus PKSK','🌱 Asas menyeluruh'],hp:['RM440','RM335'],hn:['100 terawal sahaja, kemudian RM530','Harga tetap · tiada had kuota'],k:[1,0],
+ rows:[['Tempoh','<b>9 bulan</b><small>Jan – Sep 2027</small>','<b>Fasa 1: Foundation</b><small>21 Dis 2026 – 2 Feb 2027</small>'],['Jumlah pembelajaran','07 sesi kelas + 1 set simulasi','<b>50 jam</b><small>38 jam Live Zoom + 8 jam simulasi + 4 jam latihan portal</small>'],['Format kelas','Live Zoom 1 jam, malam (8:30 – 9:30)','Live Zoom, slot pagi &amp; malam'],['Fokus utama','Strategi &amp; persediaan PKSK','8 modul: IQ, sahsiah, akademik &amp; pengetahuan am'],['Tambahan','Rakaman kelas &amp; penilaian berstruktur','Simulasi ujian dalam talian &amp; grup WhatsApp waris'],['Sesuai untuk','Fokus lulus saringan PKSK','Asas menyeluruh: PKSK, UKKM &amp; sekolah idaman &amp; pentaksiran sekolah']]},
+'5':{c:['AL3596','AL3601'],h:['Kelas UASA','AIP Tahun 5'],tag:['📈 Skor peperiksaan sekolah','🌱 Asas UKPC &amp; sekolah idaman'],hp:['RM320','RM315'],hn:['100 terawal sahaja, kemudian RM410','Harga tetap · tiada had kuota'],k:[1,0],
+ rows:[['Tempoh','<b>9 bulan</b><small>Jan – Sep 2027</small>','<b>Fasa 1: Foundation</b><small>23 Dis 2026 – 13 Feb 2027</small>'],['Jumlah pembelajaran','10 kelas + 4 sesi pentaksiran','<b>59 jam</b><small>38 jam Live Zoom + 20 jam latihan portal + 1 jam video</small>'],['Format kelas','Live Zoom 1 jam, malam (8:30 – 9:30)','Live Zoom 2 jam, slot pagi &amp; malam'],['Fokus utama','Subjek teras &amp; persediaan UASA','8 modul: IQ, sahsiah, akademik &amp; pengetahuan am'],['Tambahan','Rakaman kelas &amp; penilaian berstruktur','Simulasi ujian, latihan UPKK &amp; grup WhatsApp waris'],['Sesuai untuk','Kukuhkan subjek &amp; skor peperiksaan sekolah','Asas awal, UKPC &amp; persediaan sekolah idaman &amp; pentaksiran sekolah']]},
+'4':{c:['AL3595','AL3600'],h:['Kelas MPT4','AIP Tahun 4'],tag:['📈 Skor peperiksaan sekolah','🌱 Asas awal sekolah idaman'],hp:['RM320','RM295'],hn:['100 terawal sahaja, kemudian RM410','Harga tetap · tiada had kuota'],k:[1,0],
+ rows:[['Tempoh','<b>9 bulan</b><small>Jan – Sep 2027</small>','<b>Fasa 1: Foundation</b><small>23 Dis 2026 – 13 Feb 2027</small>'],['Jumlah pembelajaran','10 kelas + 4 sesi pentaksiran','<b>56 jam</b><small>38 jam Live Zoom + 17 jam latihan portal + 1 jam video</small>'],['Format kelas','Live Zoom 1 jam, malam (8:30 – 9:30)','Live Zoom 2 jam, slot pagi &amp; malam'],['Fokus utama','Subjek teras &amp; persediaan MPT4','8 modul: IQ, sahsiah, akademik &amp; pengetahuan am'],['Tambahan','Rakaman kelas &amp; penilaian berstruktur','Simulasi ujian, latihan KAFA &amp; grup WhatsApp waris'],['Sesuai untuk','Kukuhkan subjek &amp; skor peperiksaan sekolah','Asas awal &amp; persediaan sekolah idaman &amp; pentaksiran sekolah']]}};
+function buildKelas(t){t=t||'6';const K=D.kelas||[],x=KC[t],u=c=>{const p=K.find(k=>k.c===c);return p?SHOP+p.u+ag:'#'};
+ const wa='https://wa.me/60124776184?text='+encodeURIComponent('Salam Admin Testpaper! 👋 Saya nak tanya beza kelas Tahun '+t+' (Megadeals 2.0):\n\n'+(typeof AGENT!=='undefined'&&AGENT?'(Kod agent: '+AGENT+')':''));
+ $('#kList').innerHTML=`<div class="cmp"><div class="ch"><div></div>${[0,1].map(i=>`<div><img loading="lazy" src="../../img/megadeals/covers/${x.c[i]}.webp" alt="${x.h[i]}"><h4>${x.h[i]}</h4><span class="tag">${x.tag[i]}</span><span class="hp">${x.hp[i]}</span><span class="hn">${x.hn[i]}</span>${x.k[i]?'<span class="kuota">🔥 Kuota 100 terawal</span>':''}</div>`).join('')}</div>
+ ${x.rows.map(r=>`<div class="rw"><div>${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div></div>`).join('')}
+ <div class="cf"><div></div>${[0,1].map(i=>`<div><a class="cta buy" href="${u(x.c[i])}" target="_blank" rel="noopener">Daftar Sekarang</a></div>`).join('')}</div></div>
+ <p class="kask">Masih keliru nak pilih yang mana? <a href="${wa}" target="_blank" rel="noopener">Tanya kami di WhatsApp ›</a></p>`}
+document.querySelectorAll('.kt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.kt button').forEach(x=>x.classList.toggle('on',x===b));buildKelas(b.dataset.t)});
 const R=D.rph,LV=l=>(l.startsWith('Tahun')?0:100)+parseInt(l.replace(/\D/g,'')||0);let F={k:'',l:'',s:'',q:''},lim=20;
 function opts(){const base=R.filter(r=>!F.k||r.k===F.k);
  const lv=[...new Set(base.map(r=>r.l))].sort((a,b)=>LV(a)-LV(b));if(!lv.includes(F.l))F.l='';

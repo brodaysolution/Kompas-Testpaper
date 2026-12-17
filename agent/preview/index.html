@@ -24,7 +24,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hero{background:linear-gradient(135deg,var(--g1),var(--g2) 60%,#16a34a);color:#fff;padding:18px 0 54px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(250,204,21,.16)}
 .top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.logo{height:44px;background:#fff;border-radius:12px;padding:4px 8px}
+.logo{height:58px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .top h1{font:700 21px/1.15 'Fredoka',sans-serif;margin:0;letter-spacing:.2px}
 .top p{margin:2px 0 0;font-size:12.5px;opacity:.85}
 .agentbar{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
@@ -141,7 +141,27 @@ async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(_){c
 function needAgent(){if(agent)return false;toast('Masukkan kod agent dahulu');$('codeIn').focus();scrollTo({top:0,behavior:'smooth'});return true}
 
 const data=(window.PRODUCTS_DATA||{products:[]});
-const P=data.products.map(x=>({code:x.c,name:x.n,url:'https://shop.testpaper.com.my/'+x.u,levels:x.l,subjects:x.s,categories:x.g,jenis:x.j,assessments:x.a,selling_price:x.p,thumb:x.i})).map(p=>({...p,_s:[p.code,p.name,...p.levels,...p.subjects,...p.categories,...p.jenis,...p.assessments].join(' ').toLowerCase().replace(/(tahun|tingkatan) (\d)/g,'$1_$2')}));
+const idx=p=>({...p,_s:[p.code,p.name,...p.levels,...p.subjects,...p.categories,...p.jenis,...p.assessments].join(' ').toLowerCase().replace(/(tahun|tingkatan) (\d)/g,'$1_$2')});
+let P=data.products.map(x=>idx({code:x.c,name:x.n,url:'https://shop.testpaper.com.my/'+x.u,levels:x.l,subjects:x.s,categories:x.g,jenis:x.j,assessments:x.a,selling_price:x.p,thumb:x.i}));
+let liveAt='';
+function jenisOf(name,cats,type){const t=(name+' '+cats.join(' ')).toLowerCase(),o=[];
+  [['kombo','Kombo'],['combo','Kombo'],['rph','RPH'],['rancangan pengajaran','RPH'],['diagnostik','Diagnostik'],['simulasi','Simulasi'],['modul','Modul'],['module','Modul']].forEach(([k,l])=>{if(t.includes(k)&&!o.includes(l))o.push(l)});
+  return o.length?o:[type==='Modules'?'Modul':(type||'')]}
+async function live(){
+  try{
+    const r=await fetch('https://shop.testpaper.com.my/api/list',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({view:'modules',category:'search',title:'',search:null,filters:null,sort:{type:'latest',orderBy:null},limit:200,page:1})});
+    const items=((await r.json()).data||{}).products||[];if(!items.length)return;
+    const map=new Map(P.map(p=>[p.code,p]));const fresh=[];
+    for(const x of items){const tg=x.taggings||{},cats=tg.Categories||[];
+      const old=map.get(x.code);
+      const p=idx({code:x.code,name:x.name,url:`https://shop.testpaper.com.my/${(x.product_type||'modules').toLowerCase()}/${x.code}/details/${x.slug}`,
+        levels:tg.Levels||[],subjects:tg.Subjects||[],categories:cats,jenis:jenisOf(x.name,cats,x.product_type),assessments:tg.Assessments||[],
+        selling_price:x.base_selling_price,thumb:old?old.thumb:String(x.image||'').split('/').pop()});
+      if(old)Object.assign(old,p);else fresh.push(p)}
+    P=fresh.concat(P);liveAt=new Date().toLocaleTimeString('ms',{hour:'2-digit',minute:'2-digit'});render(true);
+  }catch(e){}
+}
 const norm=s=>s.toLowerCase().replace(/\bt(ahun)?\s*(\d)\b/g,'tahun_$2').replace(/\bf(orm)?\s*(\d)\b|\bting(katan)?\s*(\d)\b/g,(m,a,b,c,d)=>'tingkatan_'+(b||d)).replace(/(tahun|tingkatan) (\d)/g,'$1_$2');
 const order=l=>{const m=l.match(/(Pra)|Tahun (\d)|Tingkatan (\d)/);return m?(m[1]?0:m[2]?+m[2]:10+ +m[3]):99};
 const short=l=>l.replace(/^Tahun /,'T').replace(/^Tingkatan /,'Ting ').replace(/^Pra$/,'Prasekolah');
@@ -175,7 +195,7 @@ function render(keep){
   results=P.filter(p=>(!F.lvl||p.levels.includes(F.lvl))&&(!F.jns||p.jenis.includes(F.jns))&&(!exam||p.assessments.length)&&(!F.exm||p.assessments.includes(F.exm))&&terms.every(t=>p._s.includes(t)));
   const any=F.lvl||F.jns||F.exm||exam||terms.length;
   $('clearAll').classList.toggle('hidden',!any);
-  $('count').innerHTML=`<span><b>${results.length.toLocaleString('ms')}</b> produk</span><span>Data: ${esc((data.updated||'').slice(0,10))}</span>`;
+  $('count').innerHTML=`<span><b>${results.length.toLocaleString('ms')}</b> produk</span><span>${liveAt?'🟢 Terkini dari shop · '+esc(liveAt):'Data: '+esc((data.updated||'').slice(0,10))}</span>`;
   $('list').innerHTML=results.length?results.slice(0,limit).map(card).join(''):'<div class="empty">Tiada produk dijumpai 🙁<br>Cuba kata kunci lain atau kosongkan penapis.</div>';
   $('more').classList.toggle('hidden',results.length<=limit);
   $('more').textContent=`Tunjuk lagi (${results.length-limit} lagi)`;
@@ -190,6 +210,7 @@ $('list').onclick=async e=>{
 $('mdCopy').onclick=async()=>{if(needAgent())return;await copyText('https://kompas.testpaper.com.my/event/megadeals-2026?code='+encodeURIComponent(agent));toast('Link MEGADEALS 2.0 disalin 🎉')};
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(render,80)};
 render();
+live();
 </script>
 </body>
 </html>

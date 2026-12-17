@@ -533,7 +533,7 @@ function opts(){const base=R.filter(r=>!F.k||r.k===F.k);
  const sb=[...new Set(base.filter(r=>!F.l||r.l===F.l).map(r=>r.s))].sort();if(!sb.includes(F.s))F.s='';
  $('#rSub').innerHTML='<option value="">Semua subjek</option>'+sb.map(x=>`<option${x===F.s?' selected':''}>${esc(x)}</option>`).join('')}
 function renderR(){const q=F.q.toLowerCase().split(/\s+/).filter(Boolean);
- const r=R.filter(x=>(!F.k||x.k===F.k)&&(!F.l||x.l===F.l)&&(!F.s||x.s===F.s)&&q.every(t=>(x.n+' '+x.s+' '+x.l).toLowerCase().includes(t)));
+ const r=R.filter(x=>(!F.k||x.k===F.k)&&(!F.l||x.l===F.l)&&(!F.s||x.s===F.s)&&q.every(t=>(x.n+' '+x.s+' '+x.l+' '+x.k+(x.k==='KP2027'?' kp 2027 kurikulum persekolahan':'')).toLowerCase().includes(t)));
  $('#rCount').textContent=r.length+' RPH & RPT tersedia';
  $('#rList').innerHTML=r.length?r.slice(0,lim).map(x=>`<div class="ri"><img loading="lazy" src="../../agent/thumbs/${x.t}.webp" alt=""><div class="rn"><b>${esc(x.n)}</b><small>${esc(x.k)} · ${esc(x.l)}</small></div><div class="rp"><strong>${rm(x.p)}</strong><a href="${SHOP+x.u+ag}" target="_blank" rel="noopener">Beli</a></div></div>`).join(''):'<div class="empty">Tiada RPH untuk carian ini lagi. Subjek lain akan menyusul apabila bahan siap.</div>';
  $('#rMore').hidden=r.length<=lim}

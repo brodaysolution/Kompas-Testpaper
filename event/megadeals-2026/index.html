@@ -191,6 +191,18 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 @media(max-width:480px){.when i{display:none}.when{flex-direction:column;gap:2px}}
 
 /* produk */
+.pkh{text-align:center;color:var(--g2);font:700 14px/1.3 Poppins;margin:-8px 0 16px}
+.pkh span{display:inline-block;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.pkb{position:relative;overflow:hidden}
+.pkb:not(.on):after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,230,160,.28),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.pkb:nth-child(2):after{animation-delay:.5s}.pkb:nth-child(3):after{animation-delay:1s}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.pkg{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font:700 12px/1 Poppins;font-style:normal;color:#2a0b4a;background:linear-gradient(90deg,#ffd76a,#f5b326);padding:7px 12px;border-radius:999px;align-self:center}
+.pkg em{font-style:normal;font-size:15px;transition:.2s}.pkb:hover .pkg em{transform:translateX(3px)}
+.pkb.on .pkg{background:rgba(255,255,255,.14);color:var(--g2)}
+.pkb.on .pkg:before{content:"✓ Sedang dilihat";}.pkb.on .pkg{font-size:0}.pkb.on .pkg:before{font-size:12px}.pkb.on .pkg em{display:none}
+@media(max-width:620px){.pkg{align-self:flex-start}}
 #produk [hidden]{display:none!important}
 .pkt{display:flex;flex-direction:column;gap:4px}
 .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 auto}
@@ -316,10 +328,11 @@ section{scroll-margin-top:118px}
   <span class="eyebrow rv">Pilih produk megadeals</span>
   <h2 class="sec rv">Apa yang anda <span class="gt">cari?</span></h2>
   <p class="lead rv">Pilih kategori di bawah untuk lihat produk yang sesuai.</p>
+  <p class="pkh rv"><span>👇</span> Tekan salah satu butang untuk lihat tawaran</p>
   <div class="pk rv" role="tablist">
-   <button class="pkb" data-k="topikal" role="tab"><span class="pki">📚</span><span class="pkt"><b>Koleksi Modul Topikal 360°</b><small>Latihan anak Tahun 1 – Tingkatan 3</small></span></button>
-   <button class="pkb" data-k="rph" role="tab"><span class="pki">📒</span><span class="pkt"><b>RPH &amp; RPT 2027</b><small>Untuk cikgu SK, SMK &amp; KP2027</small></span></button>
-   <button class="pkb" data-k="kelas" role="tab"><span class="pki">🎓</span><span class="pkt"><b>Kelas Persediaan Online 2027</b><small>Kelas bersama tutor</small></span></button>
+   <button class="pkb" data-k="topikal" role="tab"><span class="pkt"><b>Koleksi Modul Topikal 360°</b><small>Latihan anak Tahun 1 – Tingkatan 3</small><i class="pkg">Lihat produk <em>›</em></i></span></button>
+   <button class="pkb" data-k="rph" role="tab"><span class="pkt"><b>RPH &amp; RPT 2027</b><small>Untuk cikgu SK, SMK &amp; KP2027</small><i class="pkg">Lihat produk <em>›</em></i></span></button>
+   <button class="pkb" data-k="kelas" role="tab"><span class="pkt"><b>Kelas Persediaan Online 2027</b><small>Kelas bersama tutor</small><i class="pkg">Lihat produk <em>›</em></i></span></button>
   </div>
   <div id="pkPanel" class="pkp" hidden>
    <div data-p="topikal" hidden>
@@ -572,12 +585,13 @@ const ag='?code='+encodeURIComponent(typeof LINK_CODE!=='undefined'?LINK_CODE:'D
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rm=v=>'RM'+(+v%1?(+v).toFixed(2):+v);
 let built={};
-document.querySelectorAll('.pkb').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.pkb').forEach(b=>b.onclick=(ev)=>{
  document.querySelectorAll('.pkb').forEach(x=>x.classList.toggle('on',x===b));
  $('#pkPanel').hidden=false;document.querySelectorAll('#pkPanel [data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.k);
  if(!built[b.dataset.k]){built[b.dataset.k]=1;({topikal:buildTop,rph:buildRph,kelas:buildKelas}[b.dataset.k])()}
- if(window.fbq)fbq('trackCustom','PilihProduk',{kategori:b.dataset.k});
- if(innerWidth<620)setTimeout(()=>$('#pkPanel').scrollIntoView({behavior:'smooth',block:'start'}),60);
+ if(ev&&window.fbq)fbq('trackCustom','PilihProduk',{kategori:b.dataset.k});
+
+ if(ev&&innerWidth<620)setTimeout(()=>$('#pkPanel').scrollIntoView({behavior:'smooth',block:'start'}),60);
 });
 function buildTop(){$('#tgTop').innerHTML=D.topikal.map(t=>{const off=+t.o>+t.n?Math.round((1-t.n/t.o)*100):0;return `<div class="tc"><img loading="lazy" src="../../img/megadeals/covers/${t.c}.webp" alt="${esc(t.h)}"><div class="tb"><h3>${esc(t.h)}</h3><p class="ts">${esc(t.s)}</p>
  <div class="pr">${off?`<del>${rm(t.o)}</del>`:''}<strong>${rm(t.n)}</strong>${off?`<em>-${off}%</em>`:''}</div>
@@ -604,6 +618,7 @@ function buildRph(){opts();renderR();
  let t;$('#rQ').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{F.q=e.target.value.trim();lim=20;renderR()},120)};
  $('#rMore').onclick=()=>{lim+=20;renderR()}}
 })();
+document.querySelector('.pkb[data-k=topikal]').onclick();
 </script>
 <script>(()=>{const m='Salam Admin Testpaper! 👋 Saya ada pertanyaan tentang Hari Kemuncak Megadeals 2.0 (18 Dis 2026):\n\n'+(typeof AGENT!=='undefined'&&AGENT?'(Kod agent: '+AGENT+')\n':'');document.querySelectorAll('.waHelp').forEach(a=>a.href='https://wa.me/60124776184?text='+encodeURIComponent(m))})();</script>
 <script>

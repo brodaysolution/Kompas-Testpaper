@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Agent Testpaper</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#0b5d2a;--g2:#15803d;--g3:#22c55e;--g4:#dcfce7;--y:#facc15;--y2:#fef3c7;--navy:#0f2e1b;
+  --bg:#f2fbf4;--card:#fff;--fg:#0f2e1b;--mute:#5b6b61;--line:#d9e9dd;--chip:#fff;--shadow:0 2px 10px rgba(15,46,27,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1510;--card:#14211a;--fg:#e7f3ea;--mute:#9bb3a3;--line:#24382c;--chip:#182a20;--g4:#163a24;--y2:#3a3112;--shadow:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 'Poppins',system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--g1),var(--g2) 60%,#16a34a);color:#fff;padding:18px 0 54px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(250,204,21,.16)}
+.top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{height:44px;background:#fff;border-radius:12px;padding:4px 8px}
+.top h1{font:700 21px/1.15 'Fredoka',sans-serif;margin:0;letter-spacing:.2px}
+.top p{margin:2px 0 0;font-size:12.5px;opacity:.85}
+.agentbar{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:13px}
+.badge b{font-weight:700;letter-spacing:.5px}
+.linkbtn{background:none;border:0;color:var(--y);font-size:13px;font-weight:600;padding:4px;text-decoration:underline}
+.codeform{display:flex;gap:8px;width:100%;max-width:420px}
+.codeform input{flex:1;min-width:0;border:0;border-radius:12px;padding:11px 14px;background:#fff;color:#0f2e1b;font-weight:600}
+.codeform button{border:0;border-radius:12px;padding:0 18px;background:var(--y);color:#0f2e1b;font-weight:700}
+
+/* Panel */
+.panel{background:var(--card);border-radius:20px;box-shadow:0 8px 28px rgba(15,46,27,.12);padding:14px;margin-top:-38px;position:relative;z-index:2;border:1px solid var(--line)}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.5}
+.search input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px 12px 42px;background:var(--bg);font-size:15px;outline:none}
+.search input:focus{border-color:var(--g3)}
+.mega{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;border:0;border-radius:14px;padding:11px;background:linear-gradient(90deg,#6d28d9,#a21caf);color:#fff;font-weight:700;font-size:14px}
+.sec{margin-top:12px}
+.lbl{font:600 11.5px 'Poppins';text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.clear{background:none;border:0;color:var(--g2);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;white-space:nowrap;transition:.12s}
+.chip:active{transform:scale(.96)}
+.chip.on{background:var(--g2);border-color:var(--g2);color:#fff}
+.chip.exam{border-color:#f5a623;background:var(--y2);font-weight:600}
+.chip.exam.on{background:#f5a623;border-color:#f5a623;color:#1b1f24}
+.exambox{margin-top:8px;background:var(--y2);border:1.5px dashed #f5a623;border-radius:14px;padding:10px}
+.exambox p{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+.exambox .chip.on{background:#d97706;border-color:#d97706;color:#fff}
+
+/* List */
+.count{font-size:13px;color:var(--mute);margin:16px 2px 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.count b{color:var(--fg)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;padding-bottom:40px}
+@media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.row1{display:flex;gap:12px}
+.thumb{width:62px;height:84px;object-fit:cover;border-radius:10px;background:var(--g4);flex:none}
+.info{flex:1;min-width:0}
+.code{display:inline-block;font:700 11px 'Poppins';color:var(--g1);background:var(--g4);border-radius:6px;padding:2px 7px;margin-bottom:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .code{color:#86efac}}
+.name{font-weight:600;font-size:14.5px;line-height:1.35}
+.tags{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:11px;border-radius:6px;padding:1px 7px;background:var(--bg);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.j{background:var(--y2);border-color:transparent;color:#92400e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.j{color:#fcd34d}}
+.row2{display:flex;align-items:center;gap:10px;margin-top:auto}
+.price{font:700 18px 'Fredoka',sans-serif;color:var(--g1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:#86efac}}
+.price s{font:400 12px 'Poppins';color:var(--mute);margin-left:4px}
+.copy{margin-left:auto;border:0;border-radius:12px;padding:10px 16px;background:var(--g2);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;min-width:130px;justify-content:center}
+.copy:active{transform:scale(.97)}
+.copy.done{background:var(--g3)}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+.more{display:block;margin:0 auto 40px;border:1.5px solid var(--g2);background:none;color:var(--g2);border-radius:12px;padding:10px 20px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:.25s;max-width:calc(100% - 32px);z-index:9;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <img class="logo" src="/img/logo.png" alt="Testpaper.com.my">
+    <div><h1>Link Agent</h1><p>Cari produk, tekan Copy, kongsi terus.</p></div>
+  </div>
+  <div class="agentbar" id="agentSet">
+    <span class="badge">Kod agent: <b id="agentShow"></b></span>
+    <button class="linkbtn" id="changeCode">Tukar</button>
+  </div>
+  <div class="agentbar hidden" id="agentForm">
+    <div class="codeform">
+      <input id="codeIn" placeholder="Masukkan kod agent anda" autocapitalize="characters" autocomplete="off">
+      <button id="saveCode">Simpan</button>
+    </div>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <section class="panel">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari produk… (cth: sains t4)">
+    </div>
+    <button class="mega" id="mdCopy">🎉 Copy Link Event MEGADEALS 2.0</button>
+    <div class="sec"><div class="lbl">Tahap <button class="clear hidden" id="clearAll">Kosongkan penapis ✕</button></div><div class="chips" id="lvl"></div></div>
+    <div class="sec"><div class="lbl">Jenis produk</div><div class="chips" id="jns"></div></div>
+    <div class="exambox hidden" id="exmBox">
+      <p>📝 Produk set soalan & latihan untuk peperiksaan / pentaksiran sekolah. Pilih jenis peperiksaan:</p>
+      <div class="chips" id="exm"></div>
+    </div>
+  </section>
+
+  <div class="count" id="count"></div>
+  <div class="grid" id="list"></div>
+  <button class="more hidden" id="more">Tunjuk lagi</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../products.js"></script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const KEY='tp_agent_code';
+const st={get(){try{return localStorage.getItem(KEY)||''}catch(e){return''}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}}};
+let agent=st.get();
+function showAgent(){$('agentSet').classList.toggle('hidden',!agent);$('agentForm').classList.toggle('hidden',!!agent);$('agentShow').textContent=agent}
+$('saveCode').onclick=()=>{const v=$('codeIn').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');if(!v)return;agent=v;st.set(v);showAgent();toast('Kod '+v+' disimpan ✓')};
+$('codeIn').onkeydown=e=>{if(e.key==='Enter')$('saveCode').click()};
+$('changeCode').onclick=()=>{$('codeIn').value=agent;agent='';showAgent();$('codeIn').focus()};
+showAgent();
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}}
+function needAgent(){if(agent)return false;toast('Masukkan kod agent dahulu');$('codeIn').focus();scrollTo({top:0,behavior:'smooth'});return true}
+
+const data=(window.PRODUCTS_DATA||{products:[]});
+const P=data.products.map(x=>({code:x.c,name:x.n,url:'https://shop.testpaper.com.my/'+x.u,levels:x.l,subjects:x.s,categories:x.g,jenis:x.j,assessments:x.a,selling_price:x.p,thumb:x.i})).map(p=>({...p,_s:[p.code,p.name,...p.levels,...p.subjects,...p.categories,...p.jenis,...p.assessments].join(' ').toLowerCase().replace(/(tahun|tingkatan) (\d)/g,'$1_$2')}));
+const norm=s=>s.toLowerCase().replace(/\bt(ahun)?\s*(\d)\b/g,'tahun_$2').replace(/\bf(orm)?\s*(\d)\b|\bting(katan)?\s*(\d)\b/g,(m,a,b,c,d)=>'tingkatan_'+(b||d)).replace(/(tahun|tingkatan) (\d)/g,'$1_$2');
+const order=l=>{const m=l.match(/(Pra)|Tahun (\d)|Tingkatan (\d)/);return m?(m[1]?0:m[2]?+m[2]:10+ +m[3]):99};
+const short=l=>l.replace(/^Tahun /,'T').replace(/^Tingkatan /,'Ting ').replace(/^Pra$/,'Prasekolah');
+const abbr=a=>a==='Matriks Pembelajaran Malaysia'?'MPT4':(a.match(/\(([^)]+)\)/)||[,a])[1];
+const F={lvl:'',jns:'',exm:''};let exam=false;
+
+function chips(id,items,extra=''){
+  $(id).innerHTML=extra+items.map(([v,t])=>`<button class="chip" data-v="${esc(v)}">${esc(t)}</button>`).join('');
+  $(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+    if(b.dataset.exam!==undefined){exam=!exam;b.classList.toggle('on',exam);$('exmBox').classList.toggle('hidden',!exam);if(!exam)setF('exm','');render();return}
+    setF(id,F[id]===b.dataset.v?'':b.dataset.v);render()};
+}
+function setF(id,v){F[id]=v;[...$(id).querySelectorAll('.chip[data-v]')].forEach(c=>c.classList.toggle('on',c.dataset.v===v))}
+const lvCount={};P.forEach(p=>p.levels.forEach(l=>lvCount[l]=(lvCount[l]||0)+1));
+chips('lvl',Object.keys(lvCount).filter(l=>lvCount[l]>=5).sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).map(l=>[l,short(l)]));
+chips('jns',[...new Set(P.flatMap(p=>p.jenis))].filter(j=>j&&j!=='Merchandise'&&j!=='Digital').sort().map(j=>[j,{Activity:'Activity / Kelas'}[j]||j]),'<button class="chip exam" data-exam>📝 Persediaan Exam</button>');
+const exCount={};P.forEach(p=>p.assessments.forEach(a=>exCount[a]=(exCount[a]||0)+1));
+chips('exm',Object.entries(exCount).filter(([,n])=>n>=5).sort((a,b)=>b[1]-a[1]).map(([a])=>[a,abbr(a)]));
+$('clearAll').onclick=()=>{['lvl','jns','exm'].forEach(k=>setF(k,''));exam=false;document.querySelector('.chip.exam').classList.remove('on');$('exmBox').classList.add('hidden');$('q').value='';render()};
+
+const link=p=>p.url+(agent?'?code='+encodeURIComponent(agent):'');
+const PAGE=40;let results=[],limit=PAGE;
+const card=(p,i)=>`<div class="item"><div class="row1">
+  <img class="thumb" src="${p.thumb?'../thumbs/'+esc(p.thumb)+'.webp':''}" alt="" loading="lazy" decoding="async" width="62" height="84" onerror="if(!this.dataset.f&&this.src.includes('thumbs/')){this.dataset.f=1;this.src='https://products.testpaper.com.my/product/asset/cover/'+this.src.split('/').pop().replace('.webp','')}else this.style.visibility='hidden'">
+  <div class="info"><span class="code">${esc(p.code)}</span><div class="name">${esc(p.name)}</div>
+  <div class="tags">${[...p.levels,...p.subjects].map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${p.jenis.map(t=>`<span class="tag j">${esc({Activity:'Kelas'}[t]||t)}</span>`).join('')}</div></div></div>
+  <div class="row2"><div class="price">RM${esc(p.selling_price)}</div><button class="copy" data-i="${i}">🔗 Copy Link</button></div></div>`;
+function render(keep){
+  const terms=norm($('q').value.trim()).split(/\s+/).filter(Boolean);
+  if(!keep)limit=PAGE;
+  results=P.filter(p=>(!F.lvl||p.levels.includes(F.lvl))&&(!F.jns||p.jenis.includes(F.jns))&&(!exam||p.assessments.length)&&(!F.exm||p.assessments.includes(F.exm))&&terms.every(t=>p._s.includes(t)));
+  const any=F.lvl||F.jns||F.exm||exam||terms.length;
+  $('clearAll').classList.toggle('hidden',!any);
+  $('count').innerHTML=`<span><b>${results.length.toLocaleString('ms')}</b> produk</span><span>Data: ${esc((data.updated||'').slice(0,10))}</span>`;
+  $('list').innerHTML=results.length?results.slice(0,limit).map(card).join(''):'<div class="empty">Tiada produk dijumpai 🙁<br>Cuba kata kunci lain atau kosongkan penapis.</div>';
+  $('more').classList.toggle('hidden',results.length<=limit);
+  $('more').textContent=`Tunjuk lagi (${results.length-limit} lagi)`;
+}
+$('more').onclick=()=>{limit+=PAGE;render(true)};
+$('list').onclick=async e=>{
+  const b=e.target.closest('.copy');if(!b||needAgent())return;
+  const t=link(results[b.dataset.i]);await copyText(t);
+  b.textContent='✓ Disalin';b.classList.add('done');toast('Link disalin. Tampal di WhatsApp 👍');
+  setTimeout(()=>{b.textContent='🔗 Copy Link';b.classList.remove('done')},1600);
+};
+$('mdCopy').onclick=async()=>{if(needAgent())return;await copyText('https://kompas.testpaper.com.my/event/megadeals-2026?code='+encodeURIComponent(agent));toast('Link MEGADEALS 2.0 disalin 🎉')};
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(render,80)};
+render();
+</script>
+</body>
+</html>

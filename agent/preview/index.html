@@ -52,7 +52,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chip.exam{border-color:#f5a623;background:var(--y2);font-weight:600}
 .chip.exam.on{background:#f5a623;border-color:#f5a623;color:#1b1f24}
 .exambox{margin-top:8px;background:var(--y2);border:1.5px dashed #f5a623;border-radius:14px;padding:10px}
-.exambox p{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+.exambox .lbl{color:#b45309}
+#exm:not(.all) .chip[data-v]:nth-child(n+9){display:none}
+.morebtn{border-style:dashed;color:var(--mute)}
 .exambox .chip.on{background:#d97706;border-color:#d97706;color:#fff}
 
 /* List */
@@ -111,10 +113,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <button class="mega" id="mdCopy">🎉 Copy Link Event MEGADEALS 2.0</button>
     <div class="sec"><div class="lbl">Tahap <button class="clear hidden" id="clearAll">Kosongkan penapis ✕</button></div><div class="chips" id="lvl"></div></div>
     <div class="sec"><div class="lbl">Jenis produk</div><div class="chips" id="jns"></div></div>
-    <div class="exambox hidden" id="exmBox">
-      <p>📝 Produk set soalan & latihan untuk peperiksaan / pentaksiran sekolah. Pilih jenis peperiksaan:</p>
-      <div class="chips" id="exm"></div>
-    </div>
+    <div class="sec exambox"><div class="lbl">📝 Persediaan Exam <span style="text-transform:none;letter-spacing:0;font-weight:400">· set soalan ikut peperiksaan</span></div><div class="chips" id="exm"></div></div>
   </section>
 
   <div class="count" id="count"></div>
@@ -166,21 +165,23 @@ const norm=s=>s.toLowerCase().replace(/\bt(ahun)?\s*(\d)\b/g,'tahun_$2').replace
 const order=l=>{const m=l.match(/(Pra)|Tahun (\d)|Tingkatan (\d)/);return m?(m[1]?0:m[2]?+m[2]:10+ +m[3]):99};
 const short=l=>l.replace(/^Tahun /,'T').replace(/^Tingkatan /,'Ting ').replace(/^Pra$/,'Prasekolah');
 const abbr=a=>a==='Matriks Pembelajaran Malaysia'?'MPT4':(a.match(/\(([^)]+)\)/)||[,a])[1];
-const F={lvl:'',jns:'',exm:''};let exam=false;
+const F={lvl:'',jns:'',exm:''};
 
 function chips(id,items,extra=''){
   $(id).innerHTML=extra+items.map(([v,t])=>`<button class="chip" data-v="${esc(v)}">${esc(t)}</button>`).join('');
   $(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
-    if(b.dataset.exam!==undefined){exam=!exam;b.classList.toggle('on',exam);$('exmBox').classList.toggle('hidden',!exam);if(!exam)setF('exm','');render();return}
+    if(b.dataset.more!==undefined){$(id).classList.add('all');b.remove();return}
     setF(id,F[id]===b.dataset.v?'':b.dataset.v);render()};
 }
 function setF(id,v){F[id]=v;[...$(id).querySelectorAll('.chip[data-v]')].forEach(c=>c.classList.toggle('on',c.dataset.v===v))}
 const lvCount={};P.forEach(p=>p.levels.forEach(l=>lvCount[l]=(lvCount[l]||0)+1));
 chips('lvl',Object.keys(lvCount).filter(l=>lvCount[l]>=5).sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).map(l=>[l,short(l)]));
-chips('jns',[...new Set(P.flatMap(p=>p.jenis))].filter(j=>j&&j!=='Merchandise'&&j!=='Digital').sort().map(j=>[j,{Activity:'Activity / Kelas'}[j]||j]),'<button class="chip exam" data-exam>📝 Persediaan Exam</button>');
+chips('jns',[...new Set(P.flatMap(p=>p.jenis))].filter(j=>j&&j!=='Merchandise'&&j!=='Digital').sort().map(j=>[j,{Activity:'Activity / Kelas'}[j]||j]));
 const exCount={};P.forEach(p=>p.assessments.forEach(a=>exCount[a]=(exCount[a]||0)+1));
-chips('exm',Object.entries(exCount).filter(([,n])=>n>=5).sort((a,b)=>b[1]-a[1]).map(([a])=>[a,abbr(a)]));
-$('clearAll').onclick=()=>{['lvl','jns','exm'].forEach(k=>setF(k,''));exam=false;document.querySelector('.chip.exam').classList.remove('on');$('exmBox').classList.add('hidden');$('q').value='';render()};
+const exList=Object.entries(exCount).filter(([,n])=>n>=5).sort((a,b)=>b[1]-a[1]).map(([a])=>[a,abbr(a)]);
+chips('exm',exList);
+$('exm').insertAdjacentHTML('beforeend',`<button class="chip morebtn" data-more>+ ${exList.length-8} lagi</button>`);
+$('clearAll').onclick=()=>{['lvl','jns','exm'].forEach(k=>setF(k,''));$('q').value='';render()};
 
 const link=p=>p.url+(agent?'?code='+encodeURIComponent(agent):'');
 const PAGE=40;let results=[],limit=PAGE;
@@ -192,8 +193,8 @@ const card=(p,i)=>`<div class="item"><div class="row1">
 function render(keep){
   const terms=norm($('q').value.trim()).split(/\s+/).filter(Boolean);
   if(!keep)limit=PAGE;
-  results=P.filter(p=>(!F.lvl||p.levels.includes(F.lvl))&&(!F.jns||p.jenis.includes(F.jns))&&(!exam||p.assessments.length)&&(!F.exm||p.assessments.includes(F.exm))&&terms.every(t=>p._s.includes(t)));
-  const any=F.lvl||F.jns||F.exm||exam||terms.length;
+  results=P.filter(p=>(!F.lvl||p.levels.includes(F.lvl))&&(!F.jns||p.jenis.includes(F.jns))&&(!F.exm||p.assessments.includes(F.exm))&&terms.every(t=>p._s.includes(t)));
+  const any=F.lvl||F.jns||F.exm||terms.length;
   $('clearAll').classList.toggle('hidden',!any);
   $('count').innerHTML=`<span><b>${results.length.toLocaleString('ms')}</b> produk</span><span>${liveAt?'🟢 Terkini dari shop · '+esc(liveAt):'Data: '+esc((data.updated||'').slice(0,10))}</span>`;
   $('list').innerHTML=results.length?results.slice(0,limit).map(card).join(''):'<div class="empty">Tiada produk dijumpai 🙁<br>Cuba kata kunci lain atau kosongkan penapis.</div>';

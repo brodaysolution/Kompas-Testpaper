@@ -46,7 +46,7 @@ input[type=search]:focus{border-color:var(--g2)}
 .cta.ghost{background:rgba(44,10,82,.9);color:#fff;border:1.5px solid rgba(255,214,106,.45);box-shadow:none;max-width:180px}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:26px}
 @media(max-width:520px){.top img.logo{height:38px}.top img.badge{height:42px}.cta{font-size:13px;padding:14px 12px}}
-.adm{margin:0 auto 14px;max-width:560px;text-align:center;padding:10px 14px;border-radius:14px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.5);font-size:14px}.adm a{color:var(--g2);margin-left:6px}
+.adm{margin:0 auto 14px;max-width:560px;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.5);font-size:14px}.adm a{color:var(--g2);margin-left:6px}
 .st button{font-size:12.5px}
 .qa .badge{margin-left:auto;padding:2px 10px;border-radius:99px;font-weight:700}
 .badge.b{background:rgba(245,179,38,.15);color:#ffd76a}.badge.d{background:rgba(34,197,94,.18);color:#4ade80}
@@ -68,7 +68,7 @@ body.admin .qa .q{font-size:19px}
  </div>
  <h1>Soal Jawab <span class="gt">LIVE</span></h1>
  <p class="sub">Semua soalan yang dihantar untuk Hari Kemuncak Megadeals 2.0. Host akan jawab semasa LIVE — senarai dikemas kini secara automatik.</p>
- <div class="adm" id="adm" hidden><b>Mod Admin</b> — tekan butang pada soalan untuk tandakan. <a href="#" id="admOut">Keluar mod admin</a></div>
+ <div class="adm" id="adm" hidden><b>Mod Admin</b><a href="#" id="admOut">Keluar</a></div>
  <div class="stat"><span class="live"><i></i>Auto kemas kini</span><span><b id="nT">0</b> soalan</span><span><b id="nA">0</b> dijawab</span><span id="upd">Memuatkan…</span></div>
  <div class="chips st" id="stc"><button class="on" data-v="">Semua</button><button data-v="Belum">Belum dijawab</button><button data-v="Dijawab">Dijawab</button></div>
  <div class="chips" id="chips"><button class="on" data-v="">Semua topik</button><button data-v="Topikal 360°">Topikal 360°</button><button data-v="RPH & RPT">RPH &amp; RPT</button><button data-v="Kelas Online">Kelas Online</button><button data-v="Hadiah">Hadiah</button><button data-v="Lain-lain">Lain-lain</button></div>
@@ -88,7 +88,7 @@ function render(){const q=F.q.toLowerCase().split(/\s+/).filter(Boolean);
  let r=ALL.filter(x=>(!F.k||x.k===F.k)&&(!F.s||x.s===F.s)&&q.every(t=>(x.q+' '+x.a+' '+x.k+' '+x.n).toLowerCase().includes(t)));
  r=ADMIN?r.sort((a,b)=>(a.s===b.s?(a.s==='Belum'?a.t-b.t:b.j-a.j):a.s==='Belum'?-1:1)):r.sort((a,b)=>b.t-a.t);
  $('#list').innerHTML=r.length?r.map(x=>`<div class="qa${x.s==='Dijawab'?' done':''}${seen&&!seen.has(x.id+x.q)?' new':''}" data-id="${x.id}"><div class="in">
-  <div class="meta">${x.k?`<span class="tag">${esc(x.k)}</span>`:''}<span>${esc(x.n||'Pengguna')}${x.r?' · '+esc(x.r):''}</span><span>· ${ago(x.t)}</span><span class="badge ${x.s==='Dijawab'?'d':'b'}">${x.s==='Dijawab'?'✅ Dijawab':'⏳ Belum dijawab'}</span></div>
+  <div class="meta">${x.k?`<span class="tag">${esc(x.k)}</span>`:''}<span>${esc(x.n||'Pengguna')}${x.r?' · '+esc(x.r):''}</span><span>· ${ago(x.t)}</span><span class="badge ${x.s==='Dijawab'?'d':'b'}">${x.s==='Dijawab'?'Dijawab':'Belum dijawab'}</span></div>
   <p class="q"><span class="ic">S</span><span>${esc(x.q)}</span></p>${x.a?`<p class="a"><span class="ic">J</span><span>${esc(x.a)}</span></p>`:''}
   ${ADMIN?`<div class="acts">${x.s==='Belum'?`<button class="go" data-a="jawab">Dah jawab</button><button data-a="tulis">Tulis jawapan</button>`:`<button data-a="belum">Belum</button><button data-a="tulis">${x.a?'Ubah':'Tulis'} jawapan</button>`}<button data-a="sembunyi">Sembunyi</button></div>`:''}</div></div>`).join('')
   :`<div class="empty"><b>${ALL.length?'🔍':'🙋'}</b>${ALL.length?'Tiada soalan untuk tapisan ini.':'Belum ada soalan lagi.<br>Jadilah yang pertama bertanya!'}</div>`}

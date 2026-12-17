@@ -441,8 +441,9 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 // Kod agent: ?code=DIGI002 (juga ?agent= / ?ref=) -> simpan, hantar ke Sheet & lekat pada link produk
 const AGENT=(()=>{const q=new URLSearchParams(location.search);let c=(q.get('code')||q.get('agent')||q.get('ref')||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,30);
  try{if(c)localStorage.setItem('tp_md_agent',c);else c=localStorage.getItem('tp_md_agent')||''}catch(_){}return c})();
-if(AGENT){document.querySelectorAll('a[href*="score.testpaper.com.my"],a[href*="shop.testpaper.com.my"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('code',AGENT);a.href=u});
- const w=document.getElementById('waRemind');if(w)w.href+=encodeURIComponent(' (Kod agent: '+AGENT+')');}
+const LINK_CODE=AGENT||'DIGI002'; // default kod untuk link produk bila tiada kod agent
+document.querySelectorAll('a[href*="score.testpaper.com.my"],a[href*="shop.testpaper.com.my"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('code',LINK_CODE);a.href=u});
+if(AGENT){const w=document.getElementById('waRemind');if(w)w.href+=encodeURIComponent(' (Kod agent: '+AGENT+')');}
 const SHEET_URL='https://script.google.com/macros/s/AKfycbxLRW6lBlLZzDKsvOdFophJull84e-mIwMST_63X-ZwUA2nmVt71QiDVAxUjatXebaJiQ/exec';
 const LIVE_START=new Date('2026-12-18T20:00:00+08:00'),LIVE_END=new Date('2026-12-18T22:00:00+08:00');
 const $=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
@@ -505,7 +506,7 @@ $('#f').onsubmit=async e=>{e.preventDefault();
 <script src="products.js"></script>
 <script>
 (()=>{const D=window.MD_PRODUCTS||{topikal:[],rph:[]},$=q=>document.querySelector(q),SHOP='https://shop.testpaper.com.my/';
-const ag=typeof AGENT!=='undefined'&&AGENT?'?code='+encodeURIComponent(AGENT):'';
+const ag='?code='+encodeURIComponent(typeof LINK_CODE!=='undefined'?LINK_CODE:'DIGI002');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rm=v=>'RM'+(+v%1?(+v).toFixed(2):+v);
 let built={};

@@ -36,12 +36,14 @@ def rel(url):
     return url.replace("https://shop.testpaper.com.my/", "")
 
 
+HARGA = {"TP3402": ("15.00", "15.00")}  # override harga (asal, jual) untuk page Megadeals
+
 top = []
 for code, h, sub, isi in TOPIKAL:
     p = by.get(code)
     if not p:
         continue
-    top.append({"c": code, "h": h, "s": sub, "o": p["price"], "n": p["selling_price"],
+    top.append({"c": code, "h": h, "s": sub, "o": HARGA.get(code, (p["price"],))[0], "n": HARGA.get(code, (0, p["selling_price"]))[1],
                 "i": isi or ISI.get(code, []), "u": rel(p["url"])})
 
 rph = []

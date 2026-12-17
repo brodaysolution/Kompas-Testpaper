@@ -222,6 +222,7 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 .ri .rp a{display:inline-block;margin-top:4px;padding:6px 14px;border-radius:99px;background:var(--gold);color:#2a0f00;font:800 12px Montserrat;text-decoration:none}
 .rmore{max-width:320px;margin:16px auto 0;width:100%;cursor:pointer}
 .empty{text-align:center;color:var(--mut);padding:24px;border:1.5px dashed rgba(203,184,230,.3);border-radius:16px;grid-column:1/-1}
+.klv{font:900 20px Montserrat;margin:22px 0 12px;color:var(--g2);text-align:center}.klv:first-child{margin-top:0}.kg{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
 .soon{text-align:center;max-width:520px;margin:0 auto;padding:30px 22px;border-radius:22px;border:1.5px dashed rgba(255,214,106,.45);background:rgba(44,10,82,.5)}.soon span{font-size:44px}.soon h3{font:800 20px Montserrat;margin:8px 0}.soon p{color:var(--mut)}
 @media(max-width:620px){.pk{grid-template-columns:1fr;gap:10px}.pkb{flex-direction:row;text-align:left;padding:14px 16px;gap:14px}.pkb b{font-size:15px}.pkb .pki{font-size:30px}.pkb small{display:block}.pkt{flex:1;gap:2px}.pk,.pkp{padding:0 16px}
 .tg{grid-template-columns:repeat(2,1fr);gap:10px}.tc h3{font-size:15px}.pr strong{font-size:19px}.tc .tb{padding:10px}.tc .buy{font-size:13px;padding:10px}.rl{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}}
@@ -308,7 +309,8 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
     <button class="btn2 rmore" id="rMore" hidden>Papar lebih banyak</button>
    </div>
    <div data-p="kelas" hidden>
-    <div class="soon"><span>🎓</span><h3>Kelas Persediaan Online 2027</h3><p>Senarai kelas akan dikemas kini tidak lama lagi. Daftar kehadiran supaya anda dapat info terawal!</p><a class="cta" href="#daftar">Daftar Kehadiran</a></div>
+    <p class="pkn">✨ Kelas online persediaan 2027 bersama tutor berpengalaman</p>
+    <div id="kList"></div>
    </div>
   </div>
  </section>
@@ -510,7 +512,7 @@ let built={};
 document.querySelectorAll('.pkb').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.pkb').forEach(x=>x.classList.toggle('on',x===b));
  $('#pkPanel').hidden=false;document.querySelectorAll('#pkPanel [data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.k);
- if(!built[b.dataset.k]){built[b.dataset.k]=1;(b.dataset.k==='topikal'?buildTop:b.dataset.k==='rph'?buildRph:()=>{})()}
+ if(!built[b.dataset.k]){built[b.dataset.k]=1;({topikal:buildTop,rph:buildRph,kelas:buildKelas}[b.dataset.k])()}
  if(window.fbq)fbq('trackCustom','PilihProduk',{kategori:b.dataset.k});
  if(innerWidth<620)setTimeout(()=>$('#pkPanel').scrollIntoView({behavior:'smooth',block:'start'}),60);
 });
@@ -518,6 +520,10 @@ function buildTop(){$('#tgTop').innerHTML=D.topikal.map(t=>{const off=+t.o>+t.n?
  <div class="pr">${off?`<del>${rm(t.o)}</del>`:''}<strong>${rm(t.n)}</strong>${off?`<em>-${off}%</em>`:''}</div>
  ${t.i.length?`<details><summary>Lihat kandungan</summary><ul>${t.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
  <a class="cta buy" href="${SHOP+t.u+ag}" target="_blank" rel="noopener">Beli Sekarang</a></div></div>`}).join('')}
+function card(t){const off=+t.o>+t.n?Math.round((1-t.n/t.o)*100):0;return `<div class="tc"><img loading="lazy" src="../../img/megadeals/covers/${t.c}.webp" alt="${esc(t.h)}"><div class="tb"><h3>${esc(t.h)}</h3><p class="ts">${esc(t.s)}</p>
+ <div class="pr">${off?`<del>${rm(t.o)}</del>`:''}<strong>${rm(t.n)}</strong>${off?`<em>-${off}%</em>`:''}</div>
+ <a class="cta buy" href="${SHOP+t.u+ag}" target="_blank" rel="noopener">Daftar Kelas</a></div></div>`}
+function buildKelas(){const K=D.kelas||[];$('#kList').innerHTML=[...new Set(K.map(k=>k.lv))].map(lv=>`<h3 class="klv">${esc(lv)}</h3><div class="tg kg">${K.filter(k=>k.lv===lv).map(card).join('')}</div>`).join('')}
 const R=D.rph,LV=l=>(l.startsWith('Tahun')?0:100)+parseInt(l.replace(/\D/g,'')||0);let F={k:'',l:'',s:'',q:''},lim=20;
 function opts(){const base=R.filter(r=>!F.k||r.k===F.k);
  const lv=[...new Set(base.map(r=>r.l))].sort((a,b)=>LV(a)-LV(b));if(!lv.includes(F.l))F.l='';

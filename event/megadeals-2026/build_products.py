@@ -56,6 +56,20 @@ for p in P:
                 "t": p["image"].rsplit("/", 1)[1], "u": rel(p["url"])})
 rph.sort(key=lambda r: (r["k"], r["l"], r["s"], r["n"]))
 
+KELAS = [  # (tahun, kod, tajuk, keterangan) - gambar: img/megadeals/covers/<kod>.webp
+    ("Tahun 6", "AL3594", "Kelas Fast-Track PKSK 2027", "Bersama Cikgu Nurul · Jan – Sept 2027 · 8:30–9:30 malam via Zoom"),
+    ("Tahun 6", "AL3602", "AIP Academic Phase Tahun 6", "Foundation · 50 jam bersama Cikgu Mazlina · 21 Dis – 2 Feb via Zoom"),
+    ("Tahun 5", "AL3596", "Kelas Cemerlang UASA Tahun 5", "5 tutor subjek · Jan – Sept 2027 · 8:30–9:30 malam via Zoom"),
+    ("Tahun 5", "AL3601", "AIP Academic Phase Tahun 5", "Foundation · 41 jam bersama Cikgu Mazlina · 23 Dis – 23 Jan via Zoom"),
+    ("Tahun 4", "AL3595", "Kelas Cemerlang MPT4 2027", "5 tutor subjek · Jan – Sept 2027 · 8:30–9:30 malam via Zoom"),
+    ("Tahun 4", "AL3600", "AIP Academic Phase Tahun 4", "Foundation · 41 jam bersama Cikgu Mazlina · 23 Dis – 23 Jan via Zoom"),
+]
+kelas = []
+for lv, code, h, sub in KELAS:
+    p = by.get(code)
+    if p:
+        kelas.append({"lv": lv, "c": code, "h": h, "s": sub, "o": p["price"], "n": p["selling_price"], "u": rel(p["url"])})
+
 out = os.path.join(os.path.dirname(__file__), "products.js")
-open(out, "w").write("window.MD_PRODUCTS=" + json.dumps({"topikal": top, "rph": rph}, ensure_ascii=False, separators=(",", ":")) + ";\n")
-print(f"{len(top)} topikal, {len(rph)} RPH -> {out}")
+open(out, "w").write("window.MD_PRODUCTS=" + json.dumps({"topikal": top, "rph": rph, "kelas": kelas}, ensure_ascii=False, separators=(",", ":")) + ";\n")
+print(f"{len(kelas)} kelas, {len(top)} topikal, {len(rph)} RPH -> {out}")

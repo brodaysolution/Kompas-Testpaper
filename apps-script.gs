@@ -189,6 +189,24 @@ function testTelegram() {
     servis: "Saringan RIASEC", tarikh: "2026-11-28", masa: "09:00" }, false);
 }
 
+// Semak setup bot Telegram: pilih semakTelegram > Run, kemudian lihat Execution log
+function semakTelegram() {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty("TG_TOKEN"), chat = props.getProperty("TG_CHAT");
+  Logger.log("TG_TOKEN: " + (token ? "ADA (" + token.slice(0, 6) + "…)" : "TIADA ❌ — tambah dalam Project Settings > Script Properties"));
+  Logger.log("TG_CHAT : " + (chat ? "ADA (" + chat + ")" : "TIADA ❌ — tambah dalam Project Settings > Script Properties"));
+  if (!token || !chat) return;
+  const me = JSON.parse(UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/getMe", { muteHttpExceptions: true }).getContentText());
+  Logger.log(me.ok ? "Bot: @" + me.result.username + " ✅" : "Token tidak sah ❌: " + me.description);
+  if (!me.ok) return;
+  const r = JSON.parse(UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+    method: "post", contentType: "application/json", muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: chat, text: "✅ Ujian bot Testpaper berjaya! Notifikasi Megadeals & Soalan LIVE akan masuk ke sini." }),
+  }).getContentText());
+  Logger.log(r.ok ? "Mesej ujian dihantar ✅ — semak Telegram" :
+    "Gagal hantar ❌: " + r.description + " (pastikan TG_CHAT betul & anda/group dah tekan Start pada bot / bot dah dimasukkan ke group)");
+}
+
 // ===== Review & Voucher RM5 (kompas.testpaper.com.my/share-review) =====
 // Aliran (Cara C): customer hantar review + screenshot -> kod diambil ikut urutan dari tab "Kod Voucher" (status "Menunggu Semakan")
 // -> admin semak dalam 48 jam: tukar lajur Status ke "Lulus" atau "Ditolak" dalam tab "Review Voucher"

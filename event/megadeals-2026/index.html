@@ -433,7 +433,7 @@ section{scroll-margin-top:118px}
  <!-- CARA RM100 -->
  <section id="rm100">
   <span class="eyebrow rv">Langkah demi langkah</span>
-  <h2 class="sec rv">Cara dapat <span class="gt">RM100 tunai</span></h2>
+  <h2 class="sec rv">Cara menang <span class="gt">RM100 percuma!</span></h2>
   <p class="lead rv">Beli mana-mana 6 kelas &amp; aktifkan di portal. 50 kedudukan bertuah terima RM100.</p>
   <div class="rmw">
    <div class="rmd rv">📅 18 Dis 2026 &nbsp;|&nbsp; 8:30PM – 11:59PM</div>
@@ -697,7 +697,7 @@ function buildKelas(t){t=t||'6';const K=D.kelas||[],x=KC[t],u=c=>{const p=K.find
  $('#kList').innerHTML=`<div class="cmp"><div class="ch"><div></div>${[0,1].map(i=>`<div><img loading="lazy" src="../../img/megadeals/covers/${x.c[i]}.webp" alt="${x.h[i]}"><h4>${x.h[i]}</h4><span class="tag">${x.tag[i]}</span><span class="hp">${x.hp[i]}</span><span class="hn">${x.hn[i]}</span>${x.k[i]?'<span class="kuota">🔥 Kuota 100 terawal</span>':''}</div>`).join('')}</div>
  ${x.rows.map(r=>`<div class="rw"><div>${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div></div>`).join('')}
  <div class="cf"><div></div>${[0,1].map(i=>`<div><a class="cta buy" href="${u(x.c[i])}" target="_blank" rel="noopener">Daftar Sekarang</a></div>`).join('')}</div></div>
- <p class="kask"><a href="#rm100">🎁 Cara dapat RM100 tunai ›</a></p>
+ <p class="kask"><a href="#rm100">🎁 Cara menang RM100 percuma ›</a></p>
  <p class="kask">Masih keliru nak pilih yang mana? <a href="${wa}" target="_blank" rel="noopener">Tanya kami di WhatsApp ›</a></p>`}
 document.querySelectorAll('.kt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.kt button').forEach(x=>x.classList.toggle('on',x===b));buildKelas(b.dataset.t)});
 const R=D.rph,LV=l=>(l.startsWith('Tahun')?0:100)+parseInt(l.replace(/\D/g,'')||0);let F={k:'',l:'',s:'',q:''},lim=20;

@@ -3,10 +3,10 @@
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-JMZ26YSWKC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JMZ26YSWKC');</script>
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hari Kemuncak MEGADEALS 2.0 | Testpaper</title>
+<title>MEGADEALS 2.0 diteruskan sehingga 3 Januari 2027 | Testpaper</title>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="LIVE Hari Kemuncak MEGADEALS 2.0 — 18 Disember 2026, 8PM-10PM. Extra 18% Topikal 360°, 50% RPH & RPT 2027, RM100 cash untuk 50 pembeli bertuah & Tumbler Exclusive. Daftar kehadiran sekarang!">
-<meta property="og:title" content="Hari Kemuncak MEGADEALS 2.0 | 18 Dis 2026, 8PM">
+<meta property="og:title" content="MEGADEALS 2.0 diteruskan sehingga 3 Januari 2027!">
 <meta property="og:description" content="Hadiah tunai RM5000++, Tumbler Exclusive & diskaun khas Topikal 360° dan RPH 2027. Daftar kehadiran sekarang!">
 <meta property="og:image" content="https://kompas.testpaper.com.my/img/megadeals/og.jpg">
 <meta name="theme-color" content="#1a0533">
@@ -60,6 +60,7 @@ a{color:inherit}
 h1.big{position:relative;z-index:2;font-weight:900;line-height:.95;letter-spacing:-1px;text-transform:uppercase}
 h1.big .l1{display:block;font-size:clamp(36px,9vw,84px);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 40px rgba(193,60,255,.45)}
 h1.big .l2{display:block;font-size:clamp(46px,12.5vw,118px);font-style:italic;margin-top:4px}
+h1.big.ext .l1{font-size:clamp(30px,7.5vw,72px)}h1.big.ext .l2{font-size:clamp(34px,8.6vw,88px);padding-right:.1em}
 .when{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:18px auto 6px;padding:12px 26px;border-radius:99px;background:var(--gold);color:#2a0f00;font:800 clamp(16px,4.4vw,24px) Montserrat;box-shadow:0 10px 30px rgba(245,179,38,.35),0 0 0 2px rgba(255,240,190,.5) inset}
 .when i{font-style:normal;opacity:.45}
 .sub{font:800 clamp(15px,4vw,22px) Montserrat;color:#fff;letter-spacing:.3px;margin-top:8px;text-transform:uppercase}
@@ -333,8 +334,8 @@ section{scroll-margin-top:118px}
   </div>
   <span class="pill"><span class="dot"></span>Jangan terlepas!</span>
   <div class="crew"><img src="../../img/megadeals/cikgu.webp" alt="Barisan cikgu Testpaper Academy" fetchpriority="high"></div>
-  <h1 class="big"><span class="l1">Hari Kemuncak</span><span class="l2 gt">Megadeals 2.0!</span></h1>
-  <div class="when"><span>18 DISEMBER 2026</span><i>•</i><span>8PM – 10PM</span></div>
+  <h1 class="big ext"><span class="l1">Megadeals 2.0 diteruskan</span><span class="l2 gt">sehingga 3 Januari 2027!</span></h1>
+  <div class="when"><span>TAWARAN TAMAT</span><i>•</i><span>3 JAN 2027, 11:59PM</span></div>
   <p class="sub">Hadiah menarik menanti anda!</p>
   <a class="cta" href="#daftar" id="heroCta">Daftar Kehadiran Percuma</a>
   <p class="proof" id="proof">Daftar sekarang & dapatkan <b>reminder</b> sebelum LIVE bermula</p>
@@ -608,12 +609,12 @@ const $=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 
 // countdown
 const pad=n=>String(n).padStart(2,'0');
-const OFFER_END=new Date('2026-12-18T23:59:59+08:00');
+const OFFER_END=new Date('2027-01-03T23:59:59+08:00');
 // uji: ?now=2026-12-18T21:00 (waktu Malaysia)
 const NOW_OFF=(()=>{const v=new URLSearchParams(location.search).get('now');return v?Date.parse(v+(v.length<=16?':00+08:00':''))-Date.now():0})();
 function tick(){const now=new Date(Date.now()+NOW_OFF),L=$('#cdLbl');let tgt;
  if(now<LIVE_START){tgt=LIVE_START;L.innerHTML='⏰ LIVE bermula dalam'}
- else if(now<OFFER_END){tgt=OFFER_END;L.innerHTML='<span class="live-tag"><i></i>LIVE</span> '+(now<LIVE_END?'Sedang berlangsung! ':'')+'Tawaran tamat dalam'}
+ else if(now<OFFER_END){tgt=OFFER_END;L.innerHTML=now<LIVE_END?'<span class="live-tag"><i></i>LIVE</span> Sedang berlangsung! Tawaran tamat dalam':'⏰ Tawaran tamat dalam'}
  else{$('#cd').classList.add('hide');L.innerHTML='Tawaran Megadeals 2.0 telah tamat. Terima kasih kerana menyertai! 💜';return}
  $('#cd').classList.toggle('urgent',tgt===OFFER_END);
  const s=Math.floor((tgt-now)/1000);$('#cdD').parentNode.hidden=s<86400;$('#cdD').textContent=Math.floor(s/86400);$('#cdH').textContent=pad(Math.floor(s%86400/3600));$('#cdM').textContent=pad(Math.floor(s%3600/60));$('#cdS').textContent=pad(s%60)}

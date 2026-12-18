@@ -43,8 +43,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .search input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px 12px 42px;background:var(--bg);font-size:15px;outline:none}
 .search input:focus{border-color:var(--g3)}
 .mega{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;border:0;border-radius:14px;padding:11px;background:linear-gradient(90deg,#6d28d9,#a21caf);color:#fff;font-weight:700;font-size:14px}
-.megarow{display:flex;gap:8px;margin-top:10px}
-.megarow .mega{margin-top:0;flex:1.6;min-width:0}
+.megarow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.megarow .mega{margin-top:0;grid-column:1/-1;min-width:0}
+.promo{white-space:nowrap;font-size:13.5px}
+.promo.cw{background:#fff;color:#0f2e1b;border:2px solid var(--y)}
+@media (min-width:720px){.megarow{grid-template-columns:2fr 1fr 1fr}.megarow .mega{grid-column:auto}}
 .promo{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;padding:11px 8px;background:var(--y);color:#0f2e1b;font-weight:700;font-size:14px;text-decoration:none;text-align:center}
 .sec{margin-top:12px}
 .lbl{font:600 11.5px 'Poppins';text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
@@ -115,8 +118,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <input id="q" type="search" placeholder="Cari produk… (cth: sains t4)">
     </div>
     <div class="megarow">
-      <button class="mega" id="mdCopy">🎉 Copy Link MEGADEALS 2.0</button>
-      <a class="promo" href="https://drive.google.com/drive/folders/1OqT43Zv-rbua_L5mRbALbsZYigcS1BMj?usp=sharing" target="_blank" rel="noopener">📣 Bahan Kempen</a>
+      <button class="mega" id="mdCopy">Copy Link MEGADEALS 2.0</button>
+      <a class="promo" href="https://drive.google.com/drive/folders/1OqT43Zv-rbua_L5mRbALbsZYigcS1BMj?usp=sharing" target="_blank" rel="noopener">Bahan Kempen</a>
+      <a class="promo cw" href="https://docs.google.com/spreadsheets/d/104-GPhBA2SULhrIJUIE8lIEW2bzzioRj5I77un85jZs/edit?usp=sharing" target="_blank" rel="noopener">Copywriting Kempen</a>
     </div>
     <div class="sec"><div class="lbl">Tahap <button class="clear hidden" id="clearAll">Kosongkan penapis ✕</button></div><div class="chips" id="lvl"></div></div>
     <div class="sec"><div class="lbl">Jenis produk</div><div class="chips" id="jns"></div></div>

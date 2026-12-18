@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="ms"><head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-JMZ26YSWKC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JMZ26YSWKC');</script>
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hari Kemuncak MEGADEALS 2.0 | Testpaper</title>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -658,7 +660,7 @@ $('#f').onsubmit=async e=>{e.preventDefault();
   if(!j.ok)throw new Error(j.error||'Ralat');
   $('#okNama').textContent=f.nama.split(' ')[0];$('#f').classList.add('hide');$('#ok').classList.remove('hide');
   $('#daftar').scrollIntoView({behavior:'smooth',block:'start'});
-  if(window.fbq)fbq('track','CompleteRegistration',{content_name:'Megadeals 2.0'});
+  if(window.fbq)fbq('track','CompleteRegistration',{content_name:'Megadeals 2.0'});if(window.gtag)gtag('event','sign_up',{method:'megadeals_form'});
  }catch(x){showErr(x.message&&x.message!=='Failed to fetch'?x.message:'Ralat rangkaian. Sila cuba lagi atau WhatsApp Admin 012-477 6184.');b.disabled=false;b.textContent='Daftar Kehadiran Sekarang'}
 };
 </script>
@@ -737,7 +739,7 @@ $('#qf').onsubmit=async e=>{e.preventDefault();err('');const fd=new FormData(e.t
  if(!nama)return err('Sila isi nama.');if(soalan.length<5)return err('Sila tulis soalan anda.');if(wa&&wa.replace(/\D/g,'').length<9)return err('No. WhatsApp tidak sah.');
  const b=$('#qBtn');b.disabled=true;b.textContent='Menghantar…';
  try{const r=await fetch(SURL,{method:'POST',body:new URLSearchParams({jenis:'soalan',nama,soalan,wa,...V,agent:typeof AGENT!=='undefined'?AGENT:''})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Ralat');
-  $('#qf').hidden=true;$('#qOk').hidden=false;if(window.fbq)fbq('trackCustom','TanyaSoalan',{topik:V.topik});
+  $('#qf').hidden=true;$('#qOk').hidden=false;if(window.fbq)fbq('trackCustom','TanyaSoalan',{topik:V.topik});if(window.gtag)gtag('event','tanya_soalan',{topik:V.topik});
  }catch(x){err(x.message&&x.message!=='Failed to fetch'?x.message:'Ralat rangkaian. Sila cuba lagi.')}
  b.disabled=false;b.textContent='Hantar Soalan 🙋'};
 $('#qAgain').onclick=()=>{$('#qf').reset();$('#qf').hidden=false;$('#qOk').hidden=true};

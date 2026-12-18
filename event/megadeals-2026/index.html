@@ -207,6 +207,7 @@ footer img{height:44px;margin:0 auto 10px;opacity:.9}
 .pkb.on .pkg:before{content:"✓ Sedang dilihat";}.pkb.on .pkg{font-size:0}.pkb.on .pkg:before{font-size:12px}.pkb.on .pkg em{display:none}
 @media(max-width:620px){.pkg{align-self:flex-start}}
 #produk [hidden]{display:none!important}
+section[hidden]{display:none!important}
 .pkt{display:flex;flex-direction:column;gap:4px}
 .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 auto}
 .pkb{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 14px;border-radius:22px;border:1.5px solid rgba(255,214,106,.35);background:linear-gradient(180deg,rgba(75,21,133,.55),rgba(29,6,54,.8));color:var(--txt);cursor:pointer;font:inherit;transition:.25s}
@@ -337,8 +338,8 @@ section{scroll-margin-top:118px}
   <h1 class="big ext"><span class="l1">Megadeals 2.0 diteruskan</span><span class="l2 gt">sehingga 3 Januari 2027!</span></h1>
   <div class="when"><span>TAWARAN TAMAT</span><i>•</i><span>3 JAN 2027, 11:59PM</span></div>
   <p class="sub">Hadiah menarik menanti anda!</p>
-  <a class="cta" href="#daftar" id="heroCta">Daftar Kehadiran Percuma</a>
-  <p class="proof" id="proof">Daftar sekarang & dapatkan <b>reminder</b> sebelum LIVE bermula</p>
+  <a class="cta" href="#produk" id="heroCta">🛍️ Lihat Tawaran Sekarang</a>
+  <p class="proof" id="proof">Harga Megadeals kekal sehingga <b>3 Jan 2027</b></p>
  </header>
 
  <!-- OFFERS -->
@@ -485,7 +486,7 @@ section{scroll-margin-top:118px}
  </section>
 
  <!-- REGISTER -->
- <section id="daftar">
+ <section id="daftar" hidden>
   <span class="eyebrow rv">Percuma • 1 minit sahaja</span>
   <h2 class="sec rv">Daftar <span class="gt">Kehadiran</span></h2>
   <p class="lead rv">Kami akan ingatkan anda sebelum LIVE bermula supaya anda tak terlepas offer &amp; hadiah.</p>
@@ -580,7 +581,6 @@ section{scroll-margin-top:118px}
    <details><summary>Bilakah offer khas bermula?</summary><p>Semua offer (Extra 18% Topikal 360°, 50% RPH &amp; RPT 2027 &amp; hadiah tunai Kelas Online) dibuka bila LIVE bermula pada 18 Disember 2026, 8PM.</p></details>
    <details><summary>Bagaimana nak layak Tumbler Exclusive?</summary><p>Beli 1 modul Topikal 360 atau RPH 2027 dalam tempoh 18 Dis 2026, 8:30 – 11:59 malam. 30 pembeli terawal layak menebus Tumbler Testpaper.</p></details>
    <details><summary>Bagaimana nak berpeluang dapat RM100 cash?</summary><p>Daftar kelas online anak (Tahun 4–6: PKSK, MPT4 &amp; UASA) dan aktifkan produk di <a href="https://shop.testpaper.com.my/login" target="_blank" rel="noopener">portal Tpizen</a> (boleh diakses selepas ada pembelian produk dengan Testpaper) dalam tempoh 18 Dis 2026, 8:30 – 11:59 malam. Kedudukan dikira automatik ikut urutan activation di portal Tpizen, dan 50 kedudukan bertuah (contoh: ke-1, 3, 5 … 200) terima RM100 tunai. Pemenang diumumkan pada 21 Dis 2026. Lihat senarai penuh di bahagian <a href="#rm100">Cara dapat RM100</a>.</p></details>
-   <details><summary>Perlu bayar untuk daftar kehadiran?</summary><p>Tidak. Pendaftaran kehadiran adalah percuma. Ia supaya kami boleh ingatkan anda sebelum LIVE bermula.</p></details>
    <details><summary>Saya perlukan bantuan</summary><p>WhatsApp Admin Testpaper di <a class="waHelp" href="https://wa.me/60124776184" target="_blank" rel="noopener" style="color:var(--g2)">012-477 6184</a>.</p></details>
   </div>
  </section>
@@ -591,7 +591,7 @@ section{scroll-margin-top:118px}
  Tertakluk pada terma &amp; syarat promosi.<br>© 2026 Testpaper Academy • Lebih SCORE dengan Testpaper!
 </footer>
 
-<div class="sticky" id="sticky"><a class="cta" href="#daftar">Daftar Kehadiran Percuma</a></div>
+<div class="sticky" id="sticky"><a class="cta" href="#produk">🛍️ Lihat Tawaran Sekarang</a></div>
 
 <script>
 // Kod agent: ?code=DIGI002 (juga ?agent= / ?ref=) -> simpan, hantar ke Sheet & lekat pada link produk
@@ -626,7 +626,7 @@ qa('.rv').forEach(el=>io.observe(el));
 
 // sticky CTA: show after hero, hide near form
 const sticky=$('#sticky');
-function upSticky(){const h=$('#heroCta').getBoundingClientRect(),f=$('#daftar').getBoundingClientRect();sticky.classList.toggle('on',h.bottom<0&&(f.top>innerHeight||f.bottom<0))}
+function upSticky(){const h=$('#heroCta').getBoundingClientRect(),f=$('#produk').getBoundingClientRect();sticky.classList.toggle('on',h.bottom<0&&(f.top>innerHeight||f.bottom<0))}
 addEventListener('scroll',upSticky,{passive:true});upSticky();
 
 // anak

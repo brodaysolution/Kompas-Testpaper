@@ -15,11 +15,12 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: python3 agent/refresh_products.py
+      - run: python3 event/megadeals-2026/build_products.py
       - name: Commit jika data berubah
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add agent/products.* agent/thumbs
-          if git diff --cached --quiet -- agent/products.csv agent/thumbs; then echo "Tiada perubahan"; exit 0; fi
+          git add agent/products.* agent/thumbs event/megadeals-2026/products.js
+          if git diff --cached --quiet -- agent/products.csv agent/thumbs event/megadeals-2026/products.js; then echo "Tiada perubahan"; exit 0; fi
           git commit -m "Refresh data produk agent"
           git push

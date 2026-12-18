@@ -1,7 +1,511 @@
 {
- "updated": "2026-12-16T08:57:15+00:00",
- "count": 2040,
+ "updated": "2026-12-17T22:52:18+00:00",
+ "count": 2057,
  "products": [
+  {
+   "code": "TP3522",
+   "name": "RPH & RPT 2027 : SMK Matematik Tingkatan 4",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "RPH KSSM"
+   ],
+   "levels": [
+    "Tingkatan 4"
+   ],
+   "subjects": [
+    "Matematik"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "35.00",
+   "selling_price": "35.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3877",
+   "url": "https://shop.testpaper.com.my/modules/TP3522/details/rph-rpt-2027-smk-matematik-tingkatan-4"
+  },
+  {
+   "code": "TP3485",
+   "name": "RPH & RPT 2027 : SK Bahasa Arab Tahun 6",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Bahasa Arab"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3879",
+   "url": "https://shop.testpaper.com.my/modules/TP3485/details/rph-rpt-2027-sk-bahasa-arab-tahun-6"
+  },
+  {
+   "code": "TP3469",
+   "name": "RPH & RPT 2027 : SK Bahasa Arab Tahun 5",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Bahasa Arab"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3878",
+   "url": "https://shop.testpaper.com.my/modules/TP3469/details/rph-rpt-2027-sk-bahasa-arab-tahun-5"
+  },
+  {
+   "code": "TP3451",
+   "name": "RPH & RPT 2027 : SK Sains Terbeza Tahun 4 [DLP]",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Rekod Perkembangan Murid (RPM)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Sains"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3876",
+   "url": "https://shop.testpaper.com.my/modules/TP3451/details/rph-rpt-2027-sk-sains-terbeza-tahun-4-dlp"
+  },
+  {
+   "code": "TP3450",
+   "name": "RPH & RPT 2027 : SK Sains Terbeza Tahun 4",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Rekod Perkembangan Murid (RPM)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Sains"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3870",
+   "url": "https://shop.testpaper.com.my/modules/TP3450/details/rph-rpt-2027-sk-sains-terbeza-tahun-4"
+  },
+  {
+   "code": "TP3454",
+   "name": "RPH & RPT 2027 : SK Pendidikan Moral Tahun 4",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Rekod Perkembangan Murid (RPM)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Pendidikan Moral"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3875",
+   "url": "https://shop.testpaper.com.my/modules/TP3454/details/rph-rpt-2027-sk-pendidikan-moral-tahun-4"
+  },
+  {
+   "code": "TP3441",
+   "name": "RPH & RPT 2027 : SK Pendidikan Moral Tahun 3",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Rekod Perkembangan Murid (RPM)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 3"
+   ],
+   "subjects": [
+    "Pendidikan Moral"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3859",
+   "url": "https://shop.testpaper.com.my/modules/TP3441/details/rph-rpt-2027-sk-pendidikan-moral-tahun-3"
+  },
+  {
+   "code": "TP3474",
+   "name": "RPH & RPT 2027 : SK Bahasa Melayu Terbeza Tahun 6",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Rekod Perkembangan Murid (RPM)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3830",
+   "url": "https://shop.testpaper.com.my/modules/TP3474/details/rph-rpt-2027-sk-bahasa-melayu-terbeza-tahun-6"
+  },
+  {
+   "code": "TP3446",
+   "name": "RPH & RPT 2027 : SK Bahasa Melayu Terbeza Tahun 4",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Rekod Perkembangan Murid (RPM)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3864",
+   "url": "https://shop.testpaper.com.my/modules/TP3446/details/rph-rpt-2027-sk-bahasa-melayu-terbeza-tahun-4"
+  },
+  {
+   "code": "TP3520",
+   "name": "RPH & RPT 2027 : SMK Bahasa Melayu Tingkatan 4",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "RPH KSSM"
+   ],
+   "levels": [
+    "Tingkatan 4"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "35.00",
+   "selling_price": "35.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3868",
+   "url": "https://shop.testpaper.com.my/modules/TP3520/details/rph-rpt-2027-smk-bahasa-melayu-tingkatan-4"
+  },
+  {
+   "code": "TP3553",
+   "name": "RPH & RPT 2027 : SMK Bahasa Melayu Tingkatan 5",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "RPH KSSM"
+   ],
+   "levels": [
+    "Tingkatan 5"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "35.00",
+   "selling_price": "35.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3869",
+   "url": "https://shop.testpaper.com.my/modules/TP3553/details/rph-rpt-2027-smk-bahasa-melayu-tingkatan-5"
+  },
+  {
+   "code": "TP3473",
+   "name": "RPH & RPT 2027 : SK Bahasa Arab Tahun 4",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Arab"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3873",
+   "url": "https://shop.testpaper.com.my/modules/TP3473/details/rph-rpt-2027-sk-bahasa-arab-tahun-4"
+  },
+  {
+   "code": "TP3443",
+   "name": "RPH & RPT 2027 : SK Bahasa Arab Tahun 3",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 3"
+   ],
+   "subjects": [
+    "Bahasa Arab"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3874",
+   "url": "https://shop.testpaper.com.my/modules/TP3443/details/rph-rpt-2027-sk-bahasa-arab-tahun-3"
+  },
+  {
+   "code": "TP3431",
+   "name": "RPH & RPT 2027 : SK Bahasa Arab Tahun 2",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 2"
+   ],
+   "subjects": [
+    "Bahasa Arab"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3871",
+   "url": "https://shop.testpaper.com.my/modules/TP3431/details/rph-rpt-2027-sk-bahasa-arab-tahun-2"
+  },
+  {
+   "code": "TP3606",
+   "name": "Alam dan Manusia Tahun 1 (KP2027) : SMART KIDS – Nota & Lembaran Kerja Edisi VAK",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Latihan",
+    "Topikal"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "79.90",
+   "selling_price": "59.90",
+   "percent_off": 25,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3867",
+   "url": "https://shop.testpaper.com.my/modules/TP3606/details/alam-dan-manusia-tahun-1-kp2027-smart-kids-nota-lembaran-kerja-edisi-vak"
+  },
+  {
+   "code": "TP3605",
+   "name": "Bahasa Melayu Tahun 1 (KP2027) : SMART KIDS – Nota & Lembaran Kerja Edisi VAK Premium",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Latihan",
+    "Nota atau Rujukan",
+    "Topikal"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Jenis Kebangsaan Cina",
+    "Sekolah Jenis Kebangsaan Tamil"
+   ],
+   "variation": "Softcopy",
+   "price": "79.90",
+   "selling_price": "49.90",
+   "percent_off": 38,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3866",
+   "url": "https://shop.testpaper.com.my/modules/TP3605/details/bahasa-melayu-tahun-1-kp2027-smart-kids-nota-lembaran-kerja-edisi-vak-premium"
+  },
+  {
+   "code": "TP3604",
+   "name": "Bahasa Arab Tahun 2 hingga Tahun 6 : Pakej Premium PdPC",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Latihan",
+    "Nota atau Rujukan",
+    "Topikal"
+   ],
+   "levels": [
+    "Tahun 2",
+    "Tahun 3",
+    "Tahun 4",
+    "Tahun 5",
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Bahasa Arab"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "150.00",
+   "selling_price": "79.90",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3865",
+   "url": "https://shop.testpaper.com.my/modules/TP3604/details/bahasa-arab-tahun-2-hingga-tahun-6-pakej-premium-pdpc"
+  },
   {
    "code": "TP3461",
    "name": "RPH & RPT 2027 : SK Matematik Terbeza Tahun 5 [DLP]",

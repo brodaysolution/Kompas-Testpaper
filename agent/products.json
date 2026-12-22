@@ -1,7 +1,343 @@
 {
- "updated": "2026-12-19T22:15:19+00:00",
- "count": 2146,
+ "updated": "2026-12-22T01:32:27+00:00",
+ "count": 2158,
  "products": [
+  {
+   "code": "TP3635",
+   "name": "Pembentukan Karakter Tahun 1 (KP2027) : SMART KIDS – Nota, RPH, Panduan & Kit Aktiviti Karakter Edisi VAK",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Nota atau Rujukan",
+    "Rancangan Pengajaran Harian (RPH)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pembentukan Karakter"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "59.90",
+   "selling_price": "49.90",
+   "percent_off": 17,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3983",
+   "url": "https://shop.testpaper.com.my/modules/TP3635/details/pembentukan-karakter-tahun-1-kp2027-smart-kids-nota-rph-panduan-kit-aktiviti-karakter-edisi-vak"
+  },
+  {
+   "code": "TP3634",
+   "name": "Matematik 1 (KP2027) : SMART KIDS – Nota & Lembaran Kerja Edisi VAK",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Lembaran Kerja",
+    "Nota atau Rujukan",
+    "Topikal"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Matematik"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "69.90",
+   "selling_price": "59.90",
+   "percent_off": 14,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3981",
+   "url": "https://shop.testpaper.com.my/modules/TP3634/details/matematik-1-kp2027-smart-kids-nota-lembaran-kerja-edisi-vak"
+  },
+  {
+   "code": "TP3633",
+   "name": "Pendidikan Islam Tahun 1 (KP2027) : SMART KIDS – Nota & Lembaran Kerja Edisi VAK",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Lembaran Kerja",
+    "Nota atau Rujukan",
+    "Topikal"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pendidikan Islam"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "69.90",
+   "selling_price": "59.90",
+   "percent_off": 14,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3982",
+   "url": "https://shop.testpaper.com.my/modules/TP3633/details/pendidikan-islam-tahun-1-kp2027-smart-kids-nota-lembaran-kerja-edisi-vak"
+  },
+  {
+   "code": "TP3632",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Pendidikan Asas Individu Ketidakupayaan Penglihatan Tahun 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3978",
+   "url": "https://shop.testpaper.com.my/modules/TP3632/details/rph-rpt-2027-pendidikan-khas-sk-pendidikan-asas-individu-ketidakupayaan-penglihatan-tahun-1"
+  },
+  {
+   "code": "TP3631",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Bahasa Isyarat Malaysia Tahun 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Bahasa Isyarat Malaysia"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3979",
+   "url": "https://shop.testpaper.com.my/modules/TP3631/details/rph-rpt-2027-pendidikan-khas-sk-bahasa-isyarat-malaysia-tahun-1"
+  },
+  {
+   "code": "TP3630",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK  Pendidikan Jasmani Tahun 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pendidikan Jasmani"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3974",
+   "url": "https://shop.testpaper.com.my/modules/TP3630/details/rph-rpt-2027-pendidikan-khas-sk-pendidikan-jasmani-tahun-1"
+  },
+  {
+   "code": "TP3629",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Pendidikan Moral Tahun 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pendidikan Moral"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3975",
+   "url": "https://shop.testpaper.com.my/modules/TP3629/details/rph-rpt-2027-pendidikan-khas-sk-pendidikan-moral-tahun-1"
+  },
+  {
+   "code": "TP3628",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Pengurusan Kehidupan Tahun 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pengurusan Kehidupan"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3976",
+   "url": "https://shop.testpaper.com.my/modules/TP3628/details/rph-rpt-2027-pendidikan-khas-sk-pengurusan-kehidupan-tahun-1"
+  },
+  {
+   "code": "TP3627",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Alam dan Manusia Tahun 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3977",
+   "url": "https://shop.testpaper.com.my/modules/TP3627/details/rph-rpt-2027-pendidikan-khas-sk-alam-dan-manusia-tahun-1"
+  },
+  {
+   "code": "TP3626",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Matematik Tahun 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Matematik"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3980",
+   "url": "https://shop.testpaper.com.my/modules/TP3626/details/rph-rpt-2027-pendidikan-khas-sk-matematik-tahun-1"
+  },
+  {
+   "code": "TP3625",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Bahasa Inggeris Tahun 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Bahasa Inggeris"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3973",
+   "url": "https://shop.testpaper.com.my/modules/TP3625/details/rph-rpt-2027-pendidikan-khas-sk-bahasa-inggeris-tahun-1"
+  },
+  {
+   "code": "TP3624",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Bahasa Melayu Tahun 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3972",
+   "url": "https://shop.testpaper.com.my/modules/TP3624/details/rph-rpt-2027-pendidikan-khas-sk-bahasa-melayu-tahun-1"
+  },
   {
    "code": "TP2664",
    "name": "Sains Tahun 4 : Pro Ujian Diagnostik 2027",
@@ -502,7 +838,7 @@
   },
   {
    "code": "TP3430",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Islam Tahun 2",
+   "name": "RPH & RPT 2027 : SK Pendidikan Islam Tahun 2",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -527,11 +863,11 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3902",
-   "url": "https://shop.testpaper.com.my/modules/TP3430/details/pre-order-rph-rpt-2027-sk-pendidikan-islam-tahun-2"
+   "url": "https://shop.testpaper.com.my/modules/TP3430/details/rph-rpt-2027-sk-pendidikan-islam-tahun-2"
   },
   {
    "code": "TP3442",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Islam Tahun 3",
+   "name": "RPH & RPT 2027 : SK Pendidikan Islam Tahun 3",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -556,11 +892,39 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3901",
-   "url": "https://shop.testpaper.com.my/modules/TP3442/details/pre-order-rph-rpt-2027-sk-pendidikan-islam-tahun-3"
+   "url": "https://shop.testpaper.com.my/modules/TP3442/details/rph-rpt-2027-sk-pendidikan-islam-tahun-3"
+  },
+  {
+   "code": "TP3613",
+   "name": "RPH & RPT 2027 : SMK Sains Tingkatan 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Sains"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "35.00",
+   "selling_price": "35.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3886",
+   "url": "https://shop.testpaper.com.my/modules/TP3613/details/rph-rpt-2027-smk-sains-tingkatan-1"
   },
   {
    "code": "TP3610",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Bahasa Melayu Tingkatan 1",
+   "name": "RPH & RPT 2027 : SMK Bahasa Melayu Tingkatan 1",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -584,11 +948,11 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3883",
-   "url": "https://shop.testpaper.com.my/modules/TP3610/details/pre-order-rph-rpt-2027-smk-bahasa-melayu-tingkatan-1"
+   "url": "https://shop.testpaper.com.my/modules/TP3610/details/rph-rpt-2027-smk-bahasa-melayu-tingkatan-1"
   },
   {
    "code": "TP3611",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Bahasa Arab Tingkatan 1",
+   "name": "RPH & RPT 2027 : SMK Bahasa Arab Tingkatan 1",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -612,11 +976,11 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3884",
-   "url": "https://shop.testpaper.com.my/modules/TP3611/details/pre-order-rph-rpt-2027-smk-bahasa-arab-tingkatan-1"
+   "url": "https://shop.testpaper.com.my/modules/TP3611/details/rph-rpt-2027-smk-bahasa-arab-tingkatan-1"
   },
   {
    "code": "TP3612",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Pendidikan Jasmani dan Kesihatan Tingkatan 1",
+   "name": "RPH & RPT 2027 : SMK Pendidikan Jasmani dan Kesihatan Tingkatan 1",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -640,7 +1004,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3885",
-   "url": "https://shop.testpaper.com.my/modules/TP3612/details/pre-order-rph-rpt-2027-smk-pendidikan-jasmani-dan-kesihatan-tingkatan-1"
+   "url": "https://shop.testpaper.com.my/modules/TP3612/details/rph-rpt-2027-smk-pendidikan-jasmani-dan-kesihatan-tingkatan-1"
   },
   {
    "code": "TP3557",
@@ -702,7 +1066,7 @@
   },
   {
    "code": "TP3554",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Bahasa Inggeris Tingkatan 5",
+   "name": "RPH & RPT 2027 : SMK Bahasa Inggeris Tingkatan 5",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -727,7 +1091,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3903",
-   "url": "https://shop.testpaper.com.my/modules/TP3554/details/pre-order-rph-rpt-2027-smk-bahasa-inggeris-tingkatan-5"
+   "url": "https://shop.testpaper.com.my/modules/TP3554/details/rph-rpt-2027-smk-bahasa-inggeris-tingkatan-5"
   },
   {
    "code": "TP3558",
@@ -818,7 +1182,7 @@
   },
   {
    "code": "TP3568",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Matematik Tambahan Tingkatan 5 [DLP]",
+   "name": "RPH & RPT 2027 : SMK Matematik Tambahan Tingkatan 5 [DLP]",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -843,7 +1207,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3910",
-   "url": "https://shop.testpaper.com.my/modules/TP3568/details/pre-order-rph-rpt-2027-smk-matematik-tambahan-tingkatan-5-dlp"
+   "url": "https://shop.testpaper.com.my/modules/TP3568/details/rph-rpt-2027-smk-matematik-tambahan-tingkatan-5-dlp"
   },
   {
    "code": "TP3569",
@@ -1400,7 +1764,7 @@
   },
   {
    "code": "TP3535",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Matematik Tambahan Tingkatan 4 [DLP]",
+   "name": "RPH & RPT 2027 : SMK Matematik Tambahan Tingkatan 4 [DLP]",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -1425,7 +1789,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3935",
-   "url": "https://shop.testpaper.com.my/modules/TP3535/details/pre-order-rph-rpt-2027-smk-matematik-tambahan-tingkatan-4-dlp"
+   "url": "https://shop.testpaper.com.my/modules/TP3535/details/rph-rpt-2027-smk-matematik-tambahan-tingkatan-4-dlp"
   },
   {
    "code": "TP3538",
@@ -1829,7 +2193,7 @@
   },
   {
    "code": "TP3453",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Muzik Tahun 4",
+   "name": "RPH & RPT 2027 : SK Pendidikan Muzik Tahun 4",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -1855,7 +2219,7 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3899",
-   "url": "https://shop.testpaper.com.my/modules/TP3453/details/pre-order-rph-rpt-2027-sk-pendidikan-muzik-tahun-4"
+   "url": "https://shop.testpaper.com.my/modules/TP3453/details/rph-rpt-2027-sk-pendidikan-muzik-tahun-4"
   },
   {
    "code": "TP3455",
@@ -2183,7 +2547,7 @@
   },
   {
    "code": "TP3487",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Jasmani dan Pendidikan Kesihatan Tahun 6",
+   "name": "RPH & RPT 2027 : SK Pendidikan Jasmani dan Pendidikan Kesihatan Tahun 6",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -2209,7 +2573,7 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3951",
-   "url": "https://shop.testpaper.com.my/modules/TP3487/details/pre-order-rph-rpt-2027-sk-pendidikan-jasmani-dan-pendidikan-kesihatan-tahun-6"
+   "url": "https://shop.testpaper.com.my/modules/TP3487/details/rph-rpt-2027-sk-pendidikan-jasmani-dan-pendidikan-kesihatan-tahun-6"
   },
   {
    "code": "TP3462",
@@ -2303,7 +2667,7 @@
   },
   {
    "code": "TP3471",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Jasmani dan Pendidikan Kesihatan Tahun 5",
+   "name": "RPH & RPT 2027 : SK Pendidikan Jasmani dan Pendidikan Kesihatan Tahun 5",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -2329,7 +2693,7 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3891",
-   "url": "https://shop.testpaper.com.my/modules/TP3471/details/pre-order-rph-rpt-2027-sk-pendidikan-jasmani-dan-pendidikan-kesihatan-tahun-5"
+   "url": "https://shop.testpaper.com.my/modules/TP3471/details/rph-rpt-2027-sk-pendidikan-jasmani-dan-pendidikan-kesihatan-tahun-5"
   },
   {
    "code": "TP3467",
@@ -2352,7 +2716,7 @@
   },
   {
    "code": "TP3468",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Islam Tahun 5",
+   "name": "RPH & RPT 2027 : SK Pendidikan Islam Tahun 5",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -2377,7 +2741,7 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3952",
-   "url": "https://shop.testpaper.com.my/modules/TP3468/details/pre-order-rph-rpt-2027-sk-pendidikan-islam-tahun-5"
+   "url": "https://shop.testpaper.com.my/modules/TP3468/details/rph-rpt-2027-sk-pendidikan-islam-tahun-5"
   },
   {
    "code": "TP3470",
@@ -2411,7 +2775,7 @@
   },
   {
    "code": "TP3457",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Seni Visual Tahun 4",
+   "name": "RPH & RPT 2027 : SK Pendidikan Seni Visual Tahun 4",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -2437,7 +2801,7 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3897",
-   "url": "https://shop.testpaper.com.my/modules/TP3457/details/pre-order-rph-rpt-2027-sk-pendidikan-seni-visual-tahun-4"
+   "url": "https://shop.testpaper.com.my/modules/TP3457/details/rph-rpt-2027-sk-pendidikan-seni-visual-tahun-4"
   },
   {
    "code": "TP3609",
@@ -64220,39 +64584,6 @@
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/17",
    "url": "https://shop.testpaper.com.my/modules/TP11/details/kalendar-akademik-kementerian-pendidikan-malaysia-edisi-testpaper"
-  },
-  {
-   "code": "AL3601",
-   "name": "Langganan AIP Academic Phase Tahun 5 2027 : Edisi 1",
-   "product_type": "Activity",
-   "jenis": [
-    "Activity"
-   ],
-   "categories": [],
-   "levels": [
-    "Tahun 5"
-   ],
-   "subjects": [
-    "Bahasa Inggeris",
-    "Bahasa Melayu",
-    "Kecerdasan Intelek",
-    "Matematik",
-    "Sains"
-   ],
-   "assessments": [
-    "Ujian Akhir Sesi Akademik (UASA)",
-    "Ujian Penilaian Kelas KAFA (UPKK)"
-   ],
-   "schools": [
-    "Sekolah Kebangsaan",
-    "Sekolah Rendah Agama"
-   ],
-   "variation": "Online",
-   "price": "315.00",
-   "selling_price": "315.00",
-   "percent_off": 0,
-   "image": "https://products.testpaper.com.my/product/asset/cover/3832",
-   "url": "https://shop.testpaper.com.my/activity/AL3601/details/langganan-aip-academic-phase-tahun-5-2027-edisi-1"
   },
   {
    "code": "AL3600",

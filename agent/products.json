@@ -1,7 +1,160 @@
 {
- "updated": "2026-12-22T23:53:12+00:00",
- "count": 2202,
+ "updated": "2026-12-23T23:45:26+00:00",
+ "count": 2208,
  "products": [
+  {
+   "code": "TP3674",
+   "name": "Jadual Waktu & Takwim Pembelajaran Prasekolah 2027: Kit Perancangan Guru",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [],
+   "levels": [
+    "Pra"
+   ],
+   "subjects": [],
+   "assessments": [],
+   "schools": [
+    "Prasekolah Kerajaan",
+    "Prasekolah Swasta"
+   ],
+   "variation": "Softcopy",
+   "price": "15.00",
+   "selling_price": "10.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4004",
+   "url": "https://shop.testpaper.com.my/modules/TP3674/details/jadual-waktu-takwim-pembelajaran-prasekolah-2027-kit-perancangan-guru"
+  },
+  {
+   "code": "TP3675",
+   "name": "Cadangan Aktiviti PdP Prasekolah 2027 : Minggu 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Lembaran Kerja",
+    "RPH Prasekolah"
+   ],
+   "levels": [
+    "Pra"
+   ],
+   "subjects": [],
+   "assessments": [],
+   "schools": [
+    "Prasekolah Kerajaan",
+    "Prasekolah Swasta"
+   ],
+   "variation": "Softcopy",
+   "price": "15.00",
+   "selling_price": "12.50",
+   "percent_off": 17,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4003",
+   "url": "https://shop.testpaper.com.my/modules/TP3675/details/cadangan-aktiviti-pdp-prasekolah-2027-minggu-1"
+  },
+  {
+   "code": "TP3673",
+   "name": "RPT Prasekolah 2027 : Pakej Lengkap Perancangan Guru",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Pra"
+   ],
+   "subjects": [],
+   "assessments": [],
+   "schools": [
+    "Prasekolah Kerajaan",
+    "Prasekolah Swasta"
+   ],
+   "variation": "Softcopy",
+   "price": "50.00",
+   "selling_price": "40.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4002",
+   "url": "https://shop.testpaper.com.my/modules/TP3673/details/rpt-prasekolah-2027-pakej-lengkap-perancangan-guru"
+  },
+  {
+   "code": "TP3672",
+   "name": "Alam dan Manusia Tahun 1 (KP2027) : Modul Latihan Asas",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Latihan",
+    "Lembaran Kerja"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "12.00",
+   "selling_price": "12.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3985",
+   "url": "https://shop.testpaper.com.my/modules/TP3672/details/alam-dan-manusia-tahun-1-kp2027-modul-latihan-asas"
+  },
+  {
+   "code": "TP3671",
+   "name": "Alam dan Manusia Tahun 1 (KP2027) : Jom Menulis",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Latihan",
+    "Lembaran Kerja"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "8.00",
+   "selling_price": "8.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3984",
+   "url": "https://shop.testpaper.com.my/modules/TP3671/details/alam-dan-manusia-tahun-1-kp2027-jom-menulis"
+  },
+  {
+   "code": "TP3566",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Pendidikan Jasmani dan Pendidikan Kesihatan Tingkatan 5",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [],
+   "levels": [],
+   "subjects": [],
+   "assessments": [],
+   "schools": [],
+   "variation": "Softcopy",
+   "price": "35.00",
+   "selling_price": "35.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3991",
+   "url": "https://shop.testpaper.com.my/modules/TP3566/details/pre-order-rph-rpt-2027-smk-pendidikan-jasmani-dan-pendidikan-kesihatan-tingkatan-5"
+  },
   {
    "code": "TP3635",
    "name": "Pembentukan Karakter Tahun 1 (KP2027) : SMART KIDS – Nota, RPH, Panduan & Kit Aktiviti Karakter Edisi VAK",
@@ -1124,7 +1277,7 @@
   },
   {
    "code": "TP3559",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Sejarah Tingkatan 5",
+   "name": "RPH & RPT 2027 : SMK Sejarah Tingkatan 5",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -1149,11 +1302,11 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3907",
-   "url": "https://shop.testpaper.com.my/modules/TP3559/details/pre-order-rph-rpt-2027-smk-sejarah-tingkatan-5"
+   "url": "https://shop.testpaper.com.my/modules/TP3559/details/rph-rpt-2027-smk-sejarah-tingkatan-5"
   },
   {
    "code": "TP3560",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Geografi Tingkatan 5",
+   "name": "RPH & RPT 2027 : SMK Geografi Tingkatan 5",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -1178,7 +1331,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3908",
-   "url": "https://shop.testpaper.com.my/modules/TP3560/details/pre-order-rph-rpt-2027-smk-geografi-tingkatan-5"
+   "url": "https://shop.testpaper.com.my/modules/TP3560/details/rph-rpt-2027-smk-geografi-tingkatan-5"
   },
   {
    "code": "TP3568",
@@ -1619,7 +1772,7 @@
   },
   {
    "code": "TP3526",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Sejarah Tingkatan 4",
+   "name": "RPH & RPT 2027 : SMK Sejarah Tingkatan 4",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -1644,7 +1797,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3939",
-   "url": "https://shop.testpaper.com.my/modules/TP3526/details/pre-order-rph-rpt-2027-smk-sejarah-tingkatan-4"
+   "url": "https://shop.testpaper.com.my/modules/TP3526/details/rph-rpt-2027-smk-sejarah-tingkatan-4"
   },
   {
    "code": "TP3525",
@@ -1677,7 +1830,7 @@
   },
   {
    "code": "TP3527",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Geografi Tingkatan 4",
+   "name": "RPH & RPT 2027 : SMK Geografi Tingkatan 4",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -1702,7 +1855,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3938",
-   "url": "https://shop.testpaper.com.my/modules/TP3527/details/pre-order-rph-rpt-2027-smk-geografi-tingkatan-4"
+   "url": "https://shop.testpaper.com.my/modules/TP3527/details/rph-rpt-2027-smk-geografi-tingkatan-4"
   },
   {
    "code": "TP3531",
@@ -2311,7 +2464,7 @@
   },
   {
    "code": "TP3501",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Pendidikan Muzik Tingkatan 2",
+   "name": "RPH & RPT 2027 : SMK Pendidikan Muzik Tingkatan 2",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -2336,11 +2489,11 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3944",
-   "url": "https://shop.testpaper.com.my/modules/TP3501/details/pre-order-rph-rpt-2027-smk-pendidikan-muzik-tingkatan-2"
+   "url": "https://shop.testpaper.com.my/modules/TP3501/details/rph-rpt-2027-smk-pendidikan-muzik-tingkatan-2"
   },
   {
    "code": "TP3489",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Bahasa Inggeris Tingkatan 2",
+   "name": "RPH & RPT 2027 : SMK Bahasa Inggeris Tingkatan 2",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -2365,7 +2518,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3946",
-   "url": "https://shop.testpaper.com.my/modules/TP3489/details/pre-order-rph-rpt-2027-smk-bahasa-inggeris-tingkatan-2"
+   "url": "https://shop.testpaper.com.my/modules/TP3489/details/rph-rpt-2027-smk-bahasa-inggeris-tingkatan-2"
   },
   {
    "code": "TP3491",
@@ -65793,6 +65946,100 @@
    "url": "https://shop.testpaper.com.my/modules/TP11/details/kalendar-akademik-kementerian-pendidikan-malaysia-edisi-testpaper"
   },
   {
+   "code": "AL3596",
+   "name": "(Pre-Launch) - Langganan Kelas Cemerlang UASA Tahun 5 2027",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu",
+    "Matematik",
+    "Sains",
+    "Sejarah"
+   ],
+   "assessments": [
+    "Ujian Akhir Sesi Akademik (UASA)"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "900.00",
+   "selling_price": "55.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3835",
+   "url": "https://shop.testpaper.com.my/activity/AL3596/details/pre-launch-langganan-kelas-cemerlang-uasa-tahun-5-2027"
+  },
+  {
+   "code": "AL3594",
+   "name": "(Pre-Launch) - Pakej Langganan Kelas Fast-Track PKSK Tahun 6 2027",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Artikulasi Penulisan",
+    "Kecerdasan Insaniah",
+    "Kecerdasan Intelek"
+   ],
+   "assessments": [
+    "Pentaksiran Kemasukan Sekolah Khusus (PKSK)"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "790.00",
+   "selling_price": "79.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3833",
+   "url": "https://shop.testpaper.com.my/activity/AL3594/details/pre-launch-pakej-langganan-kelas-fast-track-pksk-tahun-6-2027"
+  },
+  {
+   "code": "AL3595",
+   "name": "(Pre-Launch) - Langganan Kelas Cemerlang MPT4 2027",
+   "product_type": "Activity",
+   "jenis": [
+    "Activity"
+   ],
+   "categories": [],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Melayu",
+    "Bahasa Inggeris",
+    "Matematik",
+    "Sains",
+    "Sejarah"
+   ],
+   "assessments": [
+    "Matriks Pembelajaran Malaysia"
+   ],
+   "schools": [
+    "Sekolah Kebangsaan",
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Online",
+   "price": "900.00",
+   "selling_price": "55.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3834",
+   "url": "https://shop.testpaper.com.my/activity/AL3595/details/pre-launch-langganan-kelas-cemerlang-mpt4-2027"
+  },
+  {
    "code": "AL3600",
    "name": "Langganan AIP Academic Phase Tahun 4 2027 : Edisi 1",
    "product_type": "Activity",
@@ -65921,70 +66168,6 @@
    "url": "https://shop.testpaper.com.my/activity/AL3597/details/langganan-kelas-cemerlang-uasa-tingkatan-1-2027"
   },
   {
-   "code": "AL3596",
-   "name": "(Pre-Launch) - Langganan Kelas Cemerlang UASA Tahun 5 2027",
-   "product_type": "Activity",
-   "jenis": [
-    "Activity"
-   ],
-   "categories": [],
-   "levels": [
-    "Tahun 5"
-   ],
-   "subjects": [
-    "Bahasa Inggeris",
-    "Bahasa Melayu",
-    "Matematik",
-    "Sains",
-    "Sejarah"
-   ],
-   "assessments": [
-    "Ujian Akhir Sesi Akademik (UASA)"
-   ],
-   "schools": [
-    "Sekolah Kebangsaan",
-    "Sekolah Rendah Agama"
-   ],
-   "variation": "Online",
-   "price": "900.00",
-   "selling_price": "320.00",
-   "percent_off": 64,
-   "image": "https://products.testpaper.com.my/product/asset/cover/3835",
-   "url": "https://shop.testpaper.com.my/activity/AL3596/details/pre-launch-langganan-kelas-cemerlang-uasa-tahun-5-2027"
-  },
-  {
-   "code": "AL3595",
-   "name": "(Pre-Launch) - Langganan Kelas Cemerlang MPT4 2027",
-   "product_type": "Activity",
-   "jenis": [
-    "Activity"
-   ],
-   "categories": [],
-   "levels": [
-    "Tahun 4"
-   ],
-   "subjects": [
-    "Bahasa Melayu",
-    "Bahasa Inggeris",
-    "Matematik",
-    "Sains",
-    "Sejarah"
-   ],
-   "assessments": [
-    "Matriks Pembelajaran Malaysia"
-   ],
-   "schools": [
-    "Sekolah Kebangsaan",
-    "Sekolah Rendah Agama"
-   ],
-   "variation": "Online",
-   "price": "900.00",
-   "selling_price": "320.00",
-   "percent_off": 64,
-   "image": "https://products.testpaper.com.my/product/asset/cover/3834",
-   "url": "https://shop.testpaper.com.my/activity/AL3595/details/pre-launch-langganan-kelas-cemerlang-mpt4-2027"
-  },
-  {
    "code": "AL3602",
    "name": "Langganan AIP Academic Phase Tahun 6 2027 : Edisi 1",
    "product_type": "Activity",
@@ -66020,36 +66203,6 @@
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3831",
    "url": "https://shop.testpaper.com.my/activity/AL3602/details/langganan-aip-academic-phase-tahun-6-2027-edisi-1"
-  },
-  {
-   "code": "AL3594",
-   "name": "(Pre-Launch) - Pakej Langganan Kelas Fast-Track PKSK Tahun 6 2027",
-   "product_type": "Activity",
-   "jenis": [
-    "Activity"
-   ],
-   "categories": [],
-   "levels": [
-    "Tahun 6"
-   ],
-   "subjects": [
-    "Artikulasi Penulisan",
-    "Kecerdasan Insaniah",
-    "Kecerdasan Intelek"
-   ],
-   "assessments": [
-    "Pentaksiran Kemasukan Sekolah Khusus (PKSK)"
-   ],
-   "schools": [
-    "Sekolah Kebangsaan",
-    "Sekolah Rendah Agama"
-   ],
-   "variation": "Online",
-   "price": "790.00",
-   "selling_price": "440.00",
-   "percent_off": 44,
-   "image": "https://products.testpaper.com.my/product/asset/cover/3833",
-   "url": "https://shop.testpaper.com.my/activity/AL3594/details/pre-launch-pakej-langganan-kelas-fast-track-pksk-tahun-6-2027"
   },
   {
    "code": "AL3586",

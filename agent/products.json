@@ -1,7 +1,180 @@
 {
- "updated": "2026-12-24T23:32:38+00:00",
- "count": 2251,
+ "updated": "2026-12-29T02:30:19+00:00",
+ "count": 2258,
  "products": [
+  {
+   "code": "TP3693",
+   "name": "Koleksi Program Pembentukan Karakter Pendidikan Khas Tahun 1 (KP2027) : Kombo, RPH & RPT atau Lembaran Kerja",
+   "product_type": "Modules",
+   "jenis": [
+    "Kombo",
+    "RPH"
+   ],
+   "categories": [
+    "Lembaran Kerja",
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pembentukan Karakter"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "35.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4038",
+   "url": "https://shop.testpaper.com.my/modules/TP3693/details/koleksi-program-pembentukan-karakter-pendidikan-khas-tahun-1-kp2027-kombo-rph-rpt-atau-lembaran-kerja"
+  },
+  {
+   "code": "TP3692",
+   "name": "Modul Teknologi dan Digital (TnD) Tingkatan 1 KP2027 : 3 Projek Pembelajaran Lengkap",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Latihan",
+    "Nota atau Rujukan",
+    "Topikal"
+   ],
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Teknologi dan Digital"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "20.00",
+   "selling_price": "17.00",
+   "percent_off": 15,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4037",
+   "url": "https://shop.testpaper.com.my/modules/TP3692/details/modul-teknologi-dan-digital-tnd-tingkatan-1-kp2027-3-projek-pembelajaran-lengkap"
+  },
+  {
+   "code": "TP3691",
+   "name": "Koleksi Program Pembentukan Karakter SK Tahun 1 (KP2027) : Kombo, RPH & RPT atau Lembaran Kerja",
+   "product_type": "Modules",
+   "jenis": [
+    "Kombo",
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Lembaran Kerja"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pembentukan Karakter"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "35.00",
+   "selling_price": "20.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4036",
+   "url": "https://shop.testpaper.com.my/modules/TP3691/details/koleksi-program-pembentukan-karakter-sk-tahun-1-kp2027-kombo-rph-rpt-atau-lembaran-kerja"
+  },
+  {
+   "code": "TP3690",
+   "name": "RPH & RPT 2027 : SK Alam dan Manusia Tahun 1 (KP2027)",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4035",
+   "url": "https://shop.testpaper.com.my/modules/TP3690/details/rph-rpt-2027-sk-alam-dan-manusia-tahun-1-kp2027"
+  },
+  {
+   "code": "TP3689",
+   "name": "RPH & RPT 2027 : SK Matematik Tahun 1 (KP2027)",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Matematik"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4034",
+   "url": "https://shop.testpaper.com.my/modules/TP3689/details/rph-rpt-2027-sk-matematik-tahun-1-kp2027"
+  },
+  {
+   "code": "TP3687",
+   "name": "Bahasa Arab Tahun 1 (KP2027) : SMART KIDS – Pakej Premium Nota Digital & Lembaran Kerja",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Lembaran Kerja",
+    "Nota atau Rujukan"
+   ],
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Bahasa Arab"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "59.90",
+   "selling_price": "39.90",
+   "percent_off": 33,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4033",
+   "url": "https://shop.testpaper.com.my/modules/TP3687/details/bahasa-arab-tahun-1-kp2027-smart-kids-pakej-premium-nota-digital-lembaran-kerja"
+  },
   {
    "code": "TP3683",
    "name": "Kombo 10 set Tahun 6 : SK Ujian DIagnostik 2027",
@@ -3286,7 +3459,7 @@
   },
   {
    "code": "TP3541",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Fizik Tingkatan 4",
+   "name": "RPH & RPT 2027 : SMK Fizik Tingkatan 4",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -3311,7 +3484,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3933",
-   "url": "https://shop.testpaper.com.my/modules/TP3541/details/pre-order-rph-rpt-2027-smk-fizik-tingkatan-4"
+   "url": "https://shop.testpaper.com.my/modules/TP3541/details/rph-rpt-2027-smk-fizik-tingkatan-4"
   },
   {
    "code": "TP3542",
@@ -3717,7 +3890,7 @@
   },
   {
    "code": "TP3503",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Pendidikan Jasmani dan Pendidikan Kesihatan Tingkatan 2",
+   "name": "RPH & RPT 2027 : SMK Pendidikan Jasmani dan Pendidikan Kesihatan Tingkatan 2",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -3742,7 +3915,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3943",
-   "url": "https://shop.testpaper.com.my/modules/TP3503/details/pre-order-rph-rpt-2027-smk-pendidikan-jasmani-dan-pendidikan-kesihatan-tingkatan-2"
+   "url": "https://shop.testpaper.com.my/modules/TP3503/details/rph-rpt-2027-smk-pendidikan-jasmani-dan-pendidikan-kesihatan-tingkatan-2"
   },
   {
    "code": "TP3501",
@@ -4253,7 +4426,7 @@
     "Tingkatan 1"
    ],
    "subjects": [
-    "Teknologi"
+    "Teknologi dan Digital"
    ],
    "assessments": [],
    "schools": [
@@ -36040,6 +36213,34 @@
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/2086",
    "url": "https://shop.testpaper.com.my/modules/TP1836/details/rph-rpt-2026-lughah-arabiah-muasirah-tingkatan-2"
+  },
+  {
+   "code": "TP1849",
+   "name": "Ujian Penilaian Kesediaan Asas Sains Komputer Tingkatan 1 : Latihan Persediaan Awal",
+   "product_type": "Modules",
+   "jenis": [
+    "Modul"
+   ],
+   "categories": [
+    "Latihan"
+   ],
+   "levels": [],
+   "subjects": [
+    "Asas Sains Komputer"
+   ],
+   "assessments": [
+    "Ujian Saringan"
+   ],
+   "schools": [
+    "Sekolah Berasrama Penuh (SBP)",
+    "Maktab Rendah Sains MARA (MRSM)"
+   ],
+   "variation": "Softcopy",
+   "price": "12.00",
+   "selling_price": "12.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/2081",
+   "url": "https://shop.testpaper.com.my/modules/TP1849/details/ujian-penilaian-kesediaan-asas-sains-komputer-tingkatan-1-latihan-persediaan-awal"
   },
   {
    "code": "TP1834",

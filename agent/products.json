@@ -1,7 +1,315 @@
 {
- "updated": "2026-12-30T00:47:19+00:00",
- "count": 2264,
+ "updated": "2026-12-31T00:30:23+00:00",
+ "count": 2275,
  "products": [
+  {
+   "code": "TP3711",
+   "name": "RPH RPT Al-Quran Tahun 6 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4062",
+   "url": "https://shop.testpaper.com.my/modules/TP3711/details/rph-rpt-al-quran-tahun-6-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP3710",
+   "name": "RPH RPT Al-Quran Tahun 5 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4061",
+   "url": "https://shop.testpaper.com.my/modules/TP3710/details/rph-rpt-al-quran-tahun-5-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP3709",
+   "name": "RPH RPT Al-Quran Tahun 4 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4060",
+   "url": "https://shop.testpaper.com.my/modules/TP3709/details/rph-rpt-al-quran-tahun-4-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP3708",
+   "name": "RPH RPT Al-Quran Tahun 3 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 3"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4059",
+   "url": "https://shop.testpaper.com.my/modules/TP3708/details/rph-rpt-al-quran-tahun-3-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP3707",
+   "name": "RPH RPT Al-Quran Tahun 2 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 2"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4058",
+   "url": "https://shop.testpaper.com.my/modules/TP3707/details/rph-rpt-al-quran-tahun-2-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP3706",
+   "name": "RPH RPT Akidah Tahun 6 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Aqidah (عقيدة)"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4053",
+   "url": "https://shop.testpaper.com.my/modules/TP3706/details/rph-rpt-akidah-tahun-6-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP3705",
+   "name": "RPH RPT Akidah Tahun 5 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Aqidah (عقيدة)"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4054",
+   "url": "https://shop.testpaper.com.my/modules/TP3705/details/rph-rpt-akidah-tahun-5-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP3704",
+   "name": "RPH RPT Akidah Tahun 4 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Aqidah (عقيدة)"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4055",
+   "url": "https://shop.testpaper.com.my/modules/TP3704/details/rph-rpt-akidah-tahun-4-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP3703",
+   "name": "RPH RPT Akidah Tahun 3 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 3"
+   ],
+   "subjects": [
+    "Aqidah (عقيدة)"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4056",
+   "url": "https://shop.testpaper.com.my/modules/TP3703/details/rph-rpt-akidah-tahun-3-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP3702",
+   "name": "RPH RPT Akidah Tahun 2 : KAFA JAWI Wilayah Persekutuan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tahun 2"
+   ],
+   "subjects": [
+    "Aqidah (عقيدة)"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Rendah Agama"
+   ],
+   "variation": "Softcopy",
+   "price": "13.00",
+   "selling_price": "13.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4057",
+   "url": "https://shop.testpaper.com.my/modules/TP3702/details/rph-rpt-akidah-tahun-2-kafa-jawi-wilayah-persekutuan"
+  },
+  {
+   "code": "TP1546",
+   "name": "RPH & RPT KP2027 : SMK Sains Tingkatan 1 | 120 RPH",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Sains"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "35.00",
+   "selling_price": "35.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4063",
+   "url": "https://shop.testpaper.com.my/modules/TP1546/details/rph-rpt-kp2027-smk-sains-tingkatan-1-120-rph"
+  },
   {
    "code": "TP3698",
    "name": "RPH & RPT KP2027 : (Pendidikan Khas) SMK Pengurusan Kehidupan Tingkatan 1",
@@ -363,7 +671,9 @@
    "categories": [
     "Rancangan Pengajaran Tahunan (RPT)"
    ],
-   "levels": [],
+   "levels": [
+    "Tahun 1"
+   ],
    "subjects": [
     "Pembentukan Karakter"
    ],
@@ -2383,7 +2693,7 @@
   },
   {
    "code": "TP3623",
-   "name": "[PRE-ORDER] RPH & RPT KP2027 : SMK Usul Ad-Din Tingkatan 1",
+   "name": "RPH & RPT KP2027 : SMK Usul Ad-Din Tingkatan 1",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -2409,37 +2719,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3969",
-   "url": "https://shop.testpaper.com.my/modules/TP3623/details/pre-order-rph-rpt-kp2027-smk-usul-ad-din-tingkatan-1"
-  },
-  {
-   "code": "TP3622",
-   "name": "[PRE-ORDER] RPH & RPT KP2027 : SMK Maharat Al-Quran Tingkatan 1",
-   "product_type": "Modules",
-   "jenis": [
-    "RPH"
-   ],
-   "categories": [
-    "Rancangan Pengajaran Harian (RPH)",
-    "Rancangan Pengajaran Tahunan (RPT)"
-   ],
-   "levels": [
-    "Tingkatan 1"
-   ],
-   "subjects": [
-    "Maharat Al-Quran (مهارات القرءان)"
-   ],
-   "assessments": [],
-   "schools": [
-    "Sekolah Menengah Kebangsaan",
-    "Sekolah Menengah Kebangsaan Agama",
-    "Sekolah Menengah Agama Bantuan Kerajaan"
-   ],
-   "variation": "Softcopy",
-   "price": "35.00",
-   "selling_price": "35.00",
-   "percent_off": 0,
-   "image": "https://products.testpaper.com.my/product/asset/cover/3970",
-   "url": "https://shop.testpaper.com.my/modules/TP3622/details/pre-order-rph-rpt-kp2027-smk-maharat-al-quran-tingkatan-1"
+   "url": "https://shop.testpaper.com.my/modules/TP3623/details/rph-rpt-kp2027-smk-usul-ad-din-tingkatan-1"
   },
   {
    "code": "TP3583",
@@ -2533,7 +2813,7 @@
   },
   {
    "code": "TP3617",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Usul Ad-Din Tingkatan 2",
+   "name": "RPH & RPT 2027 : SMK Usul Ad-Din Tingkatan 2",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -2559,11 +2839,11 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3964",
-   "url": "https://shop.testpaper.com.my/modules/TP3617/details/pre-order-rph-rpt-2027-smk-usul-ad-din-tingkatan-2"
+   "url": "https://shop.testpaper.com.my/modules/TP3617/details/rph-rpt-2027-smk-usul-ad-din-tingkatan-2"
   },
   {
    "code": "TP3616",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Usul Ad-Din Tingkatan 3",
+   "name": "RPH & RPT 2027 : SMK Usul Ad-Din Tingkatan 3",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -2589,7 +2869,7 @@
    "selling_price": "35.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3966",
-   "url": "https://shop.testpaper.com.my/modules/TP3616/details/pre-order-rph-rpt-2027-smk-usul-ad-din-tingkatan-3"
+   "url": "https://shop.testpaper.com.my/modules/TP3616/details/rph-rpt-2027-smk-usul-ad-din-tingkatan-3"
   },
   {
    "code": "TP3615",
@@ -4496,6 +4776,36 @@
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3947",
    "url": "https://shop.testpaper.com.my/modules/TP3482/details/pre-order-rph-rpt-2027-sk-reka-bentuk-teknologi-tahun-6"
+  },
+  {
+   "code": "TP3483",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Moral Tahun 6",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Rekod Perkembangan Murid (RPM)",
+    "RPH KSSR Semakan"
+   ],
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Pendidikan Moral"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Kebangsaan"
+   ],
+   "variation": "Softcopy",
+   "price": "30.00",
+   "selling_price": "30.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/3948",
+   "url": "https://shop.testpaper.com.my/modules/TP3483/details/pre-order-rph-rpt-2027-sk-pendidikan-moral-tahun-6"
   },
   {
    "code": "TP3484",

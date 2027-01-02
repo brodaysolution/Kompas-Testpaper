@@ -1,7 +1,144 @@
 {
- "updated": "2027-01-01T00:46:21+00:00",
- "count": 2274,
+ "updated": "2027-01-02T00:47:21+00:00",
+ "count": 2278,
  "products": [
+  {
+   "code": "TP3715",
+   "name": "RPH & RPT KP2027 : (Pendidikan Khas) Kefungsian Rendah Pengurusan Kehidupan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Lembaran Kerja",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Rancangan Pengajaran Harian (RPH)"
+   ],
+   "levels": [],
+   "subjects": [
+    "Pengurusan Kehidupan"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "25.00",
+   "selling_price": "25.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4071",
+   "url": "https://shop.testpaper.com.my/modules/TP3715/details/rph-rpt-kp2027-pendidikan-khas-kefungsian-rendah-pengurusan-kehidupan"
+  },
+  {
+   "code": "TP3714",
+   "name": "RPH & RPT KP2027 : (Pendidikan Khas) Kefungsian Rendah Pendidikan Moral",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Lembaran Kerja"
+   ],
+   "levels": [],
+   "subjects": [
+    "Pendidikan Moral"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "25.00",
+   "selling_price": "25.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4070",
+   "url": "https://shop.testpaper.com.my/modules/TP3714/details/rph-rpt-kp2027-pendidikan-khas-kefungsian-rendah-pendidikan-moral"
+  },
+  {
+   "code": "TP3713",
+   "name": "RPH & RPT KP2027 : (Pendidikan Khas) Kefungsian Rendah Pendidikan Kesenian dan Kesejahteraan",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Lembaran Kerja"
+   ],
+   "levels": [],
+   "subjects": [
+    "Pendidikan Seni dan Kesejahteraan"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "25.00",
+   "selling_price": "25.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4069",
+   "url": "https://shop.testpaper.com.my/modules/TP3713/details/rph-rpt-kp2027-pendidikan-khas-kefungsian-rendah-pendidikan-kesenian-dan-kesejahteraan"
+  },
+  {
+   "code": "TP3712",
+   "name": "RPH & RPT KP2027 : (Pendidikan Khas) Kefungsian Rendah Komunikasi",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)",
+    "Lembaran Kerja"
+   ],
+   "levels": [],
+   "subjects": [
+    "Komunikasi"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "25.00",
+   "selling_price": "25.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4068",
+   "url": "https://shop.testpaper.com.my/modules/TP3712/details/rph-rpt-kp2027-pendidikan-khas-kefungsian-rendah-komunikasi"
+  },
+  {
+   "code": "TP3699",
+   "name": "RPH & RPT KP2027 : (Pendidikan Khas) SMK Pendidikan Muzik Tingkatan 1",
+   "product_type": "Modules",
+   "jenis": [
+    "RPH"
+   ],
+   "categories": [
+    "Lembaran Kerja",
+    "Rancangan Pengajaran Harian (RPH)",
+    "Rancangan Pengajaran Tahunan (RPT)"
+   ],
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Pendidikan Muzik"
+   ],
+   "assessments": [],
+   "schools": [
+    "Sekolah Menengah Pendidikan Khas"
+   ],
+   "variation": "Softcopy",
+   "price": "25.00",
+   "selling_price": "25.00",
+   "percent_off": 0,
+   "image": "https://products.testpaper.com.my/product/asset/cover/4073",
+   "url": "https://shop.testpaper.com.my/modules/TP3699/details/rph-rpt-kp2027-pendidikan-khas-smk-pendidikan-muzik-tingkatan-1"
+  },
   {
    "code": "TP3546",
    "name": "RPH & RPT 2027 : SMK Perniagaan Tingkatan 4",
@@ -5107,7 +5244,7 @@
   },
   {
    "code": "TP3463",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Sains Terbeza Tahun 5 [DLP]",
+   "name": "RPH & RPT 2027 : SK Sains Terbeza Tahun 5 [DLP]",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -5116,7 +5253,8 @@
     "Rancangan Pengajaran Harian (RPH)",
     "Rancangan Pengajaran Tahunan (RPT)",
     "Rekod Perkembangan Murid (RPM)",
-    "RPH KSSR Semakan"
+    "RPH KSSR Semakan",
+    "Lembaran Kerja"
    ],
    "levels": [
     "Tahun 5"
@@ -5133,11 +5271,11 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3895",
-   "url": "https://shop.testpaper.com.my/modules/TP3463/details/pre-order-rph-rpt-2027-sk-sains-terbeza-tahun-5-dlp"
+   "url": "https://shop.testpaper.com.my/modules/TP3463/details/rph-rpt-2027-sk-sains-terbeza-tahun-5-dlp"
   },
   {
    "code": "TP3465",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Muzik Tahun 5",
+   "name": "RPH & RPT 2027 : SK Pendidikan Muzik Tahun 5",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -5146,7 +5284,8 @@
     "Rancangan Pengajaran Harian (RPH)",
     "Rancangan Pengajaran Tahunan (RPT)",
     "Rekod Perkembangan Murid (RPM)",
-    "RPH KSSR Semakan"
+    "RPH KSSR Semakan",
+    "Lembaran Kerja"
    ],
    "levels": [
     "Tahun 5"
@@ -5163,7 +5302,7 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3894",
-   "url": "https://shop.testpaper.com.my/modules/TP3465/details/pre-order-rph-rpt-2027-sk-pendidikan-muzik-tahun-5"
+   "url": "https://shop.testpaper.com.my/modules/TP3465/details/rph-rpt-2027-sk-pendidikan-muzik-tahun-5"
   },
   {
    "code": "TP3471",
@@ -5257,7 +5396,7 @@
   },
   {
    "code": "TP3470",
-   "name": "[PRE-ORDER] RPH & RPT 2027 : SK Pendidikan Seni Visual Tahun 5",
+   "name": "RPH & RPT 2027 : SK Pendidikan Seni Visual Tahun 5",
    "product_type": "Modules",
    "jenis": [
     "RPH"
@@ -5266,7 +5405,8 @@
     "Rancangan Pengajaran Harian (RPH)",
     "Rancangan Pengajaran Tahunan (RPT)",
     "Rekod Perkembangan Murid (RPM)",
-    "RPH KSSR Semakan"
+    "RPH KSSR Semakan",
+    "Lembaran Kerja"
    ],
    "levels": [
     "Tahun 5"
@@ -5283,7 +5423,7 @@
    "selling_price": "30.00",
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/3892",
-   "url": "https://shop.testpaper.com.my/modules/TP3470/details/pre-order-rph-rpt-2027-sk-pendidikan-seni-visual-tahun-5"
+   "url": "https://shop.testpaper.com.my/modules/TP3470/details/rph-rpt-2027-sk-pendidikan-seni-visual-tahun-5"
   },
   {
    "code": "TP3457",
@@ -37037,34 +37177,6 @@
    "percent_off": 0,
    "image": "https://products.testpaper.com.my/product/asset/cover/2086",
    "url": "https://shop.testpaper.com.my/modules/TP1836/details/rph-rpt-2026-lughah-arabiah-muasirah-tingkatan-2"
-  },
-  {
-   "code": "TP1849",
-   "name": "Ujian Penilaian Kesediaan Asas Sains Komputer Tingkatan 1 : Latihan Persediaan Awal",
-   "product_type": "Modules",
-   "jenis": [
-    "Modul"
-   ],
-   "categories": [
-    "Latihan"
-   ],
-   "levels": [],
-   "subjects": [
-    "Asas Sains Komputer"
-   ],
-   "assessments": [
-    "Ujian Saringan"
-   ],
-   "schools": [
-    "Sekolah Berasrama Penuh (SBP)",
-    "Maktab Rendah Sains MARA (MRSM)"
-   ],
-   "variation": "Softcopy",
-   "price": "12.00",
-   "selling_price": "12.00",
-   "percent_off": 0,
-   "image": "https://products.testpaper.com.my/product/asset/cover/2081",
-   "url": "https://shop.testpaper.com.my/modules/TP1849/details/ujian-penilaian-kesediaan-asas-sains-komputer-tingkatan-1-latihan-persediaan-awal"
   },
   {
    "code": "TP1834",
